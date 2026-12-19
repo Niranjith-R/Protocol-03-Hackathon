@@ -295,6 +295,7 @@ export const App: React.FC = () => {
                   patch: { showHdriBackdrop: !(project.lighting.showHdriBackdrop ?? true) },
                 })
               }
+              onUpdateLighting={(patch) => dispatch({ type: 'UPDATE_LIGHTING', patch })}
               onPlaceFurniture={handlePlaceFurniture}
               onRemoveAllFurniture={handleRemoveAllFurniture}
             />

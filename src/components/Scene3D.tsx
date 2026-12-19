@@ -20,10 +20,14 @@ import {
 import { AssetEntry, PbrMaps } from '../types/assets';
 import {
   FloorPlanProject,
+  LightingSettings,
   Opening,
+  RenderMode,
   Room,
   SceneObject,
   SelectedElement,
+  ShaderStyle,
+  ToneMappingMode,
   Wall,
 } from '../types/floorplan';
 import {
@@ -36,6 +40,18 @@ import {
   wallLength,
 } from '../utils/geometry';
 import { createWorldAlignedBoxGeometry, loadPbrMapSet } from '../utils/pbrMaterials';
+import {
+  applyStylizedShaderToMaterial,
+  createDepthShaderMaterial,
+  createMaterialForRenderMode,
+  createStylizedHdriTexture,
+  createStylizedSkyShaderMaterial,
+  getStylizedHdriPreset,
+  RENDER_MODE_OPTIONS,
+  resolveThreeToneMapping,
+  SHADER_OPTIONS,
+  StylizedHdriPreset,
+} from '../utils/stylizedShaders';
 
 export type CameraPreset = 'isometric' | 'top' | 'front' | 'reset';
 
@@ -46,6 +62,7 @@ interface Scene3DProps {
   onSelect: (sel: SelectedElement) => void;
   onToggleCeiling: () => void;
   onToggleHdriBackdrop?: () => void;
+  onUpdateLighting?: (patch: Partial<LightingSettings>) => void;
   onPlaceFurniture?: () => void;
   onRemoveAllFurniture?: () => void;
 }
@@ -99,9 +116,72 @@ function useAsyncPbrMaps(maps?: PbrMaps) {
   return loaded;
 }
 
+const StylizedStandardMaterial: React.FC<
+  React.ComponentProps<'meshStandardMaterial'> & {
+    shaderStyle: ShaderStyle;
+    renderMode?: RenderMode;
+    maxDepthDist?: number;
+  }
+> = ({ shaderStyle, renderMode = 'shaded', maxDepthDist = 28, ...props }) => {
+  const matRef = useRef<THREE.MeshStandardMaterial>(null);
+
+  const depthMat = useMemo(
+    () => (renderMode === 'depth' ? createDepthShaderMaterial(maxDepthDist) : null),
+    [renderMode, maxDepthDist],
+  );
+
+  useEffect(() => {
+    return () => {
+      depthMat?.dispose();
+    };
+  }, [depthMat]);
+
+  const effectiveShader: ShaderStyle = renderMode === 'clay-wire' ? 'maquette' : shaderStyle;
+
+  useEffect(() => {
+    if (matRef.current && (renderMode === 'shaded' || renderMode === 'clay-wire')) {
+      applyStylizedShaderToMaterial(matRef.current, effectiveShader);
+    }
+  }, [effectiveShader, renderMode]);
+
+  if (renderMode === 'normals') {
+    return <meshNormalMaterial />;
+  }
+  if (renderMode === 'depth' && depthMat) {
+    return <primitive object={depthMat} attach="material" />;
+  }
+  if (renderMode === 'xray') {
+    return (
+      <meshStandardMaterial
+        color="#60a5fa"
+        transparent
+        opacity={0.24}
+        depthWrite={false}
+        roughness={0.35}
+        metalness={0.1}
+      />
+    );
+  }
+  if (renderMode === 'wireframe') {
+    return <meshStandardMaterial color="#334155" wireframe roughness={0.6} />;
+  }
+
+  return (
+    <meshStandardMaterial
+      key={`${effectiveShader}-${renderMode}`}
+      ref={matRef}
+      {...props}
+      wireframe={renderMode === 'clay-wire'}
+    />
+  );
+};
+
 const CachedPbrMaterial: React.FC<{
   asset?: AssetEntry;
   fallbackColor: string;
+  shaderStyle: ShaderStyle;
+  renderMode?: RenderMode;
+  maxDepthDist?: number;
   roughness?: number;
   envMapIntensity?: number;
   normalScale?: number;
@@ -109,8 +189,11 @@ const CachedPbrMaterial: React.FC<{
 }> = ({
   asset,
   fallbackColor,
-  roughness = 0.78,
-  envMapIntensity = 0.9,
+  shaderStyle,
+  renderMode = 'shaded',
+  maxDepthDist = 28,
+  roughness = 0.82,
+  envMapIntensity = 0.4,
   normalScale = 0.75,
   aoMapIntensity = 0.65,
 }) => {
@@ -118,7 +201,10 @@ const CachedPbrMaterial: React.FC<{
 
   if (!maps) {
     return (
-      <meshStandardMaterial
+      <StylizedStandardMaterial
+        shaderStyle={shaderStyle}
+        renderMode={renderMode}
+        maxDepthDist={maxDepthDist}
         color={fallbackColor}
         roughness={roughness}
         envMapIntensity={envMapIntensity}
@@ -127,14 +213,17 @@ const CachedPbrMaterial: React.FC<{
   }
 
   return (
-    <meshStandardMaterial
+    <StylizedStandardMaterial
+      shaderStyle={shaderStyle}
+      renderMode={renderMode}
+      maxDepthDist={maxDepthDist}
       map={maps.map}
       normalMap={maps.normalMap}
       normalScale={maps.normalMap ? new THREE.Vector2(normalScale, normalScale) : undefined}
       roughnessMap={maps.roughnessMap}
       aoMap={maps.aoMap}
       aoMapIntensity={aoMapIntensity}
-      roughness={maps.roughnessMap ? 0.95 : roughness}
+      roughness={maps.roughnessMap ? 1.0 : roughness}
       envMapIntensity={envMapIntensity}
     />
   );
@@ -146,9 +235,23 @@ const RoomMesh: React.FC<{
   showCeiling: boolean;
   wallHeight: number;
   materialAsset?: AssetEntry;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
   onSelect: () => void;
-}> = ({ room, floorThickness, showCeiling, wallHeight, materialAsset, selected, onSelect }) => {
+}> = ({
+  room,
+  floorThickness,
+  showCeiling,
+  wallHeight,
+  materialAsset,
+  shaderStyle,
+  renderMode,
+  maxDepthDist,
+  selected,
+  onSelect,
+}) => {
   const geometry = useMemo(() => {
     if (room.polygon.length < 3) return null;
     const shape = new THREE.Shape();
@@ -203,8 +306,11 @@ const RoomMesh: React.FC<{
         <CachedPbrMaterial
           asset={materialAsset}
           fallbackColor={selected ? '#cbd5e1' : '#d8cfc2'}
-          roughness={0.62}
-          envMapIntensity={1.05}
+          shaderStyle={shaderStyle}
+          renderMode={renderMode}
+          maxDepthDist={maxDepthDist}
+          roughness={0.68}
+          envMapIntensity={0.42}
           normalScale={0.85}
         />
       </mesh>
@@ -215,7 +321,14 @@ const RoomMesh: React.FC<{
       )}
       {showCeiling && (
         <mesh geometry={geometry} position={[0, wallHeight + floorThickness, 0]} receiveShadow>
-          <meshStandardMaterial color="#f5f3ee" roughness={0.9} envMapIntensity={0.6} />
+          <StylizedStandardMaterial
+            shaderStyle={shaderStyle}
+            renderMode={renderMode}
+            maxDepthDist={maxDepthDist}
+            color="#f5f3ee"
+            roughness={0.92}
+            envMapIntensity={0.28}
+          />
         </mesh>
       )}
     </group>
@@ -229,20 +342,41 @@ const WallBlockMesh: React.FC<{
   localX: number;
   localY: number;
   materialAsset?: AssetEntry;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
   onSelect: () => void;
-}> = ({ width, height, depth, localX, localY, materialAsset, selected, onSelect }) => {
+}> = ({
+  width,
+  height,
+  depth,
+  localX,
+  localY,
+  materialAsset,
+  shaderStyle,
+  renderMode,
+  maxDepthDist,
+  selected,
+  onSelect,
+}) => {
   // Create box geometry centered at origin with world-aligned UVs
   const geometry = useMemo(
     () => createWorldAlignedBoxGeometry(width, height, depth, 0, 0, 0.42),
     [width, height, depth],
   );
 
+  const edgeGeometry = useMemo(
+    () => new THREE.EdgesGeometry(geometry, 25),
+    [geometry],
+  );
+
   useEffect(() => {
     return () => {
+      edgeGeometry.dispose();
       geometry.dispose();
     };
-  }, [geometry]);
+  }, [edgeGeometry, geometry]);
 
   const isTexturedAccent =
     materialAsset?.subcategory === 'brick' ||
@@ -250,11 +384,37 @@ const WallBlockMesh: React.FC<{
     materialAsset?.subcategory === 'wood' ||
     materialAsset?.subcategory === 'stone';
 
+  const showEdgeLines =
+    selected ||
+    renderMode === 'xray' ||
+    renderMode === 'clay-wire' ||
+    (renderMode === 'shaded' &&
+      (shaderStyle === 'cel' ||
+        shaderStyle === 'stylized' ||
+        shaderStyle === 'blueprint' ||
+        shaderStyle === 'halftone'));
+
+  const edgeColor = selected
+    ? '#2563eb'
+    : renderMode === 'xray'
+      ? '#93c5fd'
+      : shaderStyle === 'blueprint'
+        ? '#7dd3fc'
+        : '#2f2924';
+
+  const edgeOpacity = selected
+    ? 1
+    : renderMode === 'xray'
+      ? 0.55
+      : shaderStyle === 'cel' || shaderStyle === 'halftone' || shaderStyle === 'blueprint'
+        ? 0.48
+        : 0.16;
+
   return (
     <mesh
       geometry={geometry}
       position={[localX, localY, 0]}
-      castShadow
+      castShadow={renderMode !== 'xray'}
       receiveShadow
       onClick={(e) => {
         e.stopPropagation();
@@ -264,16 +424,20 @@ const WallBlockMesh: React.FC<{
       <CachedPbrMaterial
         asset={materialAsset}
         fallbackColor={selected ? '#bfdbfe' : '#ebe7de'}
-        roughness={isTexturedAccent ? 0.9 : 0.84}
-        envMapIntensity={0.85}
+        shaderStyle={shaderStyle}
+        renderMode={renderMode}
+        maxDepthDist={maxDepthDist}
+        roughness={isTexturedAccent ? 0.92 : 0.88}
+        envMapIntensity={0.28}
         normalScale={isTexturedAccent ? 0.98 : 0.6}
       />
-      {selected && (
-        <lineSegments>
-          <edgesGeometry
-            args={[new THREE.BoxGeometry(width + 0.006, height + 0.006, depth + 0.006)]}
+      {showEdgeLines && (
+        <lineSegments geometry={edgeGeometry} scale={[1.001, 1.001, 1.001]}>
+          <lineBasicMaterial
+            color={edgeColor}
+            transparent={!selected}
+            opacity={edgeOpacity}
           />
-          <lineBasicMaterial color="#2563eb" />
         </lineSegments>
       )}
     </mesh>
@@ -288,8 +452,11 @@ const ArchitecturalWindowAssembly: React.FC<{
   width: number;
   height: number;
   wallThickness: number;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
-}> = ({ assetId, width, height, wallThickness, selected }) => {
+}> = ({ assetId, width, height, wallThickness, shaderStyle, renderMode, maxDepthDist, selected }) => {
   const isPicture = assetId === 'window-wide-4m';
   const frameColor = isPicture ? '#2b303a' : '#f3f1eb';
   const sillColor = isPicture ? '#b68d5e' : '#e7e2d8';
@@ -304,21 +471,21 @@ const ArchitecturalWindowAssembly: React.FC<{
       {/* Top & bottom frame rails */}
       <mesh position={[0, height - frameT / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[width, frameT, frameD]} />
-        <meshStandardMaterial color={frameColor} roughness={0.42} metalness={isPicture ? 0.55 : 0.05} envMapIntensity={1.1} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color={frameColor} roughness={0.5} metalness={isPicture ? 0.45 : 0.05} envMapIntensity={0.55} />
       </mesh>
       <mesh position={[0, frameT / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[width, frameT, frameD]} />
-        <meshStandardMaterial color={frameColor} roughness={0.42} metalness={isPicture ? 0.55 : 0.05} envMapIntensity={1.1} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color={frameColor} roughness={0.5} metalness={isPicture ? 0.45 : 0.05} envMapIntensity={0.55} />
       </mesh>
 
       {/* Left & right jambs */}
       <mesh position={[-width / 2 + frameT / 2, height / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[frameT, innerH, frameD]} />
-        <meshStandardMaterial color={frameColor} roughness={0.42} metalness={isPicture ? 0.55 : 0.05} envMapIntensity={1.1} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color={frameColor} roughness={0.5} metalness={isPicture ? 0.45 : 0.05} envMapIntensity={0.55} />
       </mesh>
       <mesh position={[width / 2 - frameT / 2, height / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[frameT, innerH, frameD]} />
-        <meshStandardMaterial color={frameColor} roughness={0.42} metalness={isPicture ? 0.55 : 0.05} envMapIntensity={1.1} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color={frameColor} roughness={0.5} metalness={isPicture ? 0.45 : 0.05} envMapIntensity={0.55} />
       </mesh>
 
       {/* Vertical mullions */}
@@ -327,7 +494,7 @@ const ArchitecturalWindowAssembly: React.FC<{
         return (
           <mesh key={idx} position={[mx, height / 2, 0]} castShadow>
             <boxGeometry args={[0.032, innerH, frameD * 0.75]} />
-            <meshStandardMaterial color={frameColor} roughness={0.4} metalness={isPicture ? 0.55 : 0.05} envMapIntensity={1.1} />
+            <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color={frameColor} roughness={0.48} metalness={isPicture ? 0.45 : 0.05} envMapIntensity={0.55} />
           </mesh>
         );
       })}
@@ -335,7 +502,7 @@ const ArchitecturalWindowAssembly: React.FC<{
       {/* Projecting window sill */}
       <mesh position={[0, -0.012, 0]} castShadow receiveShadow>
         <boxGeometry args={[width + 0.08, 0.036, wallThickness + 0.07]} />
-        <meshStandardMaterial color={sillColor} roughness={0.48} envMapIntensity={0.95} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color={sillColor} roughness={0.62} envMapIntensity={0.42} />
       </mesh>
 
       {/* Physical HDRI-reflective glass */}
@@ -369,20 +536,24 @@ const BayWindowAssembly: React.FC<{
   width: number;
   height: number;
   depth: number;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
-}> = ({ url, width, height, depth, selected }) => {
+}> = ({ url, width, height, depth, shaderStyle, renderMode, maxDepthDist, selected }) => {
   const gltf = useGLTF(url);
 
-  const { scene, scaleVec, offsetVec } = useMemo(() => {
+  const { scene, scaleVec, offsetVec, createdMats } = useMemo(() => {
     const cloned = gltf.scene.clone(true);
+    const matsToDispose: THREE.Material[] = [];
     cloned.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const m = child as THREE.Mesh;
-        m.castShadow = true;
+        m.castShadow = renderMode !== 'xray';
         m.receiveShadow = true;
         const matName = !Array.isArray(m.material) ? m.material?.name?.toLowerCase() || '' : '';
-        if (matName.includes('glass')) {
-          m.material = new THREE.MeshPhysicalMaterial({
+        if (matName.includes('glass') && renderMode === 'shaded') {
+          const glassMat = new THREE.MeshPhysicalMaterial({
             color: '#dbeafe',
             transparent: true,
             opacity: 0.34,
@@ -391,8 +562,18 @@ const BayWindowAssembly: React.FC<{
             clearcoat: 1,
             envMapIntensity: 2.2,
           });
-        } else if (!Array.isArray(m.material) && m.material && 'envMapIntensity' in m.material) {
-          (m.material as THREE.MeshStandardMaterial).envMapIntensity = 1.05;
+          matsToDispose.push(glassMat);
+          m.material = glassMat;
+        } else if (m.material) {
+          const convert = (mat: THREE.Material) => {
+            const next = createMaterialForRenderMode(mat, renderMode, shaderStyle, maxDepthDist);
+            if ('envMapIntensity' in next && renderMode === 'shaded') {
+              (next as THREE.MeshStandardMaterial).envMapIntensity = 0.5;
+            }
+            matsToDispose.push(next);
+            return next;
+          };
+          m.material = Array.isArray(m.material) ? m.material.map(convert) : convert(m.material);
         }
       }
     });
@@ -410,8 +591,15 @@ const BayWindowAssembly: React.FC<{
       scene: cloned,
       scaleVec: [sx, sy, sz] as [number, number, number],
       offsetVec: [-center.x * sx, -box.min.y * sy, -center.z * sz] as [number, number, number],
+      createdMats: matsToDispose,
     };
-  }, [gltf.scene, width, height, depth]);
+  }, [gltf.scene, width, height, depth, shaderStyle, renderMode, maxDepthDist]);
+
+  useEffect(() => {
+    return () => {
+      createdMats.forEach((m) => m.dispose());
+    };
+  }, [createdMats]);
 
   return (
     <group>
@@ -431,19 +619,31 @@ const NormalizedDoorModel: React.FC<{
   width: number;
   height: number;
   depth: number;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
-}> = ({ url, width, height, depth, selected }) => {
+}> = ({ url, width, height, depth, shaderStyle, renderMode, maxDepthDist, selected }) => {
   const gltf = useGLTF(url);
 
-  const { scene, scaleVec, offsetVec } = useMemo(() => {
+  const { scene, scaleVec, offsetVec, createdMats } = useMemo(() => {
     const cloned = gltf.scene.clone(true);
+    const matsToDispose: THREE.Material[] = [];
     cloned.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const m = child as THREE.Mesh;
-        m.castShadow = true;
+        m.castShadow = renderMode !== 'xray';
         m.receiveShadow = true;
-        if (!Array.isArray(m.material) && m.material && 'envMapIntensity' in m.material) {
-          (m.material as THREE.MeshStandardMaterial).envMapIntensity = 1.0;
+        if (m.material) {
+          const convert = (mat: THREE.Material) => {
+            const next = createMaterialForRenderMode(mat, renderMode, shaderStyle, maxDepthDist);
+            if ('envMapIntensity' in next && renderMode === 'shaded') {
+              (next as THREE.MeshStandardMaterial).envMapIntensity = 0.45;
+            }
+            matsToDispose.push(next);
+            return next;
+          };
+          m.material = Array.isArray(m.material) ? m.material.map(convert) : convert(m.material);
         }
       }
     });
@@ -461,23 +661,30 @@ const NormalizedDoorModel: React.FC<{
       scene: cloned,
       scaleVec: [sx, sy, sz] as [number, number, number],
       offsetVec: [-center.x * sx, -box.min.y * sy, -center.z * sz] as [number, number, number],
+      createdMats: matsToDispose,
     };
-  }, [gltf.scene, width, height, depth]);
+  }, [gltf.scene, width, height, depth, shaderStyle, renderMode, maxDepthDist]);
+
+  useEffect(() => {
+    return () => {
+      createdMats.forEach((m) => m.dispose());
+    };
+  }, [createdMats]);
 
   return (
     <group>
       {/* Subtle architectural door casing */}
-      <mesh position={[-width / 2 + 0.02, height / 2, 0]} castShadow receiveShadow>
+      <mesh position={[-width / 2 + 0.02, height / 2, 0]} castShadow={renderMode !== 'xray'} receiveShadow>
         <boxGeometry args={[0.04, height, depth + 0.03]} />
-        <meshStandardMaterial color="#e6e1d7" roughness={0.55} envMapIntensity={0.85} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#e6e1d7" roughness={0.62} envMapIntensity={0.35} />
       </mesh>
-      <mesh position={[width / 2 - 0.02, height / 2, 0]} castShadow receiveShadow>
+      <mesh position={[width / 2 - 0.02, height / 2, 0]} castShadow={renderMode !== 'xray'} receiveShadow>
         <boxGeometry args={[0.04, height, depth + 0.03]} />
-        <meshStandardMaterial color="#e6e1d7" roughness={0.55} envMapIntensity={0.85} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#e6e1d7" roughness={0.62} envMapIntensity={0.35} />
       </mesh>
-      <mesh position={[0, height - 0.02, 0]} castShadow receiveShadow>
+      <mesh position={[0, height - 0.02, 0]} castShadow={renderMode !== 'xray'} receiveShadow>
         <boxGeometry args={[width, 0.04, depth + 0.03]} />
-        <meshStandardMaterial color="#e6e1d7" roughness={0.55} envMapIntensity={0.85} />
+        <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#e6e1d7" roughness={0.62} envMapIntensity={0.35} />
       </mesh>
 
       <primitive object={scene} position={offsetVec} scale={scaleVec} />
@@ -497,6 +704,9 @@ const WallMesh: React.FC<{
   openings: Opening[];
   materialAsset?: AssetEntry;
   assetById: Map<string, AssetEntry>;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selectedId: string | null;
   selectedKind: 'wall' | 'opening' | null;
   onSelectWall: () => void;
@@ -506,6 +716,9 @@ const WallMesh: React.FC<{
   openings,
   materialAsset,
   assetById,
+  shaderStyle,
+  renderMode,
+  maxDepthDist,
   selectedId,
   selectedKind,
   onSelectWall,
@@ -546,6 +759,9 @@ const WallMesh: React.FC<{
           localX={b.localX}
           localY={b.localY}
           materialAsset={materialAsset}
+          shaderStyle={shaderStyle}
+          renderMode={renderMode}
+          maxDepthDist={maxDepthDist}
           selected={isWallSelected}
           onSelect={onSelectWall}
         />
@@ -555,7 +771,14 @@ const WallMesh: React.FC<{
       {baseboardSpans.map((b, idx) => (
         <mesh key={`bb-${idx}`} position={[b.localX, 0.04, 0]} receiveShadow>
           <boxGeometry args={[b.width, 0.08, wall.thickness + 0.018]} />
-          <meshStandardMaterial color={baseboardColor} roughness={0.52} envMapIntensity={0.85} />
+          <StylizedStandardMaterial
+            shaderStyle={shaderStyle}
+            renderMode={renderMode}
+            maxDepthDist={maxDepthDist}
+            color={baseboardColor}
+            roughness={0.6}
+            envMapIntensity={0.32}
+          />
         </mesh>
       ))}
 
@@ -584,6 +807,9 @@ const WallMesh: React.FC<{
                       width={op.width}
                       height={op.height}
                       wallThickness={wall.thickness}
+                      shaderStyle={shaderStyle}
+                      renderMode={renderMode}
+                      maxDepthDist={maxDepthDist}
                       selected={isOpSelected}
                     />
                   }
@@ -595,6 +821,9 @@ const WallMesh: React.FC<{
                         width={op.width}
                         height={op.height}
                         wallThickness={wall.thickness}
+                        shaderStyle={shaderStyle}
+                        renderMode={renderMode}
+                        maxDepthDist={maxDepthDist}
                         selected={isOpSelected}
                       />
                     }
@@ -604,6 +833,9 @@ const WallMesh: React.FC<{
                       width={op.width}
                       height={op.height}
                       depth={wall.thickness}
+                      shaderStyle={shaderStyle}
+                      renderMode={renderMode}
+                      maxDepthDist={maxDepthDist}
                       selected={isOpSelected}
                     />
                   </Suspense>
@@ -614,6 +846,9 @@ const WallMesh: React.FC<{
                   width={op.width}
                   height={op.height}
                   wallThickness={wall.thickness}
+                  shaderStyle={shaderStyle}
+                  renderMode={renderMode}
+                  maxDepthDist={maxDepthDist}
                   selected={isOpSelected}
                 />
               )
@@ -622,7 +857,7 @@ const WallMesh: React.FC<{
                 fallback={
                   <mesh position={[0, op.height / 2, 0]} castShadow receiveShadow>
                     <boxGeometry args={[op.width - 0.04, op.height - 0.02, 0.05]} />
-                    <meshStandardMaterial color="#8b5e3c" roughness={0.65} />
+                    <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#8b5e3c" roughness={0.65} />
                   </mesh>
                 }
               >
@@ -630,7 +865,7 @@ const WallMesh: React.FC<{
                   fallback={
                     <mesh position={[0, op.height / 2, 0]} castShadow receiveShadow>
                       <boxGeometry args={[op.width - 0.04, op.height - 0.02, 0.05]} />
-                      <meshStandardMaterial color="#8b5e3c" roughness={0.65} />
+                      <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#8b5e3c" roughness={0.65} />
                     </mesh>
                   }
                 >
@@ -639,6 +874,9 @@ const WallMesh: React.FC<{
                     width={op.width}
                     height={op.height}
                     depth={Math.max(0.08, wall.thickness * 0.85)}
+                    shaderStyle={shaderStyle}
+                    renderMode={renderMode}
+                    maxDepthDist={maxDepthDist}
                     selected={isOpSelected}
                   />
                 </Suspense>
@@ -654,13 +892,22 @@ const WallMesh: React.FC<{
 const FurnitureObjectMesh: React.FC<{
   obj: SceneObject;
   asset?: AssetEntry;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
   onSelect: () => void;
-}> = ({ obj, asset, selected, onSelect }) => {
+}> = ({ obj, asset, shaderStyle, renderMode, maxDepthDist, selected, onSelect }) => {
   const fallbackBox = (
-    <mesh position={[0, 0.4, 0]} castShadow receiveShadow>
+    <mesh position={[0, 0.4, 0]} castShadow={renderMode !== 'xray'} receiveShadow>
       <boxGeometry args={[0.8, 0.8, 0.8]} />
-      <meshStandardMaterial color={selected ? '#60a5fa' : '#94a3b8'} roughness={0.7} />
+      <StylizedStandardMaterial
+        shaderStyle={shaderStyle}
+        renderMode={renderMode}
+        maxDepthDist={maxDepthDist}
+        color={selected ? '#60a5fa' : '#94a3b8'}
+        roughness={0.7}
+      />
     </mesh>
   );
 
@@ -680,6 +927,9 @@ const FurnitureObjectMesh: React.FC<{
             <NormalizedFurnitureModel
               url={asset.path}
               colorTint={obj.colorTint}
+              shaderStyle={shaderStyle}
+              renderMode={renderMode}
+              maxDepthDist={maxDepthDist}
               selected={selected}
             />
           </Suspense>
@@ -694,32 +944,36 @@ const FurnitureObjectMesh: React.FC<{
 const NormalizedFurnitureModel: React.FC<{
   url: string;
   colorTint?: string | null;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
   selected: boolean;
-}> = ({ url, colorTint, selected }) => {
+}> = ({ url, colorTint, shaderStyle, renderMode, maxDepthDist, selected }) => {
   const gltf = useGLTF(url);
 
-  const { scene, offset, size } = useMemo(() => {
+  const { scene, offset, size, createdMats } = useMemo(() => {
     const cloned = gltf.scene.clone(true);
+    const matsToDispose: THREE.Material[] = [];
     cloned.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.castShadow = true;
+        mesh.castShadow = renderMode !== 'xray';
         mesh.receiveShadow = true;
         const applyMaterialTuning = (m: THREE.Material) => {
-          if ('envMapIntensity' in m) {
-            (m as THREE.MeshStandardMaterial).envMapIntensity = 1.1;
+          const next = createMaterialForRenderMode(m, renderMode, shaderStyle, maxDepthDist);
+          if ('envMapIntensity' in next && renderMode === 'shaded') {
+            (next as THREE.MeshStandardMaterial).envMapIntensity = 0.52;
           }
-          if (colorTint && 'color' in m && m.color instanceof THREE.Color) {
-            m.color.lerp(new THREE.Color(colorTint), 0.55);
+          if (colorTint && renderMode === 'shaded' && 'color' in next && next.color instanceof THREE.Color) {
+            next.color.lerp(new THREE.Color(colorTint), 0.55);
           }
+          matsToDispose.push(next);
+          return next;
         };
         if (mesh.material) {
-          const mat = Array.isArray(mesh.material)
-            ? mesh.material.map((m) => m.clone())
-            : mesh.material.clone();
-          if (Array.isArray(mat)) mat.forEach(applyMaterialTuning);
-          else applyMaterialTuning(mat);
-          mesh.material = mat;
+          mesh.material = Array.isArray(mesh.material)
+            ? mesh.material.map(applyMaterialTuning)
+            : applyMaterialTuning(mesh.material);
         }
       }
     });
@@ -734,8 +988,15 @@ const NormalizedFurnitureModel: React.FC<{
       scene: cloned,
       offset: [-ctr.x, -box.min.y, -ctr.z] as [number, number, number],
       size: sz,
+      createdMats: matsToDispose,
     };
-  }, [gltf.scene, colorTint]);
+  }, [gltf.scene, colorTint, shaderStyle, renderMode, maxDepthDist]);
+
+  useEffect(() => {
+    return () => {
+      createdMats.forEach((m) => m.dispose());
+    };
+  }, [createdMats]);
 
   return (
     <group>
@@ -756,29 +1017,53 @@ const NormalizedFurnitureModel: React.FC<{
   );
 };
 
+const StylizedSkyDome: React.FC<{
+  preset: StylizedHdriPreset;
+  intensity: number;
+  center: [number, number];
+  span: number;
+}> = ({ preset, intensity, center, span }) => {
+  const material = useMemo(
+    () => createStylizedSkyShaderMaterial(preset, intensity),
+    [preset, intensity],
+  );
+
+  useEffect(() => {
+    return () => {
+      material.dispose();
+    };
+  }, [material]);
+
+  const radius = Math.max(120, span * 7);
+
+  return (
+    <mesh position={[center[0], 0, center[1]]} material={material} renderOrder={-10}>
+      <sphereGeometry args={[radius, 48, 32]} />
+    </mesh>
+  );
+};
+
 /**
- * Directly compiles the local 1K .hdr file via PMREMGenerator and binds it to
- * scene.environment (and optionally scene.background with blur) so HDRI IBL and
- * reflections work visibly and reliably offline.
+ * Compiles either a procedural Stylized HDR environment or a local 1K .hdr file
+ * via PMREMGenerator and binds it to scene.environment (and backdrop).
  */
 const LocalHdriEnvironment: React.FC<{
+  stylizedPreset?: StylizedHdriPreset;
   url?: string;
   intensity: number;
   showBackdrop: boolean;
-}> = ({ url, intensity, showBackdrop }) => {
+  center: [number, number];
+  span: number;
+}> = ({ stylizedPreset, url, intensity, showBackdrop, center, span }) => {
   const { gl, scene } = useThree();
   const envTargetRef = useRef<THREE.WebGLRenderTarget | null>(null);
   const pmremRef = useRef<THREE.PMREMGenerator | null>(null);
+  const intensityRef = useRef(intensity);
+  const showBackdropRef = useRef(showBackdrop);
+  intensityRef.current = intensity;
+  showBackdropRef.current = showBackdrop;
 
   useEffect(() => {
-    if (!url) {
-      scene.environment = null;
-      scene.background = new THREE.Color('#E3DFD6');
-      return;
-    }
-
-    let cancelled = false;
-    
     // Create PMREMGenerator once
     if (!pmremRef.current) {
       pmremRef.current = new THREE.PMREMGenerator(gl);
@@ -786,6 +1071,29 @@ const LocalHdriEnvironment: React.FC<{
     }
     const pmrem = pmremRef.current;
 
+    if (stylizedPreset) {
+      const hdrTex = createStylizedHdriTexture(stylizedPreset);
+      const nextTarget = pmrem.fromEquirectangular(hdrTex);
+      hdrTex.dispose();
+
+      if (envTargetRef.current) {
+        envTargetRef.current.dispose();
+      }
+      envTargetRef.current = nextTarget;
+
+      scene.environment = nextTarget.texture;
+      scene.environmentIntensity = intensityRef.current;
+      scene.background = new THREE.Color('#E3DFD6');
+      return;
+    }
+
+    if (!url) {
+      scene.environment = null;
+      scene.background = new THREE.Color('#E3DFD6');
+      return;
+    }
+
+    let cancelled = false;
     const loader = new RGBELoader();
     loader.load(
       url,
@@ -805,8 +1113,8 @@ const LocalHdriEnvironment: React.FC<{
         envTargetRef.current = nextTarget;
 
         scene.environment = nextTarget.texture;
-        scene.environmentIntensity = intensity;
-        if (showBackdrop) {
+        scene.environmentIntensity = intensityRef.current;
+        if (showBackdropRef.current) {
           scene.background = nextTarget.texture;
           scene.backgroundBlurriness = 0.72;
           scene.backgroundIntensity = 0.78;
@@ -824,13 +1132,13 @@ const LocalHdriEnvironment: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [gl, scene, url, intensity, showBackdrop]);
+  }, [gl, scene, stylizedPreset, url]);
 
   // Update intensity and backdrop without reloading HDRI
   useEffect(() => {
     if (envTargetRef.current) {
       scene.environmentIntensity = intensity;
-      if (showBackdrop) {
+      if (!stylizedPreset && showBackdrop) {
         scene.background = envTargetRef.current.texture;
         scene.backgroundBlurriness = 0.72;
         scene.backgroundIntensity = 0.78;
@@ -838,7 +1146,7 @@ const LocalHdriEnvironment: React.FC<{
         scene.background = new THREE.Color('#E3DFD6');
       }
     }
-  }, [intensity, showBackdrop, scene]);
+  }, [intensity, showBackdrop, stylizedPreset, scene]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -854,6 +1162,17 @@ const LocalHdriEnvironment: React.FC<{
     };
   }, []);
 
+  if (stylizedPreset && showBackdrop) {
+    return (
+      <StylizedSkyDome
+        preset={stylizedPreset}
+        intensity={intensity}
+        center={center}
+        span={span}
+      />
+    );
+  }
+
   return null;
 };
 
@@ -868,13 +1187,16 @@ const WalkthroughController: React.FC<{
   const forward = useRef(new THREE.Vector3());
   const right = useRef(new THREE.Vector3());
   const velocity = useRef(new THREE.Vector3());
+  const startCenterRef = useRef(startCenter);
+  startCenterRef.current = startCenter;
 
   useEffect(() => {
     if (!active) return;
-    // Position camera at eye level (1.62m is average eye height)
-    camera.position.set(startCenter[0], 1.62, startCenter[1]);
-    camera.lookAt(startCenter[0] + 1, 1.58, startCenter[1]);
-  }, [active, camera, startCenter]);
+    // Position camera at eye level (1.62m is average eye height) when entering walkthrough
+    const [sx, sz] = startCenterRef.current;
+    camera.position.set(sx, 1.62, sz);
+    camera.lookAt(sx + 1, 1.58, sz);
+  }, [active, camera]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -968,6 +1290,8 @@ const CameraRig: React.FC<{
 }> = ({ presetTrigger, bounds, projectId, focalLengthMm, walkthrough }) => {
   const { camera } = useThree();
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const boundsRef = useRef(bounds);
+  boundsRef.current = bounds;
 
   // Update focal length and far plane when bounds change
   useEffect(() => {
@@ -978,10 +1302,10 @@ const CameraRig: React.FC<{
     }
   }, [camera, focalLengthMm, bounds.span]);
 
-  // Position camera based on preset
+  // Position camera only on initial mount, project switch, explicit preset trigger, or exiting walkthrough
   useEffect(() => {
     if (walkthrough) return;
-    const { centerX, centerZ, span } = bounds;
+    const { centerX, centerZ, span } = boundsRef.current;
     const controls = controlsRef.current;
 
     // Calculate camera positions based on preset
@@ -1013,7 +1337,7 @@ const CameraRig: React.FC<{
     } else {
       camera.lookAt(centerX, 0.85, centerZ);
     }
-  }, [presetTrigger, bounds, projectId, camera, walkthrough]);
+  }, [presetTrigger, projectId, camera, walkthrough]);
 
   if (walkthrough) return null;
 
@@ -1030,14 +1354,42 @@ const CameraRig: React.FC<{
   );
 };
 
+const RendererConfigController: React.FC<{
+  toneMapping: ToneMappingMode;
+  exposure: number;
+}> = ({ toneMapping, exposure }) => {
+  const { gl } = useThree();
+
+  useEffect(() => {
+    gl.toneMapping = resolveThreeToneMapping(toneMapping);
+    gl.toneMappingExposure = exposure;
+  }, [gl, toneMapping, exposure]);
+
+  return null;
+};
+
 const SceneSunLight: React.FC<{
   bounds: ReturnType<typeof projectBounds>;
   intensity: number;
   color: string;
   shadowsEnabled: boolean;
-}> = ({ bounds, intensity, color, shadowsEnabled }) => {
+  azimuthDeg: number;
+  elevationDeg: number;
+}> = ({ bounds, intensity, color, shadowsEnabled, azimuthDeg, elevationDeg }) => {
   const lightRef = useRef<THREE.DirectionalLight>(null);
   const shadowHalf = Math.max(12, bounds.span * 0.82);
+
+  const sunPos = useMemo<[number, number, number]>(() => {
+    const az = (azimuthDeg * Math.PI) / 180;
+    const el = (Math.max(8, Math.min(85, elevationDeg)) * Math.PI) / 180;
+    const dist = Math.max(16, bounds.span * 1.45);
+    const horiz = dist * Math.cos(el);
+    return [
+      bounds.centerX + horiz * Math.cos(az),
+      dist * Math.sin(el),
+      bounds.centerZ + horiz * Math.sin(az),
+    ];
+  }, [azimuthDeg, elevationDeg, bounds.centerX, bounds.centerZ, bounds.span]);
 
   useEffect(() => {
     const light = lightRef.current;
@@ -1048,25 +1400,21 @@ const SceneSunLight: React.FC<{
     light.shadow.camera.right = shadowHalf;
     light.shadow.camera.top = shadowHalf;
     light.shadow.camera.bottom = -shadowHalf;
-    light.shadow.camera.far = Math.max(50, bounds.span * 3.5);
+    light.shadow.camera.far = Math.max(55, bounds.span * 3.8);
     light.shadow.camera.updateProjectionMatrix();
   }, [bounds.centerX, bounds.centerZ, bounds.span, shadowHalf]);
 
   return (
     <directionalLight
       ref={lightRef}
-      position={[
-        bounds.centerX + Math.max(9, bounds.span * 0.95),
-        Math.max(12, bounds.span * 1.15),
-        bounds.centerZ + Math.max(7, bounds.span * 0.75),
-      ]}
+      position={sunPos}
       intensity={intensity}
       color={color}
       castShadow={shadowsEnabled}
       shadow-mapSize-width={2048}
       shadow-mapSize-height={2048}
       shadow-camera-near={1}
-      shadow-camera-far={Math.max(50, bounds.span * 3.5)}
+      shadow-camera-far={Math.max(55, bounds.span * 3.8)}
       shadow-camera-left={-shadowHalf}
       shadow-camera-right={shadowHalf}
       shadow-camera-top={shadowHalf}
@@ -1083,6 +1431,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({
   onSelect,
   onToggleCeiling,
   onToggleHdriBackdrop,
+  onUpdateLighting,
   onPlaceFurniture,
   onRemoveAllFurniture,
 }) => {
@@ -1098,14 +1447,49 @@ export const Scene3D: React.FC<Scene3DProps> = ({
     () => kelvinToHex(project.lighting.colorTemperature),
     [project.lighting.colorTemperature],
   );
+  const stylizedHdriPreset = useMemo(
+    () => getStylizedHdriPreset(project.lighting.hdriId),
+    [project.lighting.hdriId],
+  );
   const hdriAsset = assetById.get(project.lighting.hdriId);
   const hdriIntensity = project.lighting.hdriIntensity ?? 1.0;
   const interiorGlow = project.lighting.interiorGlow ?? 0.75;
   const showHdriBackdrop = project.lighting.showHdriBackdrop ?? true;
+  const shaderStyle: ShaderStyle = project.lighting.shaderStyle ?? 'stylized';
+  const renderMode: RenderMode = project.lighting.renderMode ?? 'shaded';
+  const toneMapping: ToneMappingMode = project.lighting.toneMapping ?? 'aces';
+  const exposure = project.lighting.exposure ?? 1.08;
+  const sunAzimuth = project.lighting.sunAzimuth ?? 42;
+  const sunElevation = project.lighting.sunElevation ?? 48;
+  const hemisphereIntensity = project.lighting.hemisphereIntensity ?? 0.45;
+  const rimFillIntensity = project.lighting.rimFillIntensity ?? 0.38;
+  const contactShadowsEnabled = project.lighting.contactShadowsEnabled ?? true;
+  const interiorLightColor = project.lighting.interiorLightColor ?? '#ffd6a0';
+  const maxDepthDist = Math.max(18, bounds.span * 1.9);
+
+  const rimFillPos = useMemo<[number, number, number]>(() => {
+    const oppAz = ((sunAzimuth + 180) * Math.PI) / 180;
+    const dist = Math.max(10, bounds.span * 0.95);
+    return [
+      bounds.centerX + dist * Math.cos(oppAz),
+      Math.max(6, bounds.span * 0.6),
+      bounds.centerZ + dist * Math.sin(oppAz),
+    ];
+  }, [sunAzimuth, bounds.centerX, bounds.centerZ, bounds.span]);
 
   const roomCenters = useMemo(
     () => project.rooms.map((r) => ({ id: r.id, center: polygonCentroid(r.polygon) })),
     [project.rooms],
+  );
+
+  // Practical lights placed at lamp/chandelier fixtures in addition to room centers
+  const fixtureLights = useMemo(
+    () =>
+      project.objects.filter((obj) => {
+        const asset = assetById.get(obj.assetId);
+        return asset?.category === 'lighting' || obj.assetId.includes('lamp');
+      }),
+    [project.objects, assetById],
   );
 
   const triggerPreset = (preset: CameraPreset) => {
@@ -1126,55 +1510,77 @@ export const Scene3D: React.FC<Scene3DProps> = ({
         gl={{
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.06,
+          toneMappingExposure: 1.08,
         }}
         camera={{ fov: 62, near: 0.08, far: 160, position: [9, 6.2, 9] }}
         onPointerMissed={() => onSelect(null)}
       >
+        <RendererConfigController toneMapping={toneMapping} exposure={exposure} />
+
         <LocalHdriEnvironment
+          stylizedPreset={stylizedHdriPreset}
           url={hdriAsset?.path}
           intensity={hdriIntensity}
           showBackdrop={showHdriBackdrop}
+          center={[bounds.centerX, bounds.centerZ]}
+          span={bounds.span}
         />
 
         {/* Ambient + Sky/Ground Bounce Fill */}
         <ambientLight intensity={project.lighting.ambientIntensity} color={lightColor} />
-        <hemisphereLight args={['#fffaf0', '#7f7465', 0.42]} />
+        <hemisphereLight
+          args={[
+            stylizedHdriPreset?.midSkyColor ?? '#fffaf0',
+            stylizedHdriPreset?.groundColor ?? '#7f7465',
+            hemisphereIntensity,
+          ]}
+        />
 
         {/* Key Sun Directional Light (dynamically expands shadow frustum & target to match scene) */}
         <SceneSunLight
           bounds={bounds}
           intensity={project.lighting.directionalIntensity}
           color={lightColor}
-          shadowsEnabled={project.lighting.shadowsEnabled}
+          shadowsEnabled={project.lighting.shadowsEnabled && renderMode !== 'xray'}
+          azimuthDeg={sunAzimuth}
+          elevationDeg={sunElevation}
         />
 
-        {/* Cool Sky Counter-Fill for sculptural wall contrast */}
-        <directionalLight
-          position={[
-            bounds.centerX - Math.max(8, bounds.span * 0.8),
-            Math.max(6, bounds.span * 0.6),
-            bounds.centerZ - Math.max(6, bounds.span * 0.6),
-          ]}
-          intensity={0.35}
-          color="#dce8ff"
-        />
+        {/* Cool Sky Counter-Fill opposite sun azimuth for sculptural wall contrast */}
+        {rimFillIntensity > 0.01 && (
+          <directionalLight
+            position={rimFillPos}
+            intensity={rimFillIntensity}
+            color={stylizedHdriPreset?.rimColor ?? '#dce8ff'}
+          />
+        )}
 
-        {/* Warm Practical Interior Room & Lamp Lights */}
+        {/* Practical Interior Room & Lamp Fixture Lights */}
         {interiorGlow > 0.02 &&
           roomCenters.map((rc) => (
             <pointLight
               key={`pl-${rc.id}`}
               position={[rc.center[0], Math.max(2.1, project.settings.wallHeight - 0.35), rc.center[1]]}
-              intensity={interiorGlow * 3.2}
+              intensity={interiorGlow * 3.0}
               distance={Math.max(11, bounds.span * 0.75)}
               decay={2}
-              color="#ffd6a0"
+              color={interiorLightColor}
+            />
+          ))}
+        {interiorGlow > 0.02 &&
+          fixtureLights.map((fx) => (
+            <pointLight
+              key={`fx-${fx.id}`}
+              position={[fx.position[0], Math.max(1.2, fx.position[1] + 1.35), fx.position[2]]}
+              intensity={interiorGlow * 1.8}
+              distance={5.5}
+              decay={2}
+              color={interiorLightColor}
             />
           ))}
 
         {/* Soft Contact Shadows grounding furniture on the floor */}
-        {project.lighting.shadowsEnabled && (
+        {project.lighting.shadowsEnabled && contactShadowsEnabled && renderMode === 'shaded' && (
           <ContactShadows
             position={[bounds.centerX, 0.002, bounds.centerZ]}
             opacity={0.36}
@@ -1209,6 +1615,9 @@ export const Scene3D: React.FC<Scene3DProps> = ({
             showCeiling={project.settings.showCeiling}
             wallHeight={project.settings.wallHeight}
             materialAsset={assetById.get(room.floorMaterialId)}
+            shaderStyle={shaderStyle}
+            renderMode={renderMode}
+            maxDepthDist={maxDepthDist}
             selected={selected?.kind === 'room' && selected.id === room.id}
             onSelect={() => onSelect({ kind: 'room', id: room.id })}
           />
@@ -1222,6 +1631,9 @@ export const Scene3D: React.FC<Scene3DProps> = ({
             openings={project.openings}
             materialAsset={assetById.get(wall.materialId)}
             assetById={assetById}
+            shaderStyle={shaderStyle}
+            renderMode={renderMode}
+            maxDepthDist={maxDepthDist}
             selectedId={selected?.id ?? null}
             selectedKind={
               selected?.kind === 'wall' || selected?.kind === 'opening' ? selected.kind : null
@@ -1237,6 +1649,9 @@ export const Scene3D: React.FC<Scene3DProps> = ({
             key={obj.id}
             obj={obj}
             asset={assetById.get(obj.assetId)}
+            shaderStyle={shaderStyle}
+            renderMode={renderMode}
+            maxDepthDist={maxDepthDist}
             selected={selected?.kind === 'object' && selected.id === obj.id}
             onSelect={() => onSelect({ kind: 'object', id: obj.id })}
           />
@@ -1319,11 +1734,51 @@ export const Scene3D: React.FC<Scene3DProps> = ({
                   ? 'bg-blue-600 text-white'
                   : 'text-zinc-700 hover:bg-stone-100'
               }`}
-              title={`Active HDRI: ${hdriAsset?.name ?? project.lighting.hdriId}`}
+              title={`Active HDRI: ${stylizedHdriPreset?.name ?? hdriAsset?.name ?? project.lighting.hdriId}`}
             >
               <Sparkles className="h-3.5 w-3.5" />
               HDRI Sky
             </button>
+          )}
+          {onUpdateLighting && (
+            <>
+              <div className="mx-1 h-4 w-px bg-stone-200" />
+              <label className="flex items-center gap-1 px-1 text-[11px] text-zinc-600" title="Surface shader">
+                <span className="font-medium">Shader</span>
+                <select
+                  value={shaderStyle}
+                  onChange={(e) =>
+                    onUpdateLighting({
+                      shaderStyle: e.target.value as ShaderStyle,
+                      renderMode: 'shaded',
+                    })
+                  }
+                  className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[11px] font-medium text-zinc-800 focus:border-blue-500 focus:outline-none"
+                >
+                  {SHADER_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.short}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex items-center gap-1 px-1 text-[11px] text-zinc-600" title="Viewport rendering mode">
+                <span className="font-medium">Mode</span>
+                <select
+                  value={renderMode}
+                  onChange={(e) =>
+                    onUpdateLighting({ renderMode: e.target.value as RenderMode })
+                  }
+                  className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 text-[11px] font-medium text-zinc-800 focus:border-blue-500 focus:outline-none"
+                >
+                  {RENDER_MODE_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.short}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
           )}
           <div className="mx-1 h-4 w-px bg-stone-200" />
           <label className="flex items-center gap-1.5 px-2 text-xs text-zinc-700" title="Camera focal length (lower = wider angle)">

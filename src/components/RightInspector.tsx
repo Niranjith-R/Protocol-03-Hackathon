@@ -16,6 +16,7 @@ import {
   Trees,
   AlertTriangle,
   AppWindow,
+  Sliders,
 } from 'lucide-react';
 import { AssetCategory, AssetEntry } from '../types/assets';
 import {
@@ -23,14 +24,23 @@ import {
   LightingSettings,
   Opening,
   ProjectSettings,
+  RenderMode,
   Room,
   SceneObject,
   SelectedElement,
+  ShaderStyle,
+  ToneMappingMode,
   Wall,
 } from '../types/floorplan';
 import { analyzeProjectIssues, polygonArea, polygonCentroid, wallLength } from '../utils/geometry';
+import {
+  RENDER_MODE_OPTIONS,
+  SHADER_OPTIONS,
+  STYLIZED_HDRI_PRESETS,
+  TONE_MAPPING_OPTIONS,
+} from '../utils/stylizedShaders';
 
-type InspectorTab = 'properties' | 'assets' | 'lighting';
+type InspectorTab = 'properties' | 'assets' | 'lighting' | 'look';
 
 interface RightInspectorProps {
   project: FloorPlanProject;
@@ -88,6 +98,7 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
   onUpdateSettings,
 }) => {
   const [tab, setTab] = useState<InspectorTab>('properties');
+  const [hdriFilter, setHdriFilter] = useState<'all' | 'stylized' | 'local'>('all');
   const [assetCat, setAssetCat] = useState<AssetCategory>('furniture');
   const [assetSubcat, setAssetSubcat] = useState<string>('all');
   const [matSubcat, setMatSubcat] = useState<string>('all');
@@ -185,26 +196,27 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
   return (
     <aside className="flex h-full w-80 shrink-0 flex-col border-l border-stone-200 bg-white">
       {/* Top Tabs */}
-      <div className="grid grid-cols-3 border-b border-stone-200 bg-stone-50/70 p-1">
+      <div className="grid grid-cols-4 gap-0.5 border-b border-stone-200 bg-stone-50/70 p-1">
         {(
           [
-            { id: 'properties', label: 'Properties', icon: <Layers className="h-3.5 w-3.5" /> },
+            { id: 'properties', label: 'Props', icon: <Layers className="h-3.5 w-3.5" /> },
             { id: 'assets', label: 'Assets', icon: <Box className="h-3.5 w-3.5" /> },
             { id: 'lighting', label: 'Lighting', icon: <Sun className="h-3.5 w-3.5" /> },
+            { id: 'look', label: 'HDR & Look', icon: <Sliders className="h-3.5 w-3.5" /> },
           ] as const
         ).map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`inline-flex items-center justify-center gap-1.5 rounded py-1.5 text-xs font-medium transition ${
+            className={`inline-flex items-center justify-center gap-1 rounded px-1 py-1.5 text-[11px] font-medium transition ${
               tab === t.id
                 ? 'bg-white text-zinc-900 shadow-xs'
                 : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
             {t.icon}
-            <span>{t.label}</span>
+            <span className="truncate">{t.label}</span>
           </button>
         ))}
       </div>
@@ -1065,57 +1077,133 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
           </div>
         )}
 
-        {/* Lighting & Advisories Tab */}
+        {/* Lighting Rig & Advisories Tab */}
         {tab === 'lighting' && (
           <div className="space-y-4">
             {/* One-Click Lighting Mood Presets */}
             <div>
-              <div className="text-xs font-medium text-zinc-800">Lighting Mood</div>
+              <div className="text-xs font-semibold text-zinc-800">Lighting Mood Presets</div>
               <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                 {(
                   [
                     {
-                      label: 'Daylight Studio',
+                      label: 'Stylized Dusk',
                       patch: {
-                        ambientIntensity: 0.32,
+                        ambientIntensity: 0.34,
                         directionalIntensity: 1.85,
-                        colorTemperature: 5200,
-                        hdriIntensity: 1.0,
-                        interiorGlow: 0.65,
-                        hdriId: 'hdri-studio-neutral',
+                        colorTemperature: 5000,
+                        sunAzimuth: 42,
+                        sunElevation: 48,
+                        hemisphereIntensity: 0.45,
+                        rimFillIntensity: 0.38,
+                        hdriIntensity: 0.85,
+                        interiorGlow: 0.8,
+                        interiorLightColor: '#ffd6a0',
+                        exposure: 1.08,
+                        toneMapping: 'aces',
+                        hdriId: 'stylized-golden-dusk',
+                        shaderStyle: 'stylized',
+                        renderMode: 'shaded',
                       },
                     },
                     {
-                      label: 'Golden Hour',
+                      label: 'Atelier Daylight',
                       patch: {
-                        ambientIntensity: 0.28,
-                        directionalIntensity: 2.1,
-                        colorTemperature: 3600,
-                        hdriIntensity: 0.9,
-                        interiorGlow: 1.05,
-                        hdriId: 'hdri-loft-hall',
+                        ambientIntensity: 0.38,
+                        directionalIntensity: 1.95,
+                        colorTemperature: 5600,
+                        sunAzimuth: 60,
+                        sunElevation: 58,
+                        hemisphereIntensity: 0.55,
+                        rimFillIntensity: 0.42,
+                        hdriIntensity: 0.85,
+                        interiorGlow: 0.45,
+                        interiorLightColor: '#fff3e0',
+                        exposure: 1.06,
+                        toneMapping: 'agx',
+                        hdriId: 'stylized-atelier-daylight',
+                        shaderStyle: 'stylized',
+                        renderMode: 'shaded',
+                      },
+                    },
+                    {
+                      label: 'Blueprint Neon',
+                      patch: {
+                        ambientIntensity: 0.24,
+                        directionalIntensity: 1.35,
+                        colorTemperature: 6400,
+                        sunAzimuth: 135,
+                        sunElevation: 34,
+                        hemisphereIntensity: 0.35,
+                        rimFillIntensity: 0.65,
+                        hdriIntensity: 0.95,
+                        interiorGlow: 1.15,
+                        interiorLightColor: '#dbeafe',
+                        exposure: 1.12,
+                        toneMapping: 'aces',
+                        hdriId: 'stylized-blueprint-neon',
+                        shaderStyle: 'cel',
+                        renderMode: 'shaded',
                       },
                     },
                     {
                       label: 'Warm Evening',
                       patch: {
-                        ambientIntensity: 0.16,
-                        directionalIntensity: 0.55,
+                        ambientIntensity: 0.18,
+                        directionalIntensity: 0.65,
                         colorTemperature: 3100,
-                        hdriIntensity: 0.55,
-                        interiorGlow: 1.6,
-                        hdriId: 'hdri-studio-neutral',
+                        sunAzimuth: 25,
+                        sunElevation: 22,
+                        hemisphereIntensity: 0.25,
+                        rimFillIntensity: 0.28,
+                        hdriIntensity: 0.72,
+                        interiorGlow: 1.65,
+                        interiorLightColor: '#ffb870',
+                        exposure: 1.1,
+                        toneMapping: 'aces',
+                        hdriId: 'stylized-terracotta-pastel',
+                        shaderStyle: 'stylized',
+                        renderMode: 'shaded',
                       },
                     },
                     {
-                      label: 'Loft Gallery',
+                      label: 'Nordic Softbox',
                       patch: {
-                        ambientIntensity: 0.35,
-                        directionalIntensity: 1.45,
-                        colorTemperature: 5800,
-                        hdriIntensity: 1.25,
-                        interiorGlow: 0.45,
-                        hdriId: 'hdri-loft-hall',
+                        ambientIntensity: 0.44,
+                        directionalIntensity: 1.4,
+                        colorTemperature: 5900,
+                        sunAzimuth: 80,
+                        sunElevation: 62,
+                        hemisphereIntensity: 0.62,
+                        rimFillIntensity: 0.4,
+                        hdriIntensity: 0.85,
+                        interiorGlow: 0.55,
+                        interiorLightColor: '#fff3e0',
+                        exposure: 1.05,
+                        toneMapping: 'neutral',
+                        hdriId: 'stylized-nordic-mint',
+                        shaderStyle: 'stylized',
+                        renderMode: 'shaded',
+                      },
+                    },
+                    {
+                      label: 'Velvet Gallery',
+                      patch: {
+                        ambientIntensity: 0.14,
+                        directionalIntensity: 1.55,
+                        colorTemperature: 4300,
+                        sunAzimuth: 155,
+                        sunElevation: 42,
+                        hemisphereIntensity: 0.22,
+                        rimFillIntensity: 0.52,
+                        hdriIntensity: 1.2,
+                        interiorGlow: 1.45,
+                        interiorLightColor: '#ffb870',
+                        exposure: 1.14,
+                        toneMapping: 'aces',
+                        hdriId: 'stylized-velvet-noir',
+                        shaderStyle: 'stylized',
+                        renderMode: 'shaded',
                       },
                     },
                   ] as const
@@ -1132,155 +1220,274 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
               </div>
             </div>
 
-            <label className="block text-xs text-zinc-700">
-              <span className="flex justify-between">
-                <span>HDRI Reflection Intensity</span>
-                <span className="font-mono tabular-nums">
-                  {(project.lighting.hdriIntensity ?? 1.0).toFixed(2)}
+            {/* Sun Rig & Direction */}
+            <div className="space-y-2.5 border-t border-stone-200 pt-3">
+              <div className="text-xs font-semibold text-zinc-800">Sun Rig & Key Light</div>
+
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Sun Azimuth</span>
+                  <span className="font-mono tabular-nums">
+                    {Math.round(project.lighting.sunAzimuth ?? 42)}°
+                  </span>
                 </span>
-              </span>
-              <input
-                type="range"
-                min={0.1}
-                max={2.0}
-                step={0.05}
-                value={project.lighting.hdriIntensity ?? 1.0}
-                onChange={(e) => onUpdateLighting({ hdriIntensity: Number(e.target.value) })}
-                className="mt-1 w-full accent-blue-600"
-              />
-            </label>
+                <input
+                  type="range"
+                  min={0}
+                  max={360}
+                  step={5}
+                  value={project.lighting.sunAzimuth ?? 42}
+                  onChange={(e) => onUpdateLighting({ sunAzimuth: Number(e.target.value) })}
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
 
-            <label className="block text-xs text-zinc-700">
-              <span className="flex justify-between">
-                <span>Interior Lamp Glow</span>
-                <span className="font-mono tabular-nums">
-                  {(project.lighting.interiorGlow ?? 0.75).toFixed(2)}
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Sun Elevation</span>
+                  <span className="font-mono tabular-nums">
+                    {Math.round(project.lighting.sunElevation ?? 48)}°
+                  </span>
                 </span>
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={2.0}
-                step={0.05}
-                value={project.lighting.interiorGlow ?? 0.75}
-                onChange={(e) => onUpdateLighting({ interiorGlow: Number(e.target.value) })}
-                className="mt-1 w-full accent-blue-600"
-              />
-            </label>
+                <input
+                  type="range"
+                  min={10}
+                  max={85}
+                  step={1}
+                  value={project.lighting.sunElevation ?? 48}
+                  onChange={(e) => onUpdateLighting({ sunElevation: Number(e.target.value) })}
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
 
-            <label className="block text-xs text-zinc-700">
-              <span className="flex justify-between">
-                <span>Ambient Light</span>
-                <span className="font-mono tabular-nums">{project.lighting.ambientIntensity.toFixed(2)}</span>
-              </span>
-              <input
-                type="range"
-                min={0.05}
-                max={1.2}
-                step={0.05}
-                value={project.lighting.ambientIntensity}
-                onChange={(e) => onUpdateLighting({ ambientIntensity: Number(e.target.value) })}
-                className="mt-1 w-full accent-blue-600"
-              />
-            </label>
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Sunlight Intensity</span>
+                  <span className="font-mono tabular-nums">
+                    {project.lighting.directionalIntensity.toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={3.5}
+                  step={0.05}
+                  value={project.lighting.directionalIntensity}
+                  onChange={(e) =>
+                    onUpdateLighting({ directionalIntensity: Number(e.target.value) })
+                  }
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
 
-            <label className="block text-xs text-zinc-700">
-              <span className="flex justify-between">
-                <span>Sunlight Intensity</span>
-                <span className="font-mono tabular-nums">{project.lighting.directionalIntensity.toFixed(2)}</span>
-              </span>
-              <input
-                type="range"
-                min={0.2}
-                max={3.0}
-                step={0.05}
-                value={project.lighting.directionalIntensity}
-                onChange={(e) => onUpdateLighting({ directionalIntensity: Number(e.target.value) })}
-                className="mt-1 w-full accent-blue-600"
-              />
-            </label>
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Color Temperature</span>
+                  <span className="font-mono tabular-nums">
+                    {project.lighting.colorTemperature} K
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={2700}
+                  max={7500}
+                  step={100}
+                  value={project.lighting.colorTemperature}
+                  onChange={(e) =>
+                    onUpdateLighting({ colorTemperature: Number(e.target.value) })
+                  }
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
+            </div>
 
-            <label className="block text-xs text-zinc-700">
-              <span className="flex justify-between">
-                <span>Color Temperature</span>
-                <span className="font-mono tabular-nums">{project.lighting.colorTemperature} K</span>
-              </span>
-              <input
-                type="range"
-                min={2700}
-                max={6500}
-                step={100}
-                value={project.lighting.colorTemperature}
-                onChange={(e) => onUpdateLighting({ colorTemperature: Number(e.target.value) })}
-                className="mt-1 w-full accent-blue-600"
-              />
-            </label>
+            {/* Fill, Bounce & Practical Interior Lights */}
+            <div className="space-y-2.5 border-t border-stone-200 pt-3">
+              <div className="text-xs font-semibold text-zinc-800">Fill & Practical Lamps</div>
 
-            <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
-              <span>Show Blurred HDRI Backdrop</span>
-              <input
-                type="checkbox"
-                checked={project.lighting.showHdriBackdrop ?? true}
-                onChange={(e) => onUpdateLighting({ showHdriBackdrop: e.target.checked })}
-                className="h-4 w-4 accent-blue-600"
-              />
-            </label>
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Ambient Fill</span>
+                  <span className="font-mono tabular-nums">
+                    {project.lighting.ambientIntensity.toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1.2}
+                  step={0.05}
+                  value={project.lighting.ambientIntensity}
+                  onChange={(e) =>
+                    onUpdateLighting({ ambientIntensity: Number(e.target.value) })
+                  }
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
 
-            <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
-              <span>Cast Dynamic Shadows</span>
-              <input
-                type="checkbox"
-                checked={project.lighting.shadowsEnabled}
-                onChange={(e) => onUpdateLighting({ shadowsEnabled: e.target.checked })}
-                className="h-4 w-4 accent-blue-600"
-              />
-            </label>
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Sky / Ground Bounce</span>
+                  <span className="font-mono tabular-nums">
+                    {(project.lighting.hemisphereIntensity ?? 0.45).toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1.5}
+                  step={0.05}
+                  value={project.lighting.hemisphereIntensity ?? 0.45}
+                  onChange={(e) =>
+                    onUpdateLighting({ hemisphereIntensity: Number(e.target.value) })
+                  }
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
 
-            <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
-              <span>Show Ceiling Slab</span>
-              <input
-                type="checkbox"
-                checked={project.settings.showCeiling}
-                onChange={(e) => onUpdateSettings({ showCeiling: e.target.checked })}
-                className="h-4 w-4 accent-blue-600"
-              />
-            </label>
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Rim Counter-Fill</span>
+                  <span className="font-mono tabular-nums">
+                    {(project.lighting.rimFillIntensity ?? 0.38).toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1.5}
+                  step={0.05}
+                  value={project.lighting.rimFillIntensity ?? 0.38}
+                  onChange={(e) =>
+                    onUpdateLighting({ rimFillIntensity: Number(e.target.value) })
+                  }
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
 
-            <div className="pt-2">
-              <div className="text-xs font-medium text-zinc-800">
-                Local HDRI Environment ({assets.filter((a) => a.category === 'hdri').length})
-              </div>
-              <div className="mt-1.5 max-h-56 space-y-1.5 overflow-y-auto pr-0.5">
-                {assets
-                  .filter((a) => a.category === 'hdri')
-                  .map((hdri) => (
-                    <button
-                      key={hdri.id}
-                      type="button"
-                      onClick={() => onUpdateLighting({ hdriId: hdri.id })}
-                      className={`flex w-full items-center gap-2 rounded border p-1.5 text-left text-xs ${
-                        project.lighting.hdriId === hdri.id
-                          ? 'border-blue-600 bg-blue-50/70 font-medium text-blue-900'
-                          : 'border-stone-200 hover:bg-stone-50'
-                      }`}
-                    >
-                      {hdri.thumbnail ? (
-                        <img
-                          src={hdri.thumbnail}
-                          alt={hdri.name}
-                          loading="lazy"
-                          className="h-7 w-11 shrink-0 rounded object-cover"
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Interior Lamp Glow</span>
+                  <span className="font-mono tabular-nums">
+                    {(project.lighting.interiorGlow ?? 0.8).toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={2.5}
+                  step={0.05}
+                  value={project.lighting.interiorGlow ?? 0.8}
+                  onChange={(e) => onUpdateLighting({ interiorGlow: Number(e.target.value) })}
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
+
+              <div>
+                <div className="text-[11px] font-medium text-zinc-700">Interior Lamp Tint</div>
+                <div className="mt-1 grid grid-cols-4 gap-1.5">
+                  {(
+                    [
+                      { label: 'Candle', hex: '#ffb870' },
+                      { label: 'Warm', hex: '#ffd6a0' },
+                      { label: 'Soft', hex: '#fff3e0' },
+                      { label: 'Cool', hex: '#dbeafe' },
+                    ] as const
+                  ).map((tint) => {
+                    const active = (project.lighting.interiorLightColor ?? '#ffd6a0') === tint.hex;
+                    return (
+                      <button
+                        key={tint.label}
+                        type="button"
+                        onClick={() => onUpdateLighting({ interiorLightColor: tint.hex })}
+                        className={`flex items-center justify-center gap-1 rounded border py-1 text-[10px] font-medium ${
+                          active
+                            ? 'border-blue-600 bg-blue-50 text-blue-900'
+                            : 'border-stone-200 text-zinc-700 hover:bg-stone-50'
+                        }`}
+                      >
+                        <span
+                          className="h-2.5 w-2.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: tint.hex }}
                         />
-                      ) : (
-                        <div className="flex h-7 w-11 shrink-0 items-center justify-center rounded bg-stone-100">
-                          <Sparkles className="h-3.5 w-3.5 text-zinc-500" />
-                        </div>
-                      )}
-                      <span className="min-w-0 flex-1 truncate">{hdri.name}</span>
-                      <span className="text-[10px] text-zinc-500">1K</span>
-                    </button>
-                  ))}
+                        {tint.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+            </div>
+
+            {/* Tone Mapping, Exposure & Shadows */}
+            <div className="space-y-2.5 border-t border-stone-200 pt-3">
+              <div className="text-xs font-semibold text-zinc-800">Tone Mapping & Shadows</div>
+
+              <label className="block text-xs text-zinc-700">
+                <span className="font-medium">Tone Mapping</span>
+                <select
+                  value={project.lighting.toneMapping ?? 'aces'}
+                  onChange={(e) =>
+                    onUpdateLighting({ toneMapping: e.target.value as ToneMappingMode })
+                  }
+                  className="mt-1 w-full rounded border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-zinc-800 focus:border-blue-500 focus:outline-none"
+                >
+                  {TONE_MAPPING_OPTIONS.map((tm) => (
+                    <option key={tm.id} value={tm.id}>
+                      {tm.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>Exposure</span>
+                  <span className="font-mono tabular-nums">
+                    {(project.lighting.exposure ?? 1.08).toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0.5}
+                  max={2.0}
+                  step={0.02}
+                  value={project.lighting.exposure ?? 1.08}
+                  onChange={(e) => onUpdateLighting({ exposure: Number(e.target.value) })}
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
+
+              <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
+                <span>Dynamic Sun Shadows</span>
+                <input
+                  type="checkbox"
+                  checked={project.lighting.shadowsEnabled}
+                  onChange={(e) => onUpdateLighting({ shadowsEnabled: e.target.checked })}
+                  className="h-4 w-4 accent-blue-600"
+                />
+              </label>
+
+              <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
+                <span>Floor Contact Shadows</span>
+                <input
+                  type="checkbox"
+                  checked={project.lighting.contactShadowsEnabled ?? true}
+                  onChange={(e) =>
+                    onUpdateLighting({ contactShadowsEnabled: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-blue-600"
+                />
+              </label>
+
+              <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
+                <span>Show Ceiling Slab</span>
+                <input
+                  type="checkbox"
+                  checked={project.settings.showCeiling}
+                  onChange={(e) => onUpdateSettings({ showCeiling: e.target.checked })}
+                  className="h-4 w-4 accent-blue-600"
+                />
+              </label>
             </div>
 
             {/* Lightweight Rule-Based Layout Checks */}
@@ -1301,6 +1508,212 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                       <span>{adv.message}</span>
                     </div>
                   ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Dedicated HDR, Shaders & Rendering Modes Tab */}
+        {tab === 'look' && (
+          <div className="space-y-4">
+            {/* Rendering Modes */}
+            <div>
+              <div className="text-xs font-semibold text-zinc-800">Rendering Mode</div>
+              <p className="mt-0.5 text-[11px] text-zinc-500">
+                Switch how geometry, topology, and scene passes are rendered.
+              </p>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                {RENDER_MODE_OPTIONS.map((rm) => {
+                  const active = (project.lighting.renderMode ?? 'shaded') === rm.id;
+                  return (
+                    <button
+                      key={rm.id}
+                      type="button"
+                      onClick={() => onUpdateLighting({ renderMode: rm.id as RenderMode })}
+                      className={`rounded border px-2.5 py-2 text-left transition ${
+                        active
+                          ? 'border-blue-600 bg-blue-50/80 text-blue-950'
+                          : 'border-stone-200 bg-stone-50 text-zinc-800 hover:border-blue-400 hover:bg-blue-50/40'
+                      }`}
+                    >
+                      <div className="text-[11px] font-semibold">{rm.label}</div>
+                      <div className="text-[10px] text-zinc-500">{rm.desc}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Surface Shaders */}
+            <div className="border-t border-stone-200 pt-3">
+              <div className="text-xs font-semibold text-zinc-800">Surface Shader</div>
+              <p className="mt-0.5 text-[11px] text-zinc-500">
+                GLSL material shading style (auto-switches to Full Shaded).
+              </p>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                {SHADER_OPTIONS.map((sh) => {
+                  const active =
+                    (project.lighting.shaderStyle ?? 'stylized') === sh.id &&
+                    (project.lighting.renderMode ?? 'shaded') === 'shaded';
+                  return (
+                    <button
+                      key={sh.id}
+                      type="button"
+                      onClick={() =>
+                        onUpdateLighting({
+                          shaderStyle: sh.id as ShaderStyle,
+                          renderMode: 'shaded',
+                        })
+                      }
+                      className={`rounded border px-2.5 py-2 text-left transition ${
+                        active
+                          ? 'border-blue-600 bg-blue-50/80 text-blue-950'
+                          : 'border-stone-200 bg-stone-50 text-zinc-800 hover:border-blue-400 hover:bg-blue-50/40'
+                      }`}
+                    >
+                      <div className="text-[11px] font-semibold">{sh.label}</div>
+                      <div className="text-[10px] text-zinc-500">{sh.desc}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* HDR Environments */}
+            <div className="space-y-2.5 border-t border-stone-200 pt-3">
+              <div className="flex items-center justify-between">
+                <div className="text-xs font-semibold text-zinc-800">HDR Environments</div>
+                <span className="text-[10px] text-zinc-500">
+                  {STYLIZED_HDRI_PRESETS.length + assets.filter((a) => a.category === 'hdri').length} total
+                </span>
+              </div>
+
+              <label className="block text-xs text-zinc-700">
+                <span className="flex justify-between">
+                  <span>HDRI Intensity</span>
+                  <span className="font-mono tabular-nums">
+                    {(project.lighting.hdriIntensity ?? 1.15).toFixed(2)}
+                  </span>
+                </span>
+                <input
+                  type="range"
+                  min={0.1}
+                  max={2.5}
+                  step={0.05}
+                  value={project.lighting.hdriIntensity ?? 1.15}
+                  onChange={(e) => onUpdateLighting({ hdriIntensity: Number(e.target.value) })}
+                  className="mt-1 w-full accent-blue-600"
+                />
+              </label>
+
+              <label className="flex items-center justify-between rounded border border-stone-200 px-3 py-2 text-xs text-zinc-800">
+                <span>Show Sky / HDRI Backdrop</span>
+                <input
+                  type="checkbox"
+                  checked={project.lighting.showHdriBackdrop ?? true}
+                  onChange={(e) => onUpdateLighting({ showHdriBackdrop: e.target.checked })}
+                  className="h-4 w-4 accent-blue-600"
+                />
+              </label>
+
+              {/* Filter Pills */}
+              <div className="flex gap-1 rounded bg-stone-100 p-0.5 text-[11px]">
+                {(
+                  [
+                    { id: 'all', label: 'All HDRs' },
+                    { id: 'stylized', label: `Stylized (${STYLIZED_HDRI_PRESETS.length})` },
+                    {
+                      id: 'local',
+                      label: `Studio .hdr (${assets.filter((a) => a.category === 'hdri').length})`,
+                    },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setHdriFilter(f.id)}
+                    className={`flex-1 rounded py-1 font-medium transition ${
+                      hdriFilter === f.id
+                        ? 'bg-white text-zinc-900 shadow-2xs'
+                        : 'text-zinc-600 hover:text-zinc-900'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              {(hdriFilter === 'all' || hdriFilter === 'stylized') && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-medium text-zinc-500">
+                    Stylized Procedural HDRs
+                  </div>
+                  {STYLIZED_HDRI_PRESETS.map((hdri) => (
+                    <button
+                      key={hdri.id}
+                      type="button"
+                      onClick={() => onUpdateLighting({ hdriId: hdri.id })}
+                      className={`flex w-full items-center gap-2 rounded border p-1.5 text-left text-xs ${
+                        project.lighting.hdriId === hdri.id
+                          ? 'border-blue-600 bg-blue-50/70 font-medium text-blue-900'
+                          : 'border-stone-200 hover:bg-stone-50'
+                      }`}
+                    >
+                      <div
+                        className="h-7 w-11 shrink-0 rounded border border-black/10"
+                        style={{
+                          background: `linear-gradient(180deg, ${hdri.zenithColor} 0%, ${hdri.midSkyColor} 52%, ${hdri.horizonColor} 100%)`,
+                        }}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate">{hdri.name}</div>
+                        <div className="truncate text-[10px] font-normal text-zinc-500">
+                          {hdri.subtitle}
+                        </div>
+                      </div>
+                      <span className="text-[10px] text-zinc-500">HDR</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {(hdriFilter === 'all' || hdriFilter === 'local') && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-medium text-zinc-500">
+                    Local Studio .hdr Environments
+                  </div>
+                  <div className="max-h-64 space-y-1.5 overflow-y-auto pr-0.5">
+                    {assets
+                      .filter((a) => a.category === 'hdri')
+                      .map((hdri) => (
+                        <button
+                          key={hdri.id}
+                          type="button"
+                          onClick={() => onUpdateLighting({ hdriId: hdri.id })}
+                          className={`flex w-full items-center gap-2 rounded border p-1.5 text-left text-xs ${
+                            project.lighting.hdriId === hdri.id
+                              ? 'border-blue-600 bg-blue-50/70 font-medium text-blue-900'
+                              : 'border-stone-200 hover:bg-stone-50'
+                          }`}
+                        >
+                          {hdri.thumbnail ? (
+                            <img
+                              src={hdri.thumbnail}
+                              alt={hdri.name}
+                              loading="lazy"
+                              className="h-7 w-11 shrink-0 rounded object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-7 w-11 shrink-0 items-center justify-center rounded bg-stone-100">
+                              <Sparkles className="h-3.5 w-3.5 text-zinc-500" />
+                            </div>
+                          )}
+                          <span className="min-w-0 flex-1 truncate">{hdri.name}</span>
+                          <span className="text-[10px] text-zinc-500">1K</span>
+                        </button>
+                      ))}
+                  </div>
                 </div>
               )}
             </div>

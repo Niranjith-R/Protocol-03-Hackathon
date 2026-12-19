@@ -27,15 +27,43 @@ export interface ProjectSettings {
   showCeiling: boolean;
 }
 
+export type ShaderStyle =
+  | 'stylized'
+  | 'cel'
+  | 'maquette'
+  | 'blueprint'
+  | 'halftone'
+  | 'pbr';
+
+export type RenderMode =
+  | 'shaded'
+  | 'clay-wire'
+  | 'wireframe'
+  | 'normals'
+  | 'xray'
+  | 'depth';
+
+export type ToneMappingMode = 'aces' | 'agx' | 'neutral' | 'reinhard' | 'linear';
+
 export interface LightingSettings {
   ambientIntensity: number;
   directionalIntensity: number;
-  colorTemperature: number; // Kelvin, e.g., 3000..6500
+  colorTemperature: number; // Kelvin, e.g., 2700..7500
   shadowsEnabled: boolean;
   hdriId: string;
   hdriIntensity?: number;
   interiorGlow?: number;
   showHdriBackdrop?: boolean;
+  shaderStyle?: ShaderStyle;
+  renderMode?: RenderMode;
+  toneMapping?: ToneMappingMode;
+  exposure?: number;
+  sunAzimuth?: number;
+  sunElevation?: number;
+  hemisphereIntensity?: number;
+  rimFillIntensity?: number;
+  contactShadowsEnabled?: boolean;
+  interiorLightColor?: string;
 }
 
 export interface Room {
