@@ -409,8 +409,8 @@ export function createSampleProject(): FloorPlanProject {
       },
       {
         id: 'obj-plant-bed',
-        assetId: 'plant-monstera',
-        name: 'Bedroom Plant',
+        assetId: 'plant-potted-01',
+        name: 'Ficus Potted Plant',
         position: [5.75, 0, 4.65],
         rotation: [0, 0, 0],
         scale: [1, 1, 1],

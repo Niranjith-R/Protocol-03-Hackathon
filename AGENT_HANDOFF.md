@@ -902,6 +902,22 @@ reason and any trade-offs.
     2.  Run the Session 3 webcam `getUserMedia` / MediaPipe gesture / Gizmo / Lighting preset click-through alongside the Sample Apartment default scene.
     3.  Review `git status` and commit all changes.
 
+### 2026-12-19 16:56 IST — GitHub Pages Deployment, Detailed README, Bedroom Ficus Plant & Auto-Opening Doors (Session 5)
+
+-   **Phase:** Production-ready for GitHub Pages (`Niranjith-R/Protocol-03-Hackathon`, branch `master`), documentation updated, and interactive walkthrough door + plant polish complete.
+-   **Completed & verified:**
+    -   **GitHub Pages Deployment Readiness (`.github/workflows/deploy.yml`, `vite.config.ts`, `public/.nojekyll`, `src/utils/assetUrl.ts`, `src/vite-env.d.ts`, `src/hooks/useAssetManifest.ts`, `src/components/HandGesturePanel.tsx`, `.gitignore`):**
+        -   Added `withBaseUrl()` using Vite's `import.meta.env.BASE_URL` and normalized manifest fetches + all `AssetEntry` paths/thumbnails/maps and MediaPipe local WASM/task URLs for subpath hosting (`/Protocol-03-Hackathon/`).
+        -   Configured `vite.config.ts` (`base: process.env.VITE_BASE_PATH || '/Protocol-03-Hackathon/'`), added `public/.nojekyll`, added `tsconfig.tsbuildinfo` to `.gitignore`, and created `.github/workflows/deploy.yml` targeting `main`/`master`.
+    -   **Bedroom Plant Update (`src/data/sampleProject.ts`):** Changed `obj-plant-bed` in `createSampleProject()` from `plant-monstera` to `plant-potted-01` (**Ficus Potted Plant**).
+    -   **Walkthrough Proximity Auto-Opening Doors (`src/components/Scene3D.tsx`):** Added `useDoorProximityHinge(walkthrough)` wrapping `NormalizedDoorModel` and `OpeningDoorSlot` fallback leaves around their jamb pivot (`hingeX = -width / 2 + 0.04`) while keeping door casings stationary. Walking within `1.9 m` of a door in Walkthrough mode smoothly swings it open (~86° away from the user's side) and smoothly closes it when walking away or exiting Walkthrough.
+    -   **Detailed Documentation (`README.md`):** Rewrote `README.md` covering Quick Start, GitHub Pages setup, 4-stage workflow, 3D gizmos & shortcuts, walkthrough + proximity doors, offline MediaPipe hand gestures & camera permission handling, shader/HDRI lighting system, bundled + on-demand asset architecture, and known limitations.
+-   **Verification after final edit:**
+    -   `npx tsc --noEmit && npm run build` (`tsc -b && vite build`) exited `0` (`✓ 2177 modules transformed`, `✓ built in 2.88s`).
+-   **Next actions:**
+    1.  Smoke-test walkthrough proximity door swinging, bedroom **Ficus Potted Plant**, on-demand Poly Haven asset streaming, and webcam gestures in a desktop browser (`npm run dev`).
+    2.  Enable **Settings → Pages → GitHub Actions** on GitHub and push to `master`.
+
 ------------------------------------------------------------------------
 
 # 11. Instructions to the Agent: Start Building

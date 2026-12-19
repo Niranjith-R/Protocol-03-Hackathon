@@ -664,6 +664,56 @@ const BayWindowAssembly: React.FC<{
   );
 };
 
+/**
+ * Smoothly swings a hinged door leaf open (~86 deg) away from the user when walking
+ * within 1.9 m in Walkthrough mode, and closes it when walking away or exiting walkthrough.
+ */
+function useDoorProximityHinge(walkthrough: boolean) {
+  const doorRootRef = useRef<THREE.Group>(null);
+  const hingeRef = useRef<THREE.Group>(null);
+  const openProgressRef = useRef(0);
+  const swingSignRef = useRef(1);
+  const worldPosRef = useRef(new THREE.Vector3());
+  const worldQuatRef = useRef(new THREE.Quaternion());
+  const normalRef = useRef(new THREE.Vector3());
+
+  useFrame((state, delta) => {
+    const root = doorRootRef.current;
+    const hinge = hingeRef.current;
+    if (!root || !hinge) return;
+
+    let targetOpen = 0;
+    if (walkthrough) {
+      root.getWorldPosition(worldPosRef.current);
+      const wp = worldPosRef.current;
+      const dx = state.camera.position.x - wp.x;
+      const dz = state.camera.position.z - wp.z;
+      const distXZ = Math.hypot(dx, dz);
+
+      if (distXZ < 1.9) {
+        targetOpen = 1;
+        // Choose swing direction before the door opens so it swings away from the walker
+        if (openProgressRef.current < 0.05) {
+          root.getWorldQuaternion(worldQuatRef.current);
+          normalRef.current.set(0, 0, 1).applyQuaternion(worldQuatRef.current);
+          const dot = normalRef.current.x * dx + normalRef.current.z * dz;
+          swingSignRef.current = dot >= 0 ? 1 : -1;
+        }
+      }
+    }
+
+    openProgressRef.current = THREE.MathUtils.damp(
+      openProgressRef.current,
+      targetOpen,
+      7.0,
+      Math.min(delta, 0.05),
+    );
+    hinge.rotation.y = openProgressRef.current * (Math.PI * 0.48) * swingSignRef.current;
+  });
+
+  return { doorRootRef, hingeRef };
+}
+
 const NormalizedDoorModel: React.FC<{
   url: string;
   width: number;
@@ -673,8 +723,11 @@ const NormalizedDoorModel: React.FC<{
   renderMode: RenderMode;
   maxDepthDist: number;
   selected: boolean;
-}> = ({ url, width, height, depth, shaderStyle, renderMode, maxDepthDist, selected }) => {
+  walkthrough: boolean;
+}> = ({ url, width, height, depth, shaderStyle, renderMode, maxDepthDist, selected, walkthrough }) => {
   const gltf = useGLTF(url);
+  const { doorRootRef, hingeRef } = useDoorProximityHinge(walkthrough);
+  const hingeX = -width / 2 + 0.04;
 
   const { scene, scaleVec, offsetVec, createdMats } = useMemo(() => {
     const cloned = gltf.scene.clone(true);
@@ -722,7 +775,7 @@ const NormalizedDoorModel: React.FC<{
   }, [createdMats]);
 
   return (
-    <group>
+    <group ref={doorRootRef}>
       {/* Subtle architectural door casing */}
       <mesh position={[-width / 2 + 0.02, height / 2, 0]} castShadow={renderMode !== 'xray'} receiveShadow>
         <boxGeometry args={[0.04, height, depth + 0.03]} />
@@ -737,7 +790,11 @@ const NormalizedDoorModel: React.FC<{
         <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#e6e1d7" roughness={0.62} envMapIntensity={0.35} />
       </mesh>
 
-      <primitive object={scene} position={offsetVec} scale={scaleVec} />
+      <group ref={hingeRef} position={[hingeX, 0, 0]}>
+        <group position={[-hingeX, 0, 0]}>
+          <primitive object={scene} position={offsetVec} scale={scaleVec} />
+        </group>
+      </group>
 
       {selected && (
         <mesh position={[0, height / 2, 0]}>
@@ -757,6 +814,7 @@ const WallMesh: React.FC<{
   shaderStyle: ShaderStyle;
   renderMode: RenderMode;
   maxDepthDist: number;
+  walkthrough: boolean;
   selectedId: string | null;
   selectedKind: 'wall' | 'opening' | null;
   onSelectWall: () => void;
@@ -769,6 +827,7 @@ const WallMesh: React.FC<{
   shaderStyle,
   renderMode,
   maxDepthDist,
+  walkthrough,
   selectedId,
   selectedKind,
   onSelectWall,
@@ -883,6 +942,7 @@ const WallMesh: React.FC<{
                 renderMode={renderMode}
                 maxDepthDist={maxDepthDist}
                 selected={isOpSelected}
+                walkthrough={walkthrough}
               />
             )}
           </group>
@@ -956,6 +1016,7 @@ const OpeningDoorSlot: React.FC<{
   renderMode: RenderMode;
   maxDepthDist: number;
   selected: boolean;
+  walkthrough: boolean;
 }> = ({
   asset,
   width,
@@ -965,19 +1026,26 @@ const OpeningDoorSlot: React.FC<{
   renderMode,
   maxDepthDist,
   selected,
+  walkthrough,
 }) => {
   const { resolved } = useResolvedAsset(asset);
+  const { doorRootRef, hingeRef } = useDoorProximityHinge(walkthrough);
+  const hingeX = -width / 2 + 0.04;
   const fallback = (
-    <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
-      <boxGeometry args={[width - 0.04, height - 0.02, 0.05]} />
-      <StylizedStandardMaterial
-        shaderStyle={shaderStyle}
-        renderMode={renderMode}
-        maxDepthDist={maxDepthDist}
-        color="#8b5e3c"
-        roughness={0.65}
-      />
-    </mesh>
+    <group ref={doorRootRef}>
+      <group ref={hingeRef} position={[hingeX, 0, 0]}>
+        <mesh position={[-hingeX, height / 2, 0]} castShadow receiveShadow>
+          <boxGeometry args={[width - 0.04, height - 0.02, 0.05]} />
+          <StylizedStandardMaterial
+            shaderStyle={shaderStyle}
+            renderMode={renderMode}
+            maxDepthDist={maxDepthDist}
+            color="#8b5e3c"
+            roughness={0.65}
+          />
+        </mesh>
+      </group>
+    </group>
   );
 
   if (!resolved?.path) {
@@ -996,6 +1064,7 @@ const OpeningDoorSlot: React.FC<{
           renderMode={renderMode}
           maxDepthDist={maxDepthDist}
           selected={selected}
+          walkthrough={walkthrough}
         />
       </Suspense>
     </ModelErrorBoundary>
@@ -1919,6 +1988,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({
             shaderStyle={shaderStyle}
             renderMode={renderMode}
             maxDepthDist={maxDepthDist}
+            walkthrough={walkthrough}
             selectedId={selected?.id ?? null}
             selectedKind={
               selected?.kind === 'wall' || selected?.kind === 'opening' ? selected.kind : null
