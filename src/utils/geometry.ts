@@ -72,11 +72,18 @@ export function buildWallBlocks(wall: Wall, openings: Opening[]): WallSegmentBlo
   const len = wallLength(wall);
   if (len < 0.05) return [];
 
+  // Filter and clamp openings to this wall
   const wallOpenings = openings
     .filter((o) => o.wallId === wall.id)
     .map((o) => {
-      const start = Math.max(0.05, Math.min(len - 0.1, o.offset));
-      const end = Math.max(start + 0.05, Math.min(len - 0.05, o.offset + o.width));
+      // Clamp offset and width to stay within wall bounds
+      const maxOffset = Math.max(0.05, len - o.width - 0.05);
+      const clampedOffset = Math.max(0.05, Math.min(maxOffset, o.offset));
+      const maxWidth = len - clampedOffset - 0.05;
+      const clampedWidth = Math.min(o.width, maxWidth);
+      
+      const start = clampedOffset;
+      const end = Math.min(len - 0.05, clampedOffset + clampedWidth);
       const sill = Math.max(0, Math.min(wall.height - 0.1, o.sillHeight));
       const top = Math.max(sill + 0.1, Math.min(wall.height, sill + o.height));
       return { start, end, sill, top };
@@ -87,6 +94,7 @@ export function buildWallBlocks(wall: Wall, openings: Opening[]): WallSegmentBlo
   let cursor = 0;
 
   for (const op of wallOpenings) {
+    // Add wall segment before the opening
     if (op.start > cursor + 0.01) {
       const w = op.start - cursor;
       blocks.push({
@@ -96,7 +104,10 @@ export function buildWallBlocks(wall: Wall, openings: Opening[]): WallSegmentBlo
         height: wall.height,
       });
     }
+    
     const opW = op.end - op.start;
+    
+    // Add sill block (below window, or floor-level for doors if sill > 0)
     if (op.sill > 0.01) {
       blocks.push({
         localX: op.start + opW / 2,
@@ -105,6 +116,8 @@ export function buildWallBlocks(wall: Wall, openings: Opening[]): WallSegmentBlo
         height: op.sill,
       });
     }
+    
+    // Add lintel block (above opening)
     if (wall.height - op.top > 0.01) {
       const lintelH = wall.height - op.top;
       blocks.push({
@@ -114,9 +127,11 @@ export function buildWallBlocks(wall: Wall, openings: Opening[]): WallSegmentBlo
         height: lintelH,
       });
     }
+    
     cursor = Math.max(cursor, op.end);
   }
 
+  // Add final wall segment after last opening
   if (len - cursor > 0.01) {
     const w = len - cursor;
     blocks.push({

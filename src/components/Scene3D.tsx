@@ -165,11 +165,16 @@ const RoomMesh: React.FC<{
     geo.rotateX(-Math.PI / 2);
     geo.translate(0, -floorThickness, 0);
 
+    // Apply proper UV mapping for floor textures
+    // Use world-space UVs so textures are consistent across rooms
     const pos = geo.attributes.position;
     const uv = geo.attributes.uv;
     if (pos && uv) {
+      // UV scale of 1 means 1 meter = 1 texture tile
+      // Use 0.5 for more reasonable tiling (2m per tile)
+      const uvScale = 0.5;
       for (let i = 0; i < pos.count; i++) {
-        uv.setXY(i, pos.getX(i) * 0.45, pos.getZ(i) * 0.45);
+        uv.setXY(i, pos.getX(i) * uvScale, pos.getZ(i) * uvScale);
       }
       uv.needsUpdate = true;
       geo.setAttribute('uv2', uv.clone());
@@ -227,9 +232,10 @@ const WallBlockMesh: React.FC<{
   selected: boolean;
   onSelect: () => void;
 }> = ({ width, height, depth, localX, localY, materialAsset, selected, onSelect }) => {
+  // Create box geometry centered at origin with world-aligned UVs
   const geometry = useMemo(
-    () => createWorldAlignedBoxGeometry(width, height, depth, localX, localY, 0.42),
-    [width, height, depth, localX, localY],
+    () => createWorldAlignedBoxGeometry(width, height, depth, 0, 0, 0.42),
+    [width, height, depth],
   );
 
   useEffect(() => {
@@ -762,6 +768,7 @@ const LocalHdriEnvironment: React.FC<{
 }> = ({ url, intensity, showBackdrop }) => {
   const { gl, scene } = useThree();
   const envTargetRef = useRef<THREE.WebGLRenderTarget | null>(null);
+  const pmremRef = useRef<THREE.PMREMGenerator | null>(null);
 
   useEffect(() => {
     if (!url) {
@@ -771,23 +778,30 @@ const LocalHdriEnvironment: React.FC<{
     }
 
     let cancelled = false;
-    const pmrem = new THREE.PMREMGenerator(gl);
-    pmrem.compileEquirectangularShader();
+    
+    // Create PMREMGenerator once
+    if (!pmremRef.current) {
+      pmremRef.current = new THREE.PMREMGenerator(gl);
+      pmremRef.current.compileEquirectangularShader();
+    }
+    const pmrem = pmremRef.current;
 
-    new RGBELoader().load(
+    const loader = new RGBELoader();
+    loader.load(
       url,
       (hdrTex) => {
         if (cancelled) {
           hdrTex.dispose();
-          pmrem.dispose();
           return;
         }
         hdrTex.mapping = THREE.EquirectangularReflectionMapping;
         const nextTarget = pmrem.fromEquirectangular(hdrTex);
         hdrTex.dispose();
-        pmrem.dispose();
 
-        if (envTargetRef.current) envTargetRef.current.dispose();
+        // Dispose previous target
+        if (envTargetRef.current) {
+          envTargetRef.current.dispose();
+        }
         envTargetRef.current = nextTarget;
 
         scene.environment = nextTarget.texture;
@@ -801,32 +815,41 @@ const LocalHdriEnvironment: React.FC<{
         }
       },
       undefined,
-      () => {
-        pmrem.dispose();
+      (err) => {
+        console.warn('Failed to load HDRI:', url, err);
+        scene.background = new THREE.Color('#E3DFD6');
       },
     );
 
     return () => {
       cancelled = true;
     };
-  }, [gl, scene, url]);
+  }, [gl, scene, url, intensity, showBackdrop]);
 
+  // Update intensity and backdrop without reloading HDRI
   useEffect(() => {
-    scene.environmentIntensity = intensity;
-    if (envTargetRef.current && showBackdrop) {
-      scene.background = envTargetRef.current.texture;
-      scene.backgroundBlurriness = 0.72;
-      scene.backgroundIntensity = 0.78;
-    } else {
-      scene.background = new THREE.Color('#E3DFD6');
+    if (envTargetRef.current) {
+      scene.environmentIntensity = intensity;
+      if (showBackdrop) {
+        scene.background = envTargetRef.current.texture;
+        scene.backgroundBlurriness = 0.72;
+        scene.backgroundIntensity = 0.78;
+      } else {
+        scene.background = new THREE.Color('#E3DFD6');
+      }
     }
   }, [intensity, showBackdrop, scene]);
 
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (envTargetRef.current) {
         envTargetRef.current.dispose();
         envTargetRef.current = null;
+      }
+      if (pmremRef.current) {
+        pmremRef.current.dispose();
+        pmremRef.current = null;
       }
     };
   }, []);
@@ -844,10 +867,11 @@ const WalkthroughController: React.FC<{
   const keys = useRef<Record<string, boolean>>({});
   const forward = useRef(new THREE.Vector3());
   const right = useRef(new THREE.Vector3());
-  const moveVec = useRef(new THREE.Vector3());
+  const velocity = useRef(new THREE.Vector3());
 
   useEffect(() => {
     if (!active) return;
+    // Position camera at eye level (1.62m is average eye height)
     camera.position.set(startCenter[0], 1.62, startCenter[1]);
     camera.lookAt(startCenter[0] + 1, 1.58, startCenter[1]);
   }, [active, camera, startCenter]);
@@ -870,51 +894,65 @@ const WalkthroughController: React.FC<{
   useFrame((_, delta) => {
     if (!active) return;
     const dt = Math.min(delta, 0.05);
+    // Walking speed: 2.5 m/s, sprint: 4.2 m/s
     const speed = keys.current['ShiftLeft'] ? 4.2 : 2.5;
 
+    // Turn with Q/E keys
     if (keys.current['KeyQ']) camera.rotation.y += 1.6 * dt;
     if (keys.current['KeyE']) camera.rotation.y -= 1.6 * dt;
 
+    // Get camera forward direction (flattened to XZ plane)
     camera.getWorldDirection(forward.current);
     forward.current.y = 0;
     forward.current.normalize();
     right.current.crossVectors(forward.current, camera.up).normalize();
 
-    moveVec.current.set(0, 0, 0);
-    if (keys.current['KeyW'] || keys.current['ArrowUp']) moveVec.current.add(forward.current);
-    if (keys.current['KeyS'] || keys.current['ArrowDown']) moveVec.current.sub(forward.current);
-    if (keys.current['KeyD'] || keys.current['ArrowRight']) moveVec.current.add(right.current);
-    if (keys.current['KeyA'] || keys.current['ArrowLeft']) moveVec.current.sub(right.current);
+    // Calculate movement
+    velocity.current.set(0, 0, 0);
+    if (keys.current['KeyW'] || keys.current['ArrowUp']) velocity.current.add(forward.current);
+    if (keys.current['KeyS'] || keys.current['ArrowDown']) velocity.current.sub(forward.current);
+    if (keys.current['KeyD'] || keys.current['ArrowRight']) velocity.current.add(right.current);
+    if (keys.current['KeyA'] || keys.current['ArrowLeft']) velocity.current.sub(right.current);
 
-    if (moveVec.current.lengthSq() > 0) {
-      moveVec.current.normalize().multiplyScalar(speed * dt);
-      const nextX = camera.position.x + moveVec.current.x;
-      const nextZ = camera.position.z + moveVec.current.z;
+    if (velocity.current.lengthSq() > 0) {
+      velocity.current.normalize().multiplyScalar(speed * dt);
+      const nextX = camera.position.x + velocity.current.x;
+      const nextZ = camera.position.z + velocity.current.z;
 
+      // Collision detection: check against each wall
       let blocked = false;
       for (const w of walls) {
         const hit = distancePointToSegment([nextX, nextZ], w.start, w.end);
-        if (hit.dist < w.thickness * 0.5 + 0.24) {
+        // Player radius + half wall thickness for collision
+        const playerRadius = 0.25;
+        const collisionDist = w.thickness * 0.5 + playerRadius;
+        
+        if (hit.dist < collisionDist) {
           const len = wallLength(w);
           const posAlong = hit.t * len;
+          
+          // Check if we're inside a doorway (can pass through)
           const insideDoor = openings.some(
             (op) =>
               op.wallId === w.id &&
               op.type === 'door' &&
-              posAlong >= op.offset + 0.1 &&
-              posAlong <= op.offset + op.width - 0.1,
+              posAlong >= op.offset + 0.15 &&
+              posAlong <= op.offset + op.width - 0.15,
           );
+          
           if (!insideDoor) {
             blocked = true;
             break;
           }
         }
       }
+      
       if (!blocked) {
         camera.position.x = nextX;
         camera.position.z = nextZ;
       }
     }
+    // Lock eye height
     camera.position.y = 1.62;
   });
 
@@ -931,31 +969,44 @@ const CameraRig: React.FC<{
   const { camera } = useThree();
   const controlsRef = useRef<OrbitControlsImpl>(null);
 
+  // Update focal length and far plane when bounds change
   useEffect(() => {
     if (camera instanceof THREE.PerspectiveCamera) {
       camera.setFocalLength(focalLengthMm);
-      camera.far = Math.max(180, bounds.span * 10);
+      camera.far = Math.max(180, bounds.span * 12);
       camera.updateProjectionMatrix();
     }
   }, [camera, focalLengthMm, bounds.span]);
 
+  // Position camera based on preset
   useEffect(() => {
     if (walkthrough) return;
     const { centerX, centerZ, span } = bounds;
     const controls = controlsRef.current;
 
+    // Calculate camera positions based on preset
+    let camX: number, camY: number, camZ: number;
+    
     if (presetTrigger.preset === 'top') {
-      camera.position.set(centerX, Math.max(6.5, span * 1.1), centerZ + 0.01);
+      // Top-down view: camera directly above, looking down
+      camX = centerX;
+      camY = Math.max(8, span * 1.2);
+      camZ = centerZ + 0.01; // Slight offset to avoid singularities
     } else if (presetTrigger.preset === 'front') {
-      camera.position.set(centerX, Math.max(2.2, span * 0.32), centerZ + Math.max(5.5, span * 0.95));
+      // Front view: camera in front of the scene
+      camX = centerX;
+      camY = Math.max(2.5, span * 0.35);
+      camZ = centerZ + Math.max(6, span * 0.9);
     } else {
-      camera.position.set(
-        centerX + Math.max(5.0, span * 0.75),
-        Math.max(4.4, span * 0.65),
-        centerZ + Math.max(5.0, span * 0.75),
-      );
+      // Isometric/default view: camera at 45-degree angle
+      camX = centerX + Math.max(5.0, span * 0.7);
+      camY = Math.max(4.5, span * 0.6);
+      camZ = centerZ + Math.max(5.0, span * 0.7);
     }
 
+    camera.position.set(camX, camY, camZ);
+
+    // Set orbit controls target
     if (controls) {
       controls.target.set(centerX, 0.85, centerZ);
       controls.update();
@@ -973,7 +1024,7 @@ const CameraRig: React.FC<{
       enableDamping
       dampingFactor={0.08}
       minDistance={1.2}
-      maxDistance={Math.max(60, bounds.span * 4.5)}
+      maxDistance={Math.max(60, bounds.span * 5)}
       maxPolarAngle={Math.PI / 2 - 0.02}
     />
   );

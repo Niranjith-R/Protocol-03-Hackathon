@@ -58,6 +58,7 @@ export function createWorldAlignedBoxGeometry(
   offsetY = 0,
   uvScale = 0.45,
 ): THREE.BoxGeometry {
+  // Create geometry centered at origin for proper positioning
   const geo = new THREE.BoxGeometry(width, height, depth);
   const pos = geo.attributes.position;
   const norm = geo.attributes.normal;
@@ -70,15 +71,17 @@ export function createWorldAlignedBoxGeometry(
     const nx = Math.abs(norm.getX(i));
     const ny = Math.abs(norm.getY(i));
 
+    // UVs are relative to world position - the offset is added when positioning the mesh
     if (ny > 0.5) {
-      // Top / bottom cap
-      uv.setXY(i, (x + offsetX) * uvScale, z * uvScale);
+      // Top / bottom cap - use X/Z plane for floor/ceiling textures
+      uv.setXY(i, x * uvScale + offsetX * uvScale, z * uvScale);
     } else if (nx > 0.5) {
-      // Left / right jamb face inside opening
+      // Left / right jamb face (side of wall) - use Z/Y
       uv.setXY(i, z * uvScale, (y + offsetY) * uvScale);
     } else {
-      // Front / back main wall face
-      uv.setXY(i, (x + offsetX) * uvScale, (y + offsetY) * uvScale);
+      // Front / back main wall face - use local X (along wall length) and Y (vertical)
+      // Note: for walls, the mesh will be positioned, so we don't add offsetX here
+      uv.setXY(i, x * uvScale, y * uvScale);
     }
   }
 

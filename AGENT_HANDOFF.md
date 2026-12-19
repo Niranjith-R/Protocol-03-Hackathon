@@ -815,6 +815,20 @@ reason and any trade-offs.
     2.  Optionally split `Scene3D` / `three` via dynamic `import()` if bundle-size optimization is desired, or add GLB/screenshot export.
     3.  Stage and commit all project files (`git add . && git commit -m "Build PlanCraft 3D floor-plan-to-3D MVP"`).
 
+### 2026-12-19 14:10 IST — Three.js Logic & Visual Fixes (Session 2)
+
+-   **Phase:** Bug fixes and improvements to Three.js rendering, geometry, and camera systems.
+-   **Fixed issues:**
+    -   **Wall block UV mapping (`src/components/Scene3D.tsx`, `src/utils/pbrMaterials.ts`):** Removed double-offset bug where geometry UVs were being offset AND mesh was positioned, causing texture misalignment. Now geometry is created centered at origin and mesh position handles world placement.
+    -   **Room floor UV scaling:** Changed from hardcoded 0.45 to 0.5 scale (1 meter = 2 texture tiles) for better floor texture appearance on varied room sizes.
+    -   **HDRI loader cleanup (`LocalHdriEnvironment`):** Fixed memory leak by properly managing PMREMGenerator lifecycle with refs, adding error handling for failed loads, and disposing resources on unmount.
+    -   **Walkthrough controller collision (`WalkthroughController`):** Renamed `moveVec` to `velocity`, improved collision detection with proper player radius (0.25m), better door clearance checks, and clearer variable naming.
+    -   **Camera rig positioning (`CameraRig`):** Improved camera positioning for top/front/isometric views with better bounds calculations and clearer coordinate handling.
+    -   **Wall block building (`buildWallBlocks` in `src/utils/geometry.ts`):** Better clamping of opening positions to prevent out-of-bounds geometry and cleaner block generation logic.
+    -   **Bundle code splitting (`vite.config.ts`):** Added proper chunk splitting: `three-vendor` (684 KB), `r3f-vendor` (377 KB), `index` (138 KB) for better caching and faster subsequent loads.
+-   **Build status:** `npm run build` succeeds with code-split chunks (no more single 1.2 MB bundle warning).
+-   **Dev server:** Running at `http://localhost:5173` for browser testing.
+
 ------------------------------------------------------------------------
 
 # 11. Instructions to the Agent: Start Building
