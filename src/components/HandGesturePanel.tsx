@@ -6,6 +6,7 @@ import {
   HAND_SKELETON_CONNECTIONS,
   HandGestureMode,
 } from '../utils/handGestures';
+import { withBaseUrl } from '../utils/assetUrl';
 
 export interface GestureDelta {
   mode: Exclude<HandGestureMode, 'idle'>;
@@ -25,9 +26,9 @@ interface HandGesturePanelProps {
   onPermissionStatusChange?: (status: CameraPermissionStatus) => void;
 }
 
-const LOCAL_WASM_PATH = '/mediapipe/wasm';
+const LOCAL_WASM_PATH = withBaseUrl('/mediapipe/wasm');
 const CDN_WASM_PATH = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.17/wasm';
-const LOCAL_MODEL_PATH = '/mediapipe/hand_landmarker.task';
+const LOCAL_MODEL_PATH = withBaseUrl('/mediapipe/hand_landmarker.task');
 const CDN_MODEL_PATH =
   'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 

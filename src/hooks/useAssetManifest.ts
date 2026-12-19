@@ -1,5 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AssetCategory, AssetEntry, AssetManifest } from '../types/assets';
+import { AssetCategory, AssetEntry, AssetManifest, PbrMaps } from '../types/assets';
+import { withBaseUrl } from '../utils/assetUrl';
+
+function normalizeAssetEntry(entry: AssetEntry): AssetEntry {
+  const maps: PbrMaps | undefined = entry.maps
+    ? {
+        map: withBaseUrl(entry.maps.map),
+        ...(entry.maps.normalMap ? { normalMap: withBaseUrl(entry.maps.normalMap) } : {}),
+        ...(entry.maps.roughnessMap ? { roughnessMap: withBaseUrl(entry.maps.roughnessMap) } : {}),
+        ...(entry.maps.aoMap ? { aoMap: withBaseUrl(entry.maps.aoMap) } : {}),
+        ...(entry.maps.metalnessMap ? { metalnessMap: withBaseUrl(entry.maps.metalnessMap) } : {}),
+        ...(entry.maps.displacementMap
+          ? { displacementMap: withBaseUrl(entry.maps.displacementMap) }
+          : {}),
+      }
+    : undefined;
+
+  return {
+    ...entry,
+    path: withBaseUrl(entry.path),
+    ...(entry.thumbnail ? { thumbnail: withBaseUrl(entry.thumbnail) } : {}),
+    ...(maps ? { maps } : {}),
+  };
+}
 
 export function useAssetManifest() {
   const [assets, setAssets] = useState<AssetEntry[]>([]);
@@ -8,14 +31,14 @@ export function useAssetManifest() {
 
   useEffect(() => {
     let active = true;
-    fetch('/assets/manifest/assets.json')
+    fetch(withBaseUrl('/assets/manifest/assets.json'))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<AssetManifest>;
       })
       .then((data) => {
         if (!active) return;
-        setAssets(data.assets ?? []);
+        setAssets((data.assets ?? []).map(normalizeAssetEntry));
         setLoading(false);
       })
       .catch((err) => {
