@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/PlanCraft/',
+  base: '/Protocol-03-Hackathon/',
 
   plugins: [react(), tailwindcss()],
 
