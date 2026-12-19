@@ -185,9 +185,9 @@
       "uri": "textures/potted_plant_01_leaves_nor_gl_1k.jpg"
     },
     {
-      "mimeType": "image/jpeg",
+      "mimeType": "image/png",
       "name": "potted_plant_01_leaves_diff.png",
-      "uri": "textures/potted_plant_01_leaves_diff_1k.jpg"
+      "uri": "textures/potted_plant_01_leaves_diff_1k.png"
     },
     {
       "mimeType": "image/jpeg",
@@ -241,7 +241,7 @@
       ],
       "min": [
         -0.21813175082206726,
-        6.146728992462158e-8,
+        6.146728992462158e-08,
         -0.21738101541996002
       ],
       "type": "VEC3"

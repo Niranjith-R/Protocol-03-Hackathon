@@ -2,18 +2,26 @@ import * as THREE from 'three';
 import { PbrMaps } from '../types/assets';
 
 const textureCache = new Map<string, THREE.Texture>();
+const promiseCache = new Map<string, Promise<THREE.Texture>>();
 const loader = new THREE.TextureLoader();
 
+function cacheKey(url: string, isColor: boolean): string {
+  return `${url}|${isColor ? 'srgb' : 'lin'}`;
+}
+
 /**
- * Loads and caches a PBR texture globally without disposing shared GPU textures
- * across React StrictMode double-renders.
+ * Loads and caches a PBR texture globally (deduplicating in-flight requests)
+ * without disposing shared GPU textures across React StrictMode double-renders.
  */
 export function loadCachedTexture(url: string, isColor = false): Promise<THREE.Texture> {
-  const key = `${url}|${isColor ? 'srgb' : 'lin'}`;
+  const key = cacheKey(url, isColor);
   const existing = textureCache.get(key);
   if (existing) return Promise.resolve(existing);
 
-  return new Promise((resolve, reject) => {
+  const inFlight = promiseCache.get(key);
+  if (inFlight) return inFlight;
+
+  const p = new Promise<THREE.Texture>((resolve, reject) => {
     loader.load(
       url,
       (tex) => {
@@ -23,12 +31,39 @@ export function loadCachedTexture(url: string, isColor = false): Promise<THREE.T
         tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
         tex.needsUpdate = true;
         textureCache.set(key, tex);
+        promiseCache.delete(key);
         resolve(tex);
       },
       undefined,
-      (err) => reject(err),
+      (err) => {
+        promiseCache.delete(key);
+        reject(err);
+      },
     );
   });
+
+  promiseCache.set(key, p);
+  return p;
+}
+
+export function getCachedPbrMapSet(maps?: PbrMaps): {
+  map: THREE.Texture;
+  normalMap?: THREE.Texture;
+  roughnessMap?: THREE.Texture;
+  aoMap?: THREE.Texture;
+} | null {
+  if (!maps?.map) return null;
+  const map = textureCache.get(cacheKey(maps.map, true));
+  if (!map) return null;
+  const normalMap = maps.normalMap ? textureCache.get(cacheKey(maps.normalMap, false)) : undefined;
+  if (maps.normalMap && !normalMap) return null;
+  const roughnessMap = maps.roughnessMap
+    ? textureCache.get(cacheKey(maps.roughnessMap, false))
+    : undefined;
+  if (maps.roughnessMap && !roughnessMap) return null;
+  const aoMap = maps.aoMap ? textureCache.get(cacheKey(maps.aoMap, false)) : undefined;
+  if (maps.aoMap && !aoMap) return null;
+  return { map, normalMap, roughnessMap, aoMap };
 }
 
 export async function loadPbrMapSet(maps: PbrMaps): Promise<{

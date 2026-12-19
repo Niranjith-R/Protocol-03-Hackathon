@@ -622,7 +622,7 @@ All showcased assets must already be local.
 -   [ ] GLB export.
 -   [ ] Screenshot export.
 -   [ ] WebXR/AR/VR.
--   [ ] Gesture controls.
+-   [x] Gesture controls.
 -   [ ] LLM-based design assistant.
 
 Do not attempt stretch goals until the must-work checklist is
@@ -734,6 +734,20 @@ reason and any trade-offs.
   2026-12-19              18 mm default camera    Provides spacious
                           focal length (12–35 mm  interior perspective in
                           adjustable Lens slider) Orbit and Walkthrough
+
+  2026-12-19              Procedural stylized     Keeps stylized sky/shader
+                          HDRIs + multi-shader    renders, toon/maquette/
+                          & render modes          blueprint modes & studio
+                                                  HDRIs 100% local
+
+  2026-12-19              Local MediaPipe WASM    Enables webcam Pinch=Orbit,
+                          + wrist-to-MCP ratio    Palm=Pan, V-Sign=Zoom with
+                          gesture classifier      no runtime CDN dependency
+
+  2026-12-19              Default Feature Tour    Explains local-only webcam
+                          with deferred webcam    usage up front and handles
+                          permission prompt       denied/missing cameras
+                                                  gracefully
   -----------------------------------------------------------------------
 
 ## Handoff log
@@ -828,6 +842,41 @@ reason and any trade-offs.
     -   **Bundle code splitting (`vite.config.ts`):** Added proper chunk splitting: `three-vendor` (684 KB), `r3f-vendor` (377 KB), `index` (138 KB) for better caching and faster subsequent loads.
 -   **Build status:** `npm run build` succeeds with code-split chunks (no more single 1.2 MB bundle warning).
 -   **Dev server:** Running at `http://localhost:5173` for browser testing.
+
+### 2026-12-19 16:08 IST — Lighting/Shader Overhaul, Gizmos, Texture Fixes, MediaPipe Gestures & Guided Tour (Session 3)
+
+-   **Phase:** Feature complete and build-verified (`npx tsc --noEmit && npm run build` exited `0`); ready for desktop browser webcam/WebGL verification and Git commit.
+-   **Completed & verified (build-verified):**
+    -   **Viewport Stability Fix (`src/components/Scene3D.tsx`):** Guarded camera preset / bounds auto-fitting against routine project edits (object transforms, lighting, materials) so the user's orbit/pan/zoom camera position no longer resets after changes unless explicitly reset or switching projects.
+    -   **Lighting, Stylized HDRI & Shader Overhaul (`src/utils/stylizedShaders.ts`, `src/types/floorplan.ts`, `src/components/Scene3D.tsx`, `src/components/RightInspector.tsx`):**
+        -   Added `ShaderStyle` (`stylized`, `cel`, `maquette`, `blueprint`, `halftone`, `pbr`), `RenderMode` (`shaded`, `clay-wire`, `wireframe`, `normals`, `xray`, `depth`), `ToneMappingMode` (`aces`, `agx`, `neutral`, `reinhard`, `linear`), sun azimuth/elevation, hemisphere/rim fill, exposure, and `STYLIZED_HDRI_PRESETS` (including Golden Dusk, Atelier Daylight, Blueprint Dusk, Terracotta Pastel, Nordic Mist).
+        -   Added a dedicated **Lighting** tab in `RightInspector.tsx` (`tab === 'lighting'`) to switch HDRIs, shader styles, render modes, tone mapping, lighting moods, and light intensities.
+        -   Normalized roughness/specular behavior on walls, floors, and frames so surfaces are matte/architectural rather than overly mirror-reflective when no roughness map or metallic tint applies.
+    -   **3D Transform Gizmos (`src/components/Scene3D.tsx`):** Integrated `@react-three/drei` `TransformControls` for selected 3D furniture/objects with **Translate**, **Rotate**, and **Scale** modes (`gizmoMode`), World/Local space toggle (`gizmoSpace`), snapping (`gizmoSnap`: 0.1 m / 15° / 0.05×), and Undo/Redo commit on drag end.
+    -   **First-Boot Texture Loading & Plant Leaf Fixes (`src/utils/pbrMaterials.ts`, `src/components/Scene3D.tsx`, `public/assets/models/plants/`):**
+        -   Fixed first-boot PBR texture loading via global deduplicated texture caching (`loadCachedTexture`, `loadPbrMapSet`, `getCachedPbrMapSet`) and proper state synchronization.
+        -   Restored missing leaf diffuse `.png` textures (`potted_plant_01_leaves_diff_1k.png`, `potted_plant_02_leaves_diff_1k.png`) and `.gltf` references on potted plant models; audited bed and plant PBR materials.
+    -   **Local MediaPipe Hand-Gesture Controls (`@mediapipe/tasks-vision`, `public/mediapipe/`, `src/utils/handGestures.ts`, `src/components/HandGesturePanel.tsx`, `src/components/Scene3D.tsx`, `src/App.tsx`):**
+        -   Bundled MediaPipe `hand_landmarker.task` and `wasm/` assets locally under `public/mediapipe/` (offline, no runtime CDN needed).
+        -   Implemented `classifyHandGesture` using wrist-to-MCP extension ratios and hysteresis thresholds so **Pinch** orbits, **Open Palm** pans, **V-Sign** (or two-hand pinch) zooms cleanly, and a closed fist clutches (`idle`).
+        -   Enabled hand gestures by default (`handGesturesEnabled = true`).
+    -   **Default Feature Tour & Camera Permission Handling (`src/components/FeatureTourModal.tsx`, `src/components/HandGesturePanel.tsx`, `src/components/Scene3D.tsx`, `src/App.tsx`):**
+        -   Added an interactive multi-step **Feature Tour** (`FeatureTourModal.tsx`, enabled on startup with a top-bar **Tour** button and an **End Tour** button to exit at any time).
+        -   Added a **Camera Permission Notice (Hand Gestures)** on the first tour page (`step.id === 'overview'`) informing users webcam access is strictly for local, on-device MediaPipe gesture tracking, offering **Enable Hand Gestures** vs **Use Mouse / Trackpad Only**, and deferring `navigator.mediaDevices.getUserMedia` via `deferCameraPrompt={showTour}` until the tour is dismissed.
+        -   Handled permission denial (`NotAllowedError` / `PermissionDeniedError`) and missing hardware (`NotFoundError` / `DevicesNotFoundError`) with `CameraPermissionStatus` state (`'prompt' | 'granted' | 'denied' | 'unavailable'`), toast notifications, address-bar re-enable instructions, and **Retry** / **Mouse Only** recovery actions while keeping full mouse/trackpad controls active.
+-   **Files created or changed in Session 3:**
+    -   Dependencies & local MediaPipe runtime: `package.json`, `public/mediapipe/hand_landmarker.task`, `public/mediapipe/wasm/**`
+    -   Plant textures: `public/assets/models/plants/ph-potted-plant-02/potted_plant_02_1k.gltf`, `public/assets/models/plants/ph-potted-plant-02/textures/potted_plant_02_leaves_diff_1k.png`, `public/assets/models/plants/plant-potted-01/polyhaven-potted_plant_01/potted_plant_01_1k.gltf`, `public/assets/models/plants/plant-potted-01/polyhaven-potted_plant_01/textures/potted_plant_01_leaves_diff_1k.png`
+    -   Source: `src/types/floorplan.ts`, `src/utils/stylizedShaders.ts`, `src/utils/pbrMaterials.ts`, `src/utils/handGestures.ts`, `src/components/Scene3D.tsx`, `src/components/RightInspector.tsx`, `src/components/HandGesturePanel.tsx`, `src/components/FeatureTourModal.tsx`, `src/App.tsx`
+-   **Commands verified after final edit:**
+    -   `npx tsc --noEmit && npm run build` (`tsc -b && vite build`) — exited `0` (`✓ 2175 modules transformed`, `✓ built in 4.83s`).
+-   **Limitations / pending live checks:**
+    -   Live browser webcam `getUserMedia` prompts, denied-permission browser recovery, MediaPipe hand-tracking latency, and WebGL gizmo/shader rendering were not executed from the CLI environment and require a live desktop browser test (`npm run dev`).
+    -   `eslint` is not installed in `node_modules`; static verification relies on `tsc --noEmit` and `tsc -b && vite build`.
+-   **Next three actions (priority order):**
+    1.  Launch `npm run dev` in a desktop browser with webcam access and verify the first-page Camera Permission Notice, deferred `getUserMedia` prompt, denied-camera recovery (**Retry** / **Mouse Only**), and Pinch/Palm/V-Sign hand gestures alongside mouse/trackpad orbit/pan/zoom.
+    2.  Click through the Lighting & Shaders tab presets (`Stylized` HDRIs, `ShaderStyle`, `RenderMode`, `ToneMapping`), 3D TransformControls gizmos (Translate/Rotate/Scale), and first-boot plant/bed/wall PBR textures.
+    3.  Review `git status` and commit all completed MVP and Session 3 changes once the browser smoke test passes.
 
 ------------------------------------------------------------------------
 

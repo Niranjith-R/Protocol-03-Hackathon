@@ -1,15 +1,29 @@
-import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Grid, OrbitControls, PointerLockControls, useGLTF } from '@react-three/drei';
+import {
+  ContactShadows,
+  Grid,
+  OrbitControls,
+  PointerLockControls,
+  TransformControls,
+  useGLTF,
+} from '@react-three/drei';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import {
+  ArrowDownToLine,
   Camera,
   Compass,
   Footprints,
+  Globe,
+  Hand,
+  Magnet,
   Maximize2,
+  Move,
   RotateCcw,
+  RotateCw,
+  Scaling,
   Eye,
   EyeOff,
   Sparkles,
@@ -17,6 +31,7 @@ import {
   Armchair,
   Trash2,
 } from 'lucide-react';
+import { CameraPermissionStatus, GestureDelta, HandGesturePanel } from './HandGesturePanel';
 import { AssetEntry, PbrMaps } from '../types/assets';
 import {
   FloorPlanProject,
@@ -39,7 +54,11 @@ import {
   wallAngle,
   wallLength,
 } from '../utils/geometry';
-import { createWorldAlignedBoxGeometry, loadPbrMapSet } from '../utils/pbrMaterials';
+import {
+  createWorldAlignedBoxGeometry,
+  getCachedPbrMapSet,
+  loadPbrMapSet,
+} from '../utils/pbrMaterials';
 import {
   applyStylizedShaderToMaterial,
   createDepthShaderMaterial,
@@ -54,6 +73,7 @@ import {
 } from '../utils/stylizedShaders';
 
 export type CameraPreset = 'isometric' | 'top' | 'front' | 'reset';
+export type GizmoMode = 'translate' | 'rotate' | 'scale';
 
 interface Scene3DProps {
   project: FloorPlanProject;
@@ -63,8 +83,13 @@ interface Scene3DProps {
   onToggleCeiling: () => void;
   onToggleHdriBackdrop?: () => void;
   onUpdateLighting?: (patch: Partial<LightingSettings>) => void;
+  onUpdateObject?: (id: string, patch: Partial<SceneObject>) => void;
   onPlaceFurniture?: () => void;
   onRemoveAllFurniture?: () => void;
+  handGesturesEnabled?: boolean;
+  onSetHandGesturesEnabled?: (enabled: boolean) => void;
+  deferCameraPrompt?: boolean;
+  onCameraPermissionChange?: (status: CameraPermissionStatus) => void;
 }
 
 class ModelErrorBoundary extends Component<
@@ -93,15 +118,31 @@ function useAsyncPbrMaps(maps?: PbrMaps) {
     normalMap?: THREE.Texture;
     roughnessMap?: THREE.Texture;
     aoMap?: THREE.Texture;
-  } | null>(null);
+  } | null>(() => getCachedPbrMapSet(maps));
+
+  const mapUrl = maps?.map;
+  const normalUrl = maps?.normalMap;
+  const roughUrl = maps?.roughnessMap;
+  const aoUrl = maps?.aoMap;
 
   useEffect(() => {
     let active = true;
-    if (!maps?.map) {
+    if (!mapUrl) {
       setLoaded(null);
       return;
     }
-    loadPbrMapSet(maps)
+    const spec: PbrMaps = {
+      map: mapUrl,
+      normalMap: normalUrl,
+      roughnessMap: roughUrl,
+      aoMap: aoUrl,
+    };
+    const sync = getCachedPbrMapSet(spec);
+    if (sync) {
+      setLoaded(sync);
+      return;
+    }
+    loadPbrMapSet(spec)
       .then((res) => {
         if (active) setLoaded(res);
       })
@@ -111,7 +152,7 @@ function useAsyncPbrMaps(maps?: PbrMaps) {
     return () => {
       active = false;
     };
-  }, [maps]);
+  }, [mapUrl, normalUrl, roughUrl, aoUrl]);
 
   return loaded;
 }
@@ -137,12 +178,17 @@ const StylizedStandardMaterial: React.FC<
   }, [depthMat]);
 
   const effectiveShader: ShaderStyle = renderMode === 'clay-wire' ? 'maquette' : shaderStyle;
+  const hasMap = Boolean(props.map);
+  const hasNormal = Boolean(props.normalMap);
+  const hasRough = Boolean(props.roughnessMap);
+  const hasAo = Boolean(props.aoMap);
+  const mapFlags = `${hasMap ? 1 : 0}${hasNormal ? 1 : 0}${hasRough ? 1 : 0}${hasAo ? 1 : 0}`;
 
   useEffect(() => {
     if (matRef.current && (renderMode === 'shaded' || renderMode === 'clay-wire')) {
       applyStylizedShaderToMaterial(matRef.current, effectiveShader);
     }
-  }, [effectiveShader, renderMode]);
+  }, [effectiveShader, renderMode, mapFlags, props.map, props.normalMap, props.roughnessMap, props.aoMap]);
 
   if (renderMode === 'normals') {
     return <meshNormalMaterial />;
@@ -168,7 +214,7 @@ const StylizedStandardMaterial: React.FC<
 
   return (
     <meshStandardMaterial
-      key={`${effectiveShader}-${renderMode}`}
+      key={`${effectiveShader}-${renderMode}-${mapFlags}`}
       ref={matRef}
       {...props}
       wireframe={renderMode === 'clay-wire'}
@@ -217,6 +263,7 @@ const CachedPbrMaterial: React.FC<{
       shaderStyle={shaderStyle}
       renderMode={renderMode}
       maxDepthDist={maxDepthDist}
+      color="#ffffff"
       map={maps.map}
       normalMap={maps.normalMap}
       normalScale={maps.normalMap ? new THREE.Vector2(normalScale, normalScale) : undefined}
@@ -889,6 +936,8 @@ const WallMesh: React.FC<{
   );
 };
 
+const round3 = (n: number) => Number(n.toFixed(3));
+
 const FurnitureObjectMesh: React.FC<{
   obj: SceneObject;
   asset?: AssetEntry;
@@ -896,8 +945,40 @@ const FurnitureObjectMesh: React.FC<{
   renderMode: RenderMode;
   maxDepthDist: number;
   selected: boolean;
+  gizmoActive: boolean;
+  gizmoMode: GizmoMode;
+  gizmoSpace: 'world' | 'local';
+  gizmoSnap: boolean;
   onSelect: () => void;
-}> = ({ obj, asset, shaderStyle, renderMode, maxDepthDist, selected, onSelect }) => {
+  onCommitTransform?: (patch: Partial<SceneObject>) => void;
+  onGizmoDraggingChange?: (dragging: boolean) => void;
+}> = ({
+  obj,
+  asset,
+  shaderStyle,
+  renderMode,
+  maxDepthDist,
+  selected,
+  gizmoActive,
+  gizmoMode,
+  gizmoSpace,
+  gizmoSnap,
+  onSelect,
+  onCommitTransform,
+  onGizmoDraggingChange,
+}) => {
+  const groupRef = useRef<THREE.Group>(null);
+  const draggingRef = useRef(false);
+
+  // Sync external state (initial mount, Inspector inputs, Undo/Redo) onto the Three.js Group when not actively dragging
+  useLayoutEffect(() => {
+    const grp = groupRef.current;
+    if (!grp || draggingRef.current) return;
+    grp.position.set(obj.position[0], obj.position[1], obj.position[2]);
+    grp.rotation.set(obj.rotation[0], obj.rotation[1], obj.rotation[2]);
+    grp.scale.set(obj.scale[0], obj.scale[1], obj.scale[2]);
+  }, [obj.position, obj.rotation, obj.scale]);
+
   const fallbackBox = (
     <mesh position={[0, 0.4, 0]} castShadow={renderMode !== 'xray'} receiveShadow>
       <boxGeometry args={[0.8, 0.8, 0.8]} />
@@ -911,33 +992,73 @@ const FurnitureObjectMesh: React.FC<{
     </mesh>
   );
 
+  const commitFromGroup = () => {
+    const grp = groupRef.current;
+    if (!grp || !onCommitTransform) return;
+    const clampScale = (v: number) => Math.max(0.15, Math.min(5.0, round3(v)));
+    const clampedY = Math.max(-0.5, Math.min(5.0, round3(grp.position.y)));
+    grp.position.y = clampedY;
+    onCommitTransform({
+      position: [round3(grp.position.x), clampedY, round3(grp.position.z)],
+      rotation: [round3(grp.rotation.x), round3(grp.rotation.y), round3(grp.rotation.z)],
+      scale: [
+        clampScale(grp.scale.x),
+        clampScale(grp.scale.y),
+        clampScale(grp.scale.z),
+      ],
+    });
+  };
+
   return (
-    <group
-      position={obj.position}
-      rotation={obj.rotation}
-      scale={obj.scale}
-      onClick={(e) => {
-        e.stopPropagation();
-        onSelect();
-      }}
-    >
-      {asset?.path ? (
-        <ModelErrorBoundary fallback={fallbackBox}>
-          <Suspense fallback={fallbackBox}>
-            <NormalizedFurnitureModel
-              url={asset.path}
-              colorTint={obj.colorTint}
-              shaderStyle={shaderStyle}
-              renderMode={renderMode}
-              maxDepthDist={maxDepthDist}
-              selected={selected}
-            />
-          </Suspense>
-        </ModelErrorBoundary>
-      ) : (
-        fallbackBox
+    <>
+      <group
+        ref={groupRef}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect();
+        }}
+      >
+        {asset?.path ? (
+          <ModelErrorBoundary fallback={fallbackBox}>
+            <Suspense fallback={fallbackBox}>
+              <NormalizedFurnitureModel
+                url={asset.path}
+                colorTint={obj.colorTint}
+                shaderStyle={shaderStyle}
+                renderMode={renderMode}
+                maxDepthDist={maxDepthDist}
+                selected={selected}
+              />
+            </Suspense>
+          </ModelErrorBoundary>
+        ) : (
+          fallbackBox
+        )}
+      </group>
+
+      {selected && gizmoActive && onCommitTransform && (
+        <TransformControls
+          object={groupRef as React.MutableRefObject<THREE.Object3D>}
+          mode={gizmoMode}
+          space={gizmoSpace}
+          size={0.85}
+          translationSnap={gizmoSnap ? 0.1 : null}
+          rotationSnap={gizmoSnap ? Math.PI / 12 : null}
+          scaleSnap={gizmoSnap ? 0.05 : null}
+          onMouseDown={() => {
+            draggingRef.current = true;
+            onGizmoDraggingChange?.(true);
+          }}
+          onMouseUp={() => {
+            draggingRef.current = false;
+            commitFromGroup();
+            window.setTimeout(() => {
+              onGizmoDraggingChange?.(false);
+            }, 60);
+          }}
+        />
       )}
-    </group>
+    </>
   );
 };
 
@@ -1287,11 +1408,53 @@ const CameraRig: React.FC<{
   projectId: string;
   focalLengthMm: number;
   walkthrough: boolean;
-}> = ({ presetTrigger, bounds, projectId, focalLengthMm, walkthrough }) => {
+  gestureHandlerRef?: React.MutableRefObject<((delta: GestureDelta) => void) | null>;
+}> = ({ presetTrigger, bounds, projectId, focalLengthMm, walkthrough, gestureHandlerRef }) => {
   const { camera } = useThree();
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const boundsRef = useRef(bounds);
   boundsRef.current = bounds;
+
+  // Bind webcam hand gesture handler directly to camera & OrbitControls without React re-renders
+  useEffect(() => {
+    if (!gestureHandlerRef) return;
+    gestureHandlerRef.current = (delta: GestureDelta) => {
+      const controls = controlsRef.current;
+      if (!controls || walkthrough) return;
+
+      const offset = new THREE.Vector3().subVectors(camera.position, controls.target);
+
+      if (delta.mode === 'orbit') {
+        const spherical = new THREE.Spherical().setFromVector3(offset);
+        spherical.theta -= delta.dx * 3.6;
+        spherical.phi = Math.max(0.08, Math.min(Math.PI / 2 - 0.03, spherical.phi - delta.dy * 2.4));
+        offset.setFromSpherical(spherical);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
+      } else if (delta.mode === 'pan') {
+        const dist = Math.max(1.2, offset.length());
+        const forward = new THREE.Vector3().subVectors(controls.target, camera.position).normalize();
+        const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
+        const camUp = new THREE.Vector3().crossVectors(right, forward).normalize();
+        const shift = new THREE.Vector3()
+          .addScaledVector(right, -delta.dx * dist * 1.15)
+          .addScaledVector(camUp, delta.dy * dist * 1.15);
+        camera.position.add(shift);
+        controls.target.add(shift);
+        controls.update();
+      } else if (delta.mode === 'zoom') {
+        const dist = Math.max(0.5, offset.length());
+        const maxDist = Math.max(60, boundsRef.current.span * 5);
+        const nextDist = Math.max(1.2, Math.min(maxDist, dist * Math.exp(delta.dz * 2.0)));
+        offset.setLength(nextDist);
+        camera.position.copy(controls.target).add(offset);
+        controls.update();
+      }
+    };
+    return () => {
+      gestureHandlerRef.current = null;
+    };
+  }, [camera, walkthrough, gestureHandlerRef]);
 
   // Update focal length and far plane when bounds change
   useEffect(() => {
@@ -1432,15 +1595,65 @@ export const Scene3D: React.FC<Scene3DProps> = ({
   onToggleCeiling,
   onToggleHdriBackdrop,
   onUpdateLighting,
+  onUpdateObject,
   onPlaceFurniture,
   onRemoveAllFurniture,
+  handGesturesEnabled,
+  onSetHandGesturesEnabled,
+  deferCameraPrompt = false,
+  onCameraPermissionChange,
 }) => {
   const [walkthrough, setWalkthrough] = useState(false);
+  const [localHandGestures, setLocalHandGestures] = useState(true);
+  const handGesturesActive = handGesturesEnabled ?? localHandGestures;
+  const setHandGesturesActive = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === 'function' ? next(handGesturesActive) : next;
+    if (onSetHandGesturesEnabled) onSetHandGesturesEnabled(resolved);
+    else setLocalHandGestures(resolved);
+  };
   const [focalLengthMm, setFocalLengthMm] = useState(18);
+  const [gizmoMode, setGizmoMode] = useState<GizmoMode>('translate');
+  const [gizmoSpace, setGizmoSpace] = useState<'world' | 'local'>('world');
+  const [gizmoSnap, setGizmoSnap] = useState(false);
+  const [gizmoEnabled, setGizmoEnabled] = useState(true);
+  const gizmoDraggingRef = useRef(false);
+  const gestureHandlerRef = useRef<((delta: GestureDelta) => void) | null>(null);
   const [presetTrigger, setPresetTrigger] = useState<{ preset: CameraPreset; seq: number }>({
     preset: 'isometric',
     seq: 0,
   });
+
+  // Keyboard shortcuts for 3D transform gizmos when not in walkthrough or typing in inputs
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (walkthrough) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === 'g') {
+        setGizmoEnabled(true);
+        setGizmoMode('translate');
+      } else if (k === 'e') {
+        setGizmoEnabled(true);
+        setGizmoMode('rotate');
+      } else if (k === 'r') {
+        setGizmoEnabled(true);
+        setGizmoMode('scale');
+      } else if (k === 'x') {
+        setGizmoSpace((s) => (s === 'world' ? 'local' : 'world'));
+      } else if (k === 'q') {
+        setGizmoEnabled((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [walkthrough]);
+
+  const selectedObject = useMemo(
+    () => (selected?.kind === 'object' ? project.objects.find((o) => o.id === selected.id) : undefined),
+    [project.objects, selected],
+  );
 
   const bounds = useMemo(() => projectBounds(project), [project]);
   const lightColor = useMemo(
@@ -1513,7 +1726,9 @@ export const Scene3D: React.FC<Scene3DProps> = ({
           toneMappingExposure: 1.08,
         }}
         camera={{ fov: 62, near: 0.08, far: 160, position: [9, 6.2, 9] }}
-        onPointerMissed={() => onSelect(null)}
+        onPointerMissed={() => {
+          if (!gizmoDraggingRef.current) onSelect(null);
+        }}
       >
         <RendererConfigController toneMapping={toneMapping} exposure={exposure} />
 
@@ -1653,7 +1868,17 @@ export const Scene3D: React.FC<Scene3DProps> = ({
             renderMode={renderMode}
             maxDepthDist={maxDepthDist}
             selected={selected?.kind === 'object' && selected.id === obj.id}
+            gizmoActive={gizmoEnabled && !walkthrough}
+            gizmoMode={gizmoMode}
+            gizmoSpace={gizmoSpace}
+            gizmoSnap={gizmoSnap}
             onSelect={() => onSelect({ kind: 'object', id: obj.id })}
+            onCommitTransform={
+              onUpdateObject ? (patch) => onUpdateObject(obj.id, patch) : undefined
+            }
+            onGizmoDraggingChange={(dragging) => {
+              gizmoDraggingRef.current = dragging;
+            }}
           />
         ))}
 
@@ -1663,6 +1888,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({
           projectId={project.project.id}
           focalLengthMm={focalLengthMm}
           walkthrough={walkthrough}
+          gestureHandlerRef={gestureHandlerRef}
         />
         <WalkthroughController
           active={walkthrough}
@@ -1825,10 +2051,29 @@ export const Scene3D: React.FC<Scene3DProps> = ({
             </div>
           )}
 
+          {!walkthrough && (
+            <button
+              type="button"
+              onClick={() => setHandGesturesActive((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium shadow-sm transition ${
+                handGesturesActive
+                  ? 'border-amber-500 bg-amber-500 text-zinc-950'
+                  : 'border-stone-200/90 bg-white/95 text-zinc-800 hover:bg-stone-100'
+              }`}
+              title="Control 3D camera using webcam MediaPipe hand gestures (Pinch: Orbit, Palm: Pan, V-Sign: Zoom)"
+            >
+              <Hand className="h-3.5 w-3.5" />
+              <span>Hand Gestures</span>
+            </button>
+          )}
+
           {!walkthrough ? (
             <button
               type="button"
-              onClick={() => setWalkthrough(true)}
+              onClick={() => {
+                setHandGesturesActive(false);
+                setWalkthrough(true);
+              }}
               className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-zinc-800"
             >
               <Footprints className="h-3.5 w-3.5 text-amber-400" />
@@ -1849,6 +2094,118 @@ export const Scene3D: React.FC<Scene3DProps> = ({
           )}
         </div>
       </div>
+
+      {/* Bottom-Left 3D Transform Gizmo Controls */}
+      {!walkthrough && onUpdateObject && (
+        <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2">
+          <div className="pointer-events-auto flex items-center gap-1 rounded-lg border border-stone-200/90 bg-white/95 p-1 shadow-sm backdrop-blur-xs">
+            {(
+              [
+                { id: 'translate', label: 'Move', keyHint: 'W', icon: <Move className="h-3.5 w-3.5" /> },
+                { id: 'rotate', label: 'Rotate', keyHint: 'E', icon: <RotateCw className="h-3.5 w-3.5" /> },
+                { id: 'scale', label: 'Scale', keyHint: 'R', icon: <Scaling className="h-3.5 w-3.5" /> },
+              ] as const
+            ).map((btn) => {
+              const active = gizmoEnabled && gizmoMode === btn.id;
+              return (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => {
+                    if (active) {
+                      setGizmoEnabled(false);
+                    } else {
+                      setGizmoEnabled(true);
+                      setGizmoMode(btn.id);
+                    }
+                  }}
+                  title={`${btn.label} gizmo (${btn.keyHint})`}
+                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-2xs'
+                      : 'text-zinc-700 hover:bg-stone-100'
+                  }`}
+                >
+                  {btn.icon}
+                  <span>{btn.label}</span>
+                  <kbd
+                    className={`rounded px-1 text-[10px] font-mono ${
+                      active ? 'bg-blue-500 text-white' : 'bg-stone-100 text-zinc-500'
+                    }`}
+                  >
+                    {btn.keyHint}
+                  </kbd>
+                </button>
+              );
+            })}
+
+            <div className="mx-0.5 h-4 w-px bg-stone-200" />
+
+            <button
+              type="button"
+              onClick={() => setGizmoSpace((s) => (s === 'world' ? 'local' : 'world'))}
+              title="Toggle World / Local gizmo axes (X)"
+              className="inline-flex items-center gap-1 rounded px-2 py-1.5 text-[11px] font-medium text-zinc-700 hover:bg-stone-100"
+            >
+              <Globe className="h-3.5 w-3.5 text-zinc-500" />
+              <span>{gizmoSpace === 'world' ? 'World' : 'Local'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setGizmoSnap((s) => !s)}
+              title="Snap (0.1m translate / 15° rotate / 0.05× scale)"
+              className={`inline-flex items-center gap-1 rounded px-2 py-1.5 text-[11px] font-medium transition ${
+                gizmoSnap
+                  ? 'bg-amber-100 text-amber-900'
+                  : 'text-zinc-700 hover:bg-stone-100'
+              }`}
+            >
+              <Magnet className="h-3.5 w-3.5" />
+              <span>Snap</span>
+            </button>
+
+            {selectedObject && (
+              <>
+                <div className="mx-0.5 h-4 w-px bg-stone-200" />
+                <button
+                  type="button"
+                  onClick={() =>
+                    onUpdateObject(selectedObject.id, {
+                      position: [selectedObject.position[0], 0, selectedObject.position[2]],
+                    })
+                  }
+                  title="Drop selected object onto floor level (Y = 0)"
+                  className="inline-flex items-center gap-1 rounded px-2 py-1.5 text-[11px] font-medium text-zinc-700 hover:bg-stone-100"
+                >
+                  <ArrowDownToLine className="h-3.5 w-3.5 text-zinc-500" />
+                  <span>Floor</span>
+                </button>
+              </>
+            )}
+          </div>
+
+          <div className="rounded-lg border border-stone-200/80 bg-white/90 px-2.5 py-1.5 text-[11px] text-zinc-600 shadow-2xs backdrop-blur-xs">
+            {selectedObject ? (
+              <span>
+                Gizmo attached to <strong className="font-medium text-zinc-900">{selectedObject.name}</strong>
+                {!gizmoEnabled && ' (hidden — press Q or W/E/R)'}
+              </span>
+            ) : (
+              <span>Click any 3D object to show Translate / Rotate / Scale gizmo</span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* MediaPipe Webcam Hand Gesture PIP */}
+      <HandGesturePanel
+        active={handGesturesActive && !walkthrough}
+        deferCamera={deferCameraPrompt}
+        onClose={() => setHandGesturesActive(false)}
+        onGestureDelta={(delta) => gestureHandlerRef.current?.(delta)}
+        onPermissionStatusChange={onCameraPermissionChange}
+      />
 
       {/* Walkthrough HUD */}
       {walkthrough && (

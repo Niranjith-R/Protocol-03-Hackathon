@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
+  BookOpen,
   Box,
   Compass,
   Download,
@@ -20,6 +21,8 @@ import { PlanEditor2D } from './components/PlanEditor2D';
 import { Scene3D } from './components/Scene3D';
 import { RightInspector } from './components/RightInspector';
 import { AttributionModal } from './components/AttributionModal';
+import { FeatureTourModal } from './components/FeatureTourModal';
+import type { CameraPermissionStatus } from './components/HandGesturePanel';
 import { assignRoomRolesAndMaterials, assignVariedWallMaterials, autoFurnishRooms } from './utils/autoFurnish';
 
 const LOCAL_STORAGE_KEY = 'plancraft3d_autosave_v1';
@@ -38,6 +41,10 @@ export const App: React.FC = () => {
   const [stage, setStage] = useState<WorkflowStage>('view3d');
   const [selected, setSelected] = useState<SelectedElement>(null);
   const [showAttribution, setShowAttribution] = useState(false);
+  const [showTour, setShowTour] = useState(true);
+  const [handGesturesEnabled, setHandGesturesEnabled] = useState(true);
+  const [cameraPermissionStatus, setCameraPermissionStatus] =
+    useState<CameraPermissionStatus>('prompt');
   const [saveToast, setSaveToast] = useState<string | null>(null);
 
   // Attach crisp blueprint preview to initial sample project on mount
@@ -203,6 +210,15 @@ export const App: React.FC = () => {
             <Info className="h-3.5 w-3.5 text-zinc-500" />
             Assets ({assets.length})
           </button>
+
+          <button
+            type="button"
+            onClick={() => setShowTour(true)}
+            className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-medium text-blue-800 hover:bg-blue-100"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-blue-600" />
+            Tour
+          </button>
         </div>
       </header>
 
@@ -296,8 +312,23 @@ export const App: React.FC = () => {
                 })
               }
               onUpdateLighting={(patch) => dispatch({ type: 'UPDATE_LIGHTING', patch })}
+              onUpdateObject={(id, patch) => dispatch({ type: 'UPDATE_OBJECT', id, patch })}
               onPlaceFurniture={handlePlaceFurniture}
               onRemoveAllFurniture={handleRemoveAllFurniture}
+              handGesturesEnabled={handGesturesEnabled}
+              onSetHandGesturesEnabled={(enabled) => {
+                setHandGesturesEnabled(enabled);
+                if (!enabled && cameraPermissionStatus === 'denied') {
+                  showToast('Continuing with mouse & trackpad controls.');
+                }
+              }}
+              deferCameraPrompt={showTour}
+              onCameraPermissionChange={(status) => {
+                setCameraPermissionStatus(status);
+                if (status === 'denied') {
+                  showToast('Camera permission declined — mouse & trackpad controls remain active.');
+                }
+              }}
             />
           )}
         </main>
@@ -362,6 +393,15 @@ export const App: React.FC = () => {
         open={showAttribution}
         assets={assets}
         onClose={() => setShowAttribution(false)}
+      />
+
+      <FeatureTourModal
+        open={showTour}
+        onClose={() => setShowTour(false)}
+        onNavigateStage={(nextStage) => setStage(nextStage)}
+        handGesturesEnabled={handGesturesEnabled}
+        onSetHandGesturesEnabled={setHandGesturesEnabled}
+        cameraPermissionStatus={cameraPermissionStatus}
       />
     </div>
   );
