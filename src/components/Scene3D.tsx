@@ -26,6 +26,7 @@ import {
   Scaling,
   Eye,
   EyeOff,
+  Loader2,
   Sparkles,
   X,
   Armchair,
@@ -33,6 +34,7 @@ import {
 } from 'lucide-react';
 import { CameraPermissionStatus, GestureDelta, HandGesturePanel } from './HandGesturePanel';
 import { AssetEntry, PbrMaps } from '../types/assets';
+import { useDownloadingAssets, useResolvedAsset } from '../utils/assetLoader';
 import {
   FloorPlanProject,
   LightingSettings,
@@ -243,7 +245,8 @@ const CachedPbrMaterial: React.FC<{
   normalScale = 0.75,
   aoMapIntensity = 0.65,
 }) => {
-  const maps = useAsyncPbrMaps(asset?.maps);
+  const { resolved } = useResolvedAsset(asset);
+  const maps = useAsyncPbrMaps(resolved?.maps);
 
   if (!maps) {
     return (
@@ -846,47 +849,18 @@ const WallMesh: React.FC<{
             }}
           >
             {op.type === 'window' ? (
-              op.assetId === 'window-bay' && asset?.path ? (
-                <ModelErrorBoundary
-                  fallback={
-                    <ArchitecturalWindowAssembly
-                      assetId={op.assetId}
-                      width={op.width}
-                      height={op.height}
-                      wallThickness={wall.thickness}
-                      shaderStyle={shaderStyle}
-                      renderMode={renderMode}
-                      maxDepthDist={maxDepthDist}
-                      selected={isOpSelected}
-                    />
-                  }
-                >
-                  <Suspense
-                    fallback={
-                      <ArchitecturalWindowAssembly
-                        assetId={op.assetId}
-                        width={op.width}
-                        height={op.height}
-                        wallThickness={wall.thickness}
-                        shaderStyle={shaderStyle}
-                        renderMode={renderMode}
-                        maxDepthDist={maxDepthDist}
-                        selected={isOpSelected}
-                      />
-                    }
-                  >
-                    <BayWindowAssembly
-                      url={asset.path}
-                      width={op.width}
-                      height={op.height}
-                      depth={wall.thickness}
-                      shaderStyle={shaderStyle}
-                      renderMode={renderMode}
-                      maxDepthDist={maxDepthDist}
-                      selected={isOpSelected}
-                    />
-                  </Suspense>
-                </ModelErrorBoundary>
+              op.assetId === 'window-bay' ? (
+                <OpeningBayWindowSlot
+                  asset={asset}
+                  assetId={op.assetId}
+                  width={op.width}
+                  height={op.height}
+                  wallThickness={wall.thickness}
+                  shaderStyle={shaderStyle}
+                  renderMode={renderMode}
+                  maxDepthDist={maxDepthDist}
+                  selected={isOpSelected}
+                />
               ) : (
                 <ArchitecturalWindowAssembly
                   assetId={op.assetId}
@@ -899,40 +873,132 @@ const WallMesh: React.FC<{
                   selected={isOpSelected}
                 />
               )
-            ) : asset?.path ? (
-              <ModelErrorBoundary
-                fallback={
-                  <mesh position={[0, op.height / 2, 0]} castShadow receiveShadow>
-                    <boxGeometry args={[op.width - 0.04, op.height - 0.02, 0.05]} />
-                    <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#8b5e3c" roughness={0.65} />
-                  </mesh>
-                }
-              >
-                <Suspense
-                  fallback={
-                    <mesh position={[0, op.height / 2, 0]} castShadow receiveShadow>
-                      <boxGeometry args={[op.width - 0.04, op.height - 0.02, 0.05]} />
-                      <StylizedStandardMaterial shaderStyle={shaderStyle} renderMode={renderMode} maxDepthDist={maxDepthDist} color="#8b5e3c" roughness={0.65} />
-                    </mesh>
-                  }
-                >
-                  <NormalizedDoorModel
-                    url={asset.path}
-                    width={op.width}
-                    height={op.height}
-                    depth={Math.max(0.08, wall.thickness * 0.85)}
-                    shaderStyle={shaderStyle}
-                    renderMode={renderMode}
-                    maxDepthDist={maxDepthDist}
-                    selected={isOpSelected}
-                  />
-                </Suspense>
-              </ModelErrorBoundary>
-            ) : null}
+            ) : (
+              <OpeningDoorSlot
+                asset={asset}
+                width={op.width}
+                height={op.height}
+                depth={Math.max(0.08, wall.thickness * 0.85)}
+                shaderStyle={shaderStyle}
+                renderMode={renderMode}
+                maxDepthDist={maxDepthDist}
+                selected={isOpSelected}
+              />
+            )}
           </group>
         );
       })}
     </group>
+  );
+};
+
+const OpeningBayWindowSlot: React.FC<{
+  asset?: AssetEntry;
+  assetId: string;
+  width: number;
+  height: number;
+  wallThickness: number;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
+  selected: boolean;
+}> = ({
+  asset,
+  assetId,
+  width,
+  height,
+  wallThickness,
+  shaderStyle,
+  renderMode,
+  maxDepthDist,
+  selected,
+}) => {
+  const { resolved } = useResolvedAsset(asset);
+  const fallback = (
+    <ArchitecturalWindowAssembly
+      assetId={assetId}
+      width={width}
+      height={height}
+      wallThickness={wallThickness}
+      shaderStyle={shaderStyle}
+      renderMode={renderMode}
+      maxDepthDist={maxDepthDist}
+      selected={selected}
+    />
+  );
+
+  if (!resolved?.path) return fallback;
+
+  return (
+    <ModelErrorBoundary fallback={fallback}>
+      <Suspense fallback={fallback}>
+        <BayWindowAssembly
+          url={resolved.path}
+          width={width}
+          height={height}
+          depth={wallThickness}
+          shaderStyle={shaderStyle}
+          renderMode={renderMode}
+          maxDepthDist={maxDepthDist}
+          selected={selected}
+        />
+      </Suspense>
+    </ModelErrorBoundary>
+  );
+};
+
+const OpeningDoorSlot: React.FC<{
+  asset?: AssetEntry;
+  width: number;
+  height: number;
+  depth: number;
+  shaderStyle: ShaderStyle;
+  renderMode: RenderMode;
+  maxDepthDist: number;
+  selected: boolean;
+}> = ({
+  asset,
+  width,
+  height,
+  depth,
+  shaderStyle,
+  renderMode,
+  maxDepthDist,
+  selected,
+}) => {
+  const { resolved } = useResolvedAsset(asset);
+  const fallback = (
+    <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
+      <boxGeometry args={[width - 0.04, height - 0.02, 0.05]} />
+      <StylizedStandardMaterial
+        shaderStyle={shaderStyle}
+        renderMode={renderMode}
+        maxDepthDist={maxDepthDist}
+        color="#8b5e3c"
+        roughness={0.65}
+      />
+    </mesh>
+  );
+
+  if (!resolved?.path) {
+    return asset ? fallback : null;
+  }
+
+  return (
+    <ModelErrorBoundary fallback={fallback}>
+      <Suspense fallback={fallback}>
+        <NormalizedDoorModel
+          url={resolved.path}
+          width={width}
+          height={height}
+          depth={depth}
+          shaderStyle={shaderStyle}
+          renderMode={renderMode}
+          maxDepthDist={maxDepthDist}
+          selected={selected}
+        />
+      </Suspense>
+    </ModelErrorBoundary>
   );
 };
 
@@ -969,6 +1035,7 @@ const FurnitureObjectMesh: React.FC<{
 }) => {
   const groupRef = useRef<THREE.Group>(null);
   const draggingRef = useRef(false);
+  const { resolved } = useResolvedAsset(asset);
 
   // Sync external state (initial mount, Inspector inputs, Undo/Redo) onto the Three.js Group when not actively dragging
   useLayoutEffect(() => {
@@ -1018,11 +1085,11 @@ const FurnitureObjectMesh: React.FC<{
           onSelect();
         }}
       >
-        {asset?.path ? (
+        {resolved?.path ? (
           <ModelErrorBoundary fallback={fallbackBox}>
             <Suspense fallback={fallbackBox}>
               <NormalizedFurnitureModel
-                url={asset.path}
+                url={resolved.path}
                 colorTint={obj.colorTint}
                 shaderStyle={shaderStyle}
                 renderMode={renderMode}
@@ -1170,12 +1237,14 @@ const StylizedSkyDome: React.FC<{
  */
 const LocalHdriEnvironment: React.FC<{
   stylizedPreset?: StylizedHdriPreset;
-  url?: string;
+  hdriAsset?: AssetEntry;
   intensity: number;
   showBackdrop: boolean;
   center: [number, number];
   span: number;
-}> = ({ stylizedPreset, url, intensity, showBackdrop, center, span }) => {
+}> = ({ stylizedPreset, hdriAsset, intensity, showBackdrop, center, span }) => {
+  const { resolved } = useResolvedAsset(stylizedPreset ? undefined : hdriAsset);
+  const url = resolved?.path;
   const { gl, scene } = useThree();
   const envTargetRef = useRef<THREE.WebGLRenderTarget | null>(null);
   const pmremRef = useRef<THREE.PMREMGenerator | null>(null);
@@ -1611,6 +1680,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({
     if (onSetHandGesturesEnabled) onSetHandGesturesEnabled(resolved);
     else setLocalHandGestures(resolved);
   };
+  const { active: downloadingAssets } = useDownloadingAssets();
   const [focalLengthMm, setFocalLengthMm] = useState(18);
   const [gizmoMode, setGizmoMode] = useState<GizmoMode>('translate');
   const [gizmoSpace, setGizmoSpace] = useState<'world' | 'local'>('world');
@@ -1734,7 +1804,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({
 
         <LocalHdriEnvironment
           stylizedPreset={stylizedHdriPreset}
-          url={hdriAsset?.path}
+          hdriAsset={hdriAsset}
           intensity={hdriIntensity}
           showBackdrop={showHdriBackdrop}
           center={[bounds.centerX, bounds.centerZ]}
@@ -2206,6 +2276,17 @@ export const Scene3D: React.FC<Scene3DProps> = ({
         onGestureDelta={(delta) => gestureHandlerRef.current?.(delta)}
         onPermissionStatusChange={onCameraPermissionChange}
       />
+
+      {/* Floating Download Status Banner */}
+      {downloadingAssets.length > 0 && (
+        <div className="pointer-events-none absolute top-14 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-blue-200 bg-white/95 px-3.5 py-1.5 text-xs font-medium text-blue-900 shadow-md backdrop-blur-xs">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
+          <span>
+            Downloading <strong>{downloadingAssets[0].name}</strong>
+            {downloadingAssets.length > 1 ? ` (+${downloadingAssets.length - 1} more)` : ''}…
+          </span>
+        </div>
+      )}
 
       {/* Walkthrough HUD */}
       {walkthrough && (

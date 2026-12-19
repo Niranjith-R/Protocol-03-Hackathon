@@ -2,9 +2,12 @@ import React, { useMemo, useState } from 'react';
 import {
   Armchair,
   Box,
+  CloudDownload,
   DoorOpen,
+  ExternalLink,
   Lamp,
   Layers,
+  Loader2,
   Palette,
   Plus,
   RefreshCw,
@@ -19,6 +22,7 @@ import {
   Sliders,
 } from 'lucide-react';
 import { AssetCategory, AssetEntry } from '../types/assets';
+import { ensureAssetReady, isAssetReady, useDownloadingAssets } from '../utils/assetLoader';
 import {
   FloorPlanProject,
   LightingSettings,
@@ -63,6 +67,7 @@ interface RightInspectorProps {
   onVaryWallMaterials: (palette?: 'warm-brick' | 'urban-loft' | 'classic-brick' | 'gallery-slate') => void;
   onUpdateLighting: (patch: Partial<LightingSettings>) => void;
   onUpdateSettings: (patch: Partial<ProjectSettings>) => void;
+  onNotify?: (message: string) => void;
 }
 
 const CATEGORY_TABS: { id: AssetCategory; label: string; icon: React.ReactNode }[] = [
@@ -96,6 +101,7 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
   onVaryWallMaterials,
   onUpdateLighting,
   onUpdateSettings,
+  onNotify,
 }) => {
   const [tab, setTab] = useState<InspectorTab>('properties');
   const [hdriFilter, setHdriFilter] = useState<'all' | 'stylized' | 'local'>('all');
@@ -104,6 +110,20 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
   const [matSubcat, setMatSubcat] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [calibrateInput, setCalibrateInput] = useState('');
+  const { active: downloadingAssets } = useDownloadingAssets();
+  const downloadingIds = useMemo(
+    () => new Set(downloadingAssets.map((d) => d.id)),
+    [downloadingAssets],
+  );
+
+  const requestAssetIfRemote = (asset?: AssetEntry) => {
+    if (!asset || asset.storage !== 'remote' || isAssetReady(asset)) return;
+    onNotify?.(`Downloading "${asset.name}" from ${asset.provider}…`);
+    ensureAssetReady(asset).catch((err) => {
+      const reason = err instanceof Error ? err.message : 'network error';
+      onNotify?.(`Failed to download "${asset.name}" (${reason}).`);
+    });
+  };
 
   const selectedWall =
     selected?.kind === 'wall' ? project.walls.find((w) => w.id === selected.id) : undefined;
@@ -149,6 +169,8 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
   const advisories = useMemo(() => analyzeProjectIssues(project), [project]);
 
   const handleAssetAction = (asset: AssetEntry, mode: 'apply' | 'add') => {
+    requestAssetIfRemote(asset);
+
     if (asset.category === 'materials') {
       if (selectedRoom) {
         onUpdateRoom(selectedRoom.id, { floorMaterialId: asset.id });
@@ -220,6 +242,16 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
           </button>
         ))}
       </div>
+
+      {downloadingAssets.length > 0 && (
+        <div className="flex items-center gap-2 border-b border-blue-200 bg-blue-50 px-3 py-2 text-[11px] font-medium text-blue-900">
+          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-blue-600" />
+          <span className="min-w-0 flex-1 truncate">
+            Downloading {downloadingAssets[0].name}
+            {downloadingAssets.length > 1 ? ` (+${downloadingAssets.length - 1} more)` : ''}…
+          </span>
+        </div>
+      )}
 
       {/* Tab Body */}
       <div className="flex-1 overflow-y-auto p-4">
@@ -473,7 +505,10 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                       <button
                         key={mat.id}
                         type="button"
-                        onClick={() => onUpdateWall(selectedWall.id, { materialId: mat.id })}
+                        onClick={() => {
+                          requestAssetIfRemote(mat);
+                          onUpdateWall(selectedWall.id, { materialId: mat.id });
+                        }}
                         className={`flex items-center gap-2 rounded border p-1.5 text-left text-[11px] transition ${
                           selectedWall.materialId === mat.id
                             ? 'border-blue-600 bg-blue-50/60 font-medium text-blue-900'
@@ -554,7 +589,10 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                       <button
                         key={mat.id}
                         type="button"
-                        onClick={() => onUpdateRoom(selectedRoom.id, { floorMaterialId: mat.id })}
+                        onClick={() => {
+                          requestAssetIfRemote(mat);
+                          onUpdateRoom(selectedRoom.id, { floorMaterialId: mat.id });
+                        }}
                         className={`flex items-center gap-2 rounded border p-1.5 text-left text-[11px] transition ${
                           selectedRoom.floorMaterialId === mat.id
                             ? 'border-blue-600 bg-blue-50/60 font-medium text-blue-900'
@@ -736,17 +774,24 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                           <button
                             key={alt.id}
                             type="button"
-                            onClick={() =>
-                              onUpdateObject(selectedObject.id, { assetId: alt.id, name: alt.name })
-                            }
+                            onClick={() => {
+                              requestAssetIfRemote(alt);
+                              onUpdateObject(selectedObject.id, { assetId: alt.id, name: alt.name });
+                            }}
                             className={`flex w-full items-center justify-between rounded border px-2.5 py-1.5 text-left text-xs ${
                               selectedObject.assetId === alt.id
                                 ? 'border-blue-600 bg-blue-50/70 font-medium text-blue-900'
                                 : 'border-stone-200 hover:bg-stone-50'
                             }`}
                           >
-                            <span>{alt.name}</span>
-                            <span className="text-[10px] text-zinc-400">{alt.provider}</span>
+                            <span className="truncate">{alt.name}</span>
+                            <span className="ml-2 shrink-0 text-[10px] text-zinc-400">
+                              {downloadingIds.has(alt.id)
+                                ? 'Downloading…'
+                                : alt.storage === 'remote' && !isAssetReady(alt)
+                                  ? 'cloud'
+                                  : alt.provider}
+                            </span>
                           </button>
                         ))}
                       </div>
@@ -974,12 +1019,16 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
             )}
 
             <div className="text-[11px] text-zinc-500 tabular-nums">
-              Showing {filteredAssets.length} local CC0 {assetCat}
+              Showing {filteredAssets.length} CC0 {assetCat} (
+              {filteredAssets.filter((a) => a.storage !== 'remote').length} local ·{' '}
+              {filteredAssets.filter((a) => a.storage === 'remote').length} on-demand)
             </div>
 
             <div className="space-y-2 pt-0.5">
               {filteredAssets.map((asset) => {
                 const isHdriActive = asset.category === 'hdri' && project.lighting.hdriId === asset.id;
+                const isRemotePending = asset.storage === 'remote' && !isAssetReady(asset);
+                const isDownloading = downloadingIds.has(asset.id);
                 const thumbSrc = asset.thumbnail || (asset.category === 'materials' ? asset.maps?.map : undefined);
                 return (
                   <div
@@ -1007,9 +1056,30 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-xs font-medium text-zinc-900">{asset.name}</div>
-                        <div className="mt-0.5 text-[11px] text-zinc-500">
-                          {asset.subcategory} · {asset.format.toUpperCase()} · {asset.license}
+                        <div className="flex items-center justify-between gap-1">
+                          <div className="truncate text-xs font-medium text-zinc-900">{asset.name}</div>
+                          {asset.sourceUrl && (
+                            <a
+                              href={asset.sourceUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              title={`Open source link (${asset.provider})`}
+                              className="shrink-0 text-zinc-400 hover:text-blue-600"
+                            >
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-zinc-500">
+                          <span className="truncate">
+                            {asset.subcategory} · {asset.format.toUpperCase()} · {asset.license}
+                          </span>
+                          {isRemotePending && (
+                            <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-sky-50 px-1 py-0.2 text-[9px] font-medium text-sky-700">
+                              <CloudDownload className="h-2.5 w-2.5" />
+                              Link
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -1019,21 +1089,33 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                         <button
                           type="button"
                           onClick={() => handleAssetAction(asset, 'apply')}
-                          className="w-full rounded bg-stone-100 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-200"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-stone-100 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-200"
                         >
-                          {selectedRoom
-                            ? 'Apply to Selected Floor'
-                            : selectedWall
-                              ? 'Apply to Selected Wall'
-                              : 'Apply to All Walls'}
+                          {isDownloading && <Loader2 className="h-3 w-3 animate-spin text-blue-600" />}
+                          <span>
+                            {isDownloading
+                              ? 'Downloading material…'
+                              : selectedRoom
+                                ? 'Apply to Selected Floor'
+                                : selectedWall
+                                  ? 'Apply to Selected Wall'
+                                  : 'Apply to All Walls'}
+                          </span>
                         </button>
                       ) : asset.category === 'hdri' ? (
                         <button
                           type="button"
                           onClick={() => handleAssetAction(asset, 'apply')}
-                          className="w-full rounded bg-stone-100 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-200"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-stone-100 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-200"
                         >
-                          {isHdriActive ? 'Active Studio HDRI' : 'Use Environment'}
+                          {isDownloading && <Loader2 className="h-3 w-3 animate-spin text-blue-600" />}
+                          <span>
+                            {isDownloading
+                              ? 'Downloading HDRI…'
+                              : isHdriActive
+                                ? 'Active Studio HDRI'
+                                : 'Use Environment'}
+                          </span>
                         </button>
                       ) : asset.category === 'doors' || asset.category === 'windows' ? (
                         <button
@@ -1043,9 +1125,16 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                             selectedOpening.type !== (asset.category === 'doors' ? 'door' : 'window')
                           }
                           onClick={() => handleAssetAction(asset, 'apply')}
-                          className="w-full rounded bg-stone-100 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-200 disabled:opacity-50"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-stone-100 px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-200 disabled:opacity-50"
                         >
-                          {selectedOpening ? 'Apply to Selected Opening' : 'Select a Door/Window First'}
+                          {isDownloading && <Loader2 className="h-3 w-3 animate-spin text-blue-600" />}
+                          <span>
+                            {isDownloading
+                              ? 'Downloading…'
+                              : selectedOpening
+                                ? 'Apply to Selected Opening'
+                                : 'Select a Door/Window First'}
+                          </span>
                         </button>
                       ) : (
                         <>
@@ -1054,8 +1143,12 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                             onClick={() => handleAssetAction(asset, 'add')}
                             className="inline-flex flex-1 items-center justify-center gap-1 rounded bg-zinc-900 px-2 py-1 text-[11px] font-medium text-white hover:bg-zinc-800"
                           >
-                            <Plus className="h-3 w-3" />
-                            Place
+                            {isDownloading ? (
+                              <Loader2 className="h-3 w-3 animate-spin" />
+                            ) : (
+                              <Plus className="h-3 w-3" />
+                            )}
+                            {isDownloading ? 'Downloading…' : 'Place'}
                           </button>
                           {selectedObject && (
                             <button
@@ -1063,8 +1156,12 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                               onClick={() => handleAssetAction(asset, 'apply')}
                               className="inline-flex flex-1 items-center justify-center gap-1 rounded border border-stone-300 bg-white px-2 py-1 text-[11px] font-medium text-zinc-800 hover:bg-stone-50"
                             >
-                              <RefreshCw className="h-3 w-3" />
-                              Swap
+                              {isDownloading ? (
+                                <Loader2 className="h-3 w-3 animate-spin text-blue-600" />
+                              ) : (
+                                <RefreshCw className="h-3 w-3" />
+                              )}
+                              {isDownloading ? 'Downloading…' : 'Swap'}
                             </button>
                           )}
                         </>
@@ -1681,7 +1778,7 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
               {(hdriFilter === 'all' || hdriFilter === 'local') && (
                 <div className="space-y-1.5">
                   <div className="text-[11px] font-medium text-zinc-500">
-                    Local Studio .hdr Environments
+                    Studio .hdr Environments (On-Demand Link)
                   </div>
                   <div className="max-h-64 space-y-1.5 overflow-y-auto pr-0.5">
                     {assets
@@ -1690,7 +1787,10 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                         <button
                           key={hdri.id}
                           type="button"
-                          onClick={() => onUpdateLighting({ hdriId: hdri.id })}
+                          onClick={() => {
+                            requestAssetIfRemote(hdri);
+                            onUpdateLighting({ hdriId: hdri.id });
+                          }}
                           className={`flex w-full items-center gap-2 rounded border p-1.5 text-left text-xs ${
                             project.lighting.hdriId === hdri.id
                               ? 'border-blue-600 bg-blue-50/70 font-medium text-blue-900'
@@ -1710,7 +1810,13 @@ export const RightInspector: React.FC<RightInspectorProps> = ({
                             </div>
                           )}
                           <span className="min-w-0 flex-1 truncate">{hdri.name}</span>
-                          <span className="text-[10px] text-zinc-500">1K</span>
+                          <span className="text-[10px] text-zinc-500">
+                            {downloadingIds.has(hdri.id)
+                              ? 'Downloading…'
+                              : hdri.storage === 'remote' && !isAssetReady(hdri)
+                                ? 'Cloud'
+                                : '1K'}
+                          </span>
                         </button>
                       ))}
                   </div>

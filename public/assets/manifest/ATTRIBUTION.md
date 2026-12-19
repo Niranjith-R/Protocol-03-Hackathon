@@ -1,6 +1,6 @@
 # Local 3D Asset Library Attribution
 
-All assets below are stored locally under `public/assets/` for offline runtime use (downloaded via Shep 3D MCP and the Poly Haven REST API).
+All default-scene and bundled assets below are stored locally under `public/assets/` for instant offline startup, while non-default Poly Haven assets stream on demand via their Poly Haven links (`https://api.polyhaven.com/files/<slug>`).
 
 | Key | Name | Category | Provider | Source ID | License | Attribution / URL |
 | --- | --- | --- | --- | --- | --- | --- |

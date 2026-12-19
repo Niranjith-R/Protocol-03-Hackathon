@@ -24,6 +24,7 @@ import { AttributionModal } from './components/AttributionModal';
 import { FeatureTourModal } from './components/FeatureTourModal';
 import type { CameraPermissionStatus } from './components/HandGesturePanel';
 import { assignRoomRolesAndMaterials, assignVariedWallMaterials, autoFurnishRooms } from './utils/autoFurnish';
+import { useDownloadingAssets } from './utils/assetLoader';
 
 const LOCAL_STORAGE_KEY = 'plancraft3d_autosave_v1';
 
@@ -37,6 +38,7 @@ const STAGES: { id: WorkflowStage; label: string; icon: React.ReactNode }[] = [
 export const App: React.FC = () => {
   const { project, canUndo, canRedo, undo, redo, dispatch } = useProjectStore();
   const { assets, byId, loading: assetsLoading, error: assetsError } = useAssetManifest();
+  const { active: downloadingAssets } = useDownloadingAssets();
 
   const [stage, setStage] = useState<WorkflowStage>('view3d');
   const [selected, setSelected] = useState<SelectedElement>(null);
@@ -360,6 +362,7 @@ export const App: React.FC = () => {
             onVaryWallMaterials={handleVaryWallMaterials}
             onUpdateLighting={(patch) => dispatch({ type: 'UPDATE_LIGHTING', patch })}
             onUpdateSettings={(patch) => dispatch({ type: 'UPDATE_SETTINGS', patch })}
+            onNotify={showToast}
           />
         )}
       </div>
@@ -381,11 +384,13 @@ export const App: React.FC = () => {
           </span>
         </div>
         <div>
-          {assetsLoading
-            ? 'Loading local asset manifest...'
-            : assetsError
-              ? `Manifest error: ${assetsError}`
-              : `${assets.length} local CC0 assets ready (offline)`}
+          {downloadingAssets.length > 0
+            ? `Downloading ${downloadingAssets[0].name}${downloadingAssets.length > 1 ? ` (+${downloadingAssets.length - 1})` : ''}…`
+            : assetsLoading
+              ? 'Loading asset manifest...'
+              : assetsError
+                ? `Manifest error: ${assetsError}`
+                : `${assets.filter((a) => a.storage !== 'remote').length} bundled · ${assets.filter((a) => a.storage === 'remote').length} cloud CC0 assets`}
         </div>
       </footer>
 

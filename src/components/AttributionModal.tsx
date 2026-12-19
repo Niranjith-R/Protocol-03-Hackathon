@@ -33,9 +33,9 @@ export const AttributionModal: React.FC<AttributionModalProps> = ({ open, assets
 
         <div className="overflow-y-auto px-5 py-4">
           <p className="mb-3 text-xs text-zinc-600">
-            All 3D models, PBR materials, and HDRIs below were downloaded locally from the Shep 3D Asset Server MCP into{' '}
-            <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-[11px]">public/assets/</code> and require no
-            runtime network access.
+            Default-scene models and bundled starter materials are stored locally in{' '}
+            <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-[11px]">public/assets/</code> for instant
+            startup; additional Poly Haven models, materials, and HDRIs stream on demand from their source links.
           </p>
           <table className="w-full border-collapse text-left text-xs">
             <thead>
@@ -43,8 +43,8 @@ export const AttributionModal: React.FC<AttributionModalProps> = ({ open, assets
                 <th className="py-2 pr-3 font-medium">Name</th>
                 <th className="py-2 pr-3 font-medium">Category</th>
                 <th className="py-2 pr-3 font-medium">Provider</th>
-                <th className="py-2 pr-3 font-medium">Format</th>
-                <th className="py-2 font-medium">Licence</th>
+                <th className="py-2 pr-3 font-medium">Storage</th>
+                <th className="py-2 font-medium">Licence / Link</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
@@ -53,8 +53,23 @@ export const AttributionModal: React.FC<AttributionModalProps> = ({ open, assets
                   <td className="py-1.5 pr-3 font-medium text-zinc-900">{a.name}</td>
                   <td className="py-1.5 pr-3 capitalize text-zinc-600">{a.category}</td>
                   <td className="py-1.5 pr-3 text-zinc-600">{a.provider}</td>
-                  <td className="py-1.5 pr-3 font-mono text-[11px] uppercase text-zinc-500">{a.format}</td>
-                  <td className="py-1.5 font-medium text-emerald-700">{a.license}</td>
+                  <td className="py-1.5 pr-3 text-zinc-500">
+                    {a.storage === 'remote' ? 'Cloud link' : 'Local'}
+                  </td>
+                  <td className="py-1.5 font-medium text-emerald-700">
+                    {a.sourceUrl ? (
+                      <a
+                        href={a.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900"
+                      >
+                        {a.license}
+                      </a>
+                    ) : (
+                      a.license
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>

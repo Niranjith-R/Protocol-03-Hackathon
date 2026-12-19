@@ -31,6 +31,9 @@ export interface AssetEntry {
   path: string;
   maps?: PbrMaps;
   thumbnail?: string;
+  storage?: 'local' | 'remote';
+  remoteApiUrl?: string;
+  remoteUrl?: string;
 }
 
 export interface AssetManifest {

@@ -878,6 +878,30 @@ reason and any trade-offs.
     2.  Click through the Lighting & Shaders tab presets (`Stylized` HDRIs, `ShaderStyle`, `RenderMode`, `ToneMapping`), 3D TransformControls gizmos (Translate/Rotate/Scale), and first-boot plant/bed/wall PBR textures.
     3.  Review `git status` and commit all completed MVP and Session 3 changes once the browser smoke test passes.
 
+### 2026-12-19 16:22 IST — Asset Size Optimization & On-Demand Link Streaming (Session 4)
+
+-   **Phase:** Storage footprint reduced (`public/assets/` pruned from 336 MB to 86 MB); on-demand remote downloading & live UI feedback implemented and build-verified.
+-   **Completed & verified:**
+    -   **Pruned Non-Default Local Poly Haven Assets (`public/assets/manifest/assets.json`, `public/assets/manifest/ATTRIBUTION.md`, `public/assets/`):**
+        -   Kept all default-scene assets (16 models + 6 PBR materials used in `src/data/sampleProject.ts`), bundled `threedassets`/`grab3d`/`ambientcg` assets (which use HTML/ZIP landing pages rather than individual raw CORS asset URLs), and all lightweight `.webp` thumbnails (`1.9 MB`) locally (`52` local entries total).
+        -   Deleted **140 non-default Poly Haven asset folders** (92 3D models, 36 PBR materials, 12 Studio `.hdr` files — saving **~247 MB**, reducing `public/assets/` from 336 MB to **86 MB** and `public/assets/models/` from 169 MB to **22 MB**) while marking them `storage: "remote"` and preserving `sourceUrl` (`https://polyhaven.com/a/<slug>`) plus `remoteApiUrl` (`https://api.polyhaven.com/files/<slug>`).
+    -   **On-Demand Asset Resolver & Download Queue (`src/types/assets.ts`, `src/utils/assetLoader.ts`):**
+        -   Added `storage`, `remoteApiUrl`, and `remoteUrl` fields to `AssetEntry`.
+        -   Implemented `ensureAssetReady`, `useResolvedAsset`, `useDownloadingAssets`, and `isAssetReady` in `src/utils/assetLoader.ts` to resolve Poly Haven `.gltf` (including prefetching referenced `.bin` & texture URIs), PBR maps (preloaded into `pbrMaterials.ts` cache), and `1k` `.hdr` files on demand with deduplication, caching, and error reporting.
+    -   **3D Rendering & Downloading UI Feedback (`src/components/Scene3D.tsx`, `src/components/RightInspector.tsx`, `src/components/AttributionModal.tsx`, `src/App.tsx`):**
+        -   Updated `CachedPbrMaterial`, `OpeningBayWindowSlot`, `OpeningDoorSlot`, `PlacedObject`, and `LocalHdriEnvironment` in `Scene3D.tsx` to resolve remote assets on demand cleanly behind error boundaries and fallback geometry while showing a floating `Downloading <Asset Name>…` banner over the viewport.
+        -   Updated `RightInspector.tsx` to show `Cloud Link` pills + external source links on remote assets, display card-level `"Downloading…"` spinners, show an inline inspector download banner, and trigger toast notifications (`"Downloading ..."` / failure alerts) when selecting/placing/swapping remote furniture, materials, openings, or HDRIs.
+        -   Updated `App.tsx` status footer and `AttributionModal.tsx` to accurately display bundled vs. on-demand cloud link counts and clickable license/source links.
+-   **Verification after final edits:**
+    -   Manifest integrity check: `total=192, local=52, remote=140`, `Missing local files: 0`, `Missing remote links: 0`.
+    -   `npx tsc --noEmit && npm run build` (`tsc -b && vite build`) exited `0` (`✓ 2176 modules transformed`, `✓ built in 2.79s`).
+-   **Limitations / pending live checks:**
+    -   Live browser network fetches against `https://api.polyhaven.com/files/<slug>` and `dl.polyhaven.org` were not executed from the network-isolated sandbox and should be smoke-tested in a desktop browser (`npm run dev`).
+-   **Next three actions (priority order):**
+    1.  Launch `npm run dev` in a desktop browser and smoke-test selecting a `Link` / remote asset (furniture, material swatch, Studio `.hdr`) to confirm the downloading toast/banner displays cleanly while streaming from Poly Haven.
+    2.  Run the Session 3 webcam `getUserMedia` / MediaPipe gesture / Gizmo / Lighting preset click-through alongside the Sample Apartment default scene.
+    3.  Review `git status` and commit all changes.
+
 ------------------------------------------------------------------------
 
 # 11. Instructions to the Agent: Start Building

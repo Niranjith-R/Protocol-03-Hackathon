@@ -13,7 +13,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/sofa-cozy-3seat/cozy-home-interiors-sofa-three-seat-8d2d33f9.glb"
+      "path": "/assets/models/furniture/sofa-cozy-3seat/cozy-home-interiors-sofa-three-seat-8d2d33f9.glb",
+      "storage": "local"
     },
     {
       "id": "sofa-cozy-2seat",
@@ -27,7 +28,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/sofa-cozy-2seat/cozy-home-interiors-sofa-two-seat-cfcf21fd.glb"
+      "path": "/assets/models/furniture/sofa-cozy-2seat/cozy-home-interiors-sofa-two-seat-cfcf21fd.glb",
+      "storage": "local"
     },
     {
       "id": "sofa-modern-3seat",
@@ -41,7 +43,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/sofa-modern-3seat/pixel-modern-apartments-sofa-three-seat-7a3ef0b2.glb"
+      "path": "/assets/models/furniture/sofa-modern-3seat/pixel-modern-apartments-sofa-three-seat-7a3ef0b2.glb",
+      "storage": "local"
     },
     {
       "id": "sofa-chesterfield",
@@ -55,7 +58,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/sofa-chesterfield/chesterfield-sofa.glb"
+      "path": "/assets/models/furniture/sofa-chesterfield/chesterfield-sofa.glb",
+      "storage": "local"
     },
     {
       "id": "bed-cozy-double",
@@ -69,7 +73,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/bed-cozy-double/cozy-home-interiors-double-bed-5e14597d.glb"
+      "path": "/assets/models/furniture/bed-cozy-double/cozy-home-interiors-double-bed-5e14597d.glb",
+      "storage": "local"
     },
     {
       "id": "bed-modern-double",
@@ -83,7 +88,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/bed-modern-double/pixel-modern-apartments-double-bed-d44e7b61.glb"
+      "path": "/assets/models/furniture/bed-modern-double/pixel-modern-apartments-double-bed-d44e7b61.glb",
+      "storage": "local"
     },
     {
       "id": "bed-single",
@@ -97,7 +103,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/bed-single/cozy-home-interiors-single-bed-7cf46abc.glb"
+      "path": "/assets/models/furniture/bed-single/cozy-home-interiors-single-bed-7cf46abc.glb",
+      "storage": "local"
     },
     {
       "id": "table-dining-cozy",
@@ -111,7 +118,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/table-dining-cozy/cozy-home-interiors-dining-table-ab8a1c65.glb"
+      "path": "/assets/models/furniture/table-dining-cozy/cozy-home-interiors-dining-table-ab8a1c65.glb",
+      "storage": "local"
     },
     {
       "id": "table-dining-round",
@@ -126,7 +134,8 @@
       "format": "gltf",
       "type": "model",
       "path": "/assets/models/furniture/table-dining-round/polyhaven-round_wooden_table_02/round_wooden_table_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/table-dining-round.webp"
+      "thumbnail": "/assets/thumbnails/table-dining-round.webp",
+      "storage": "local"
     },
     {
       "id": "table-coffee-cozy",
@@ -140,7 +149,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/table-coffee-cozy/cozy-home-interiors-coffee-table-bc8215cc.glb"
+      "path": "/assets/models/furniture/table-coffee-cozy/cozy-home-interiors-coffee-table-bc8215cc.glb",
+      "storage": "local"
     },
     {
       "id": "table-coffee-modern",
@@ -155,7 +165,8 @@
       "format": "gltf",
       "type": "model",
       "path": "/assets/models/furniture/table-coffee-modern/polyhaven-modern_coffee_table_01/modern_coffee_table_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/table-coffee-modern.webp"
+      "thumbnail": "/assets/thumbnails/table-coffee-modern.webp",
+      "storage": "local"
     },
     {
       "id": "table-side-cozy",
@@ -169,7 +180,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/table-side-cozy/cozy-home-interiors-side-table-d032d230.glb"
+      "path": "/assets/models/furniture/table-side-cozy/cozy-home-interiors-side-table-d032d230.glb",
+      "storage": "local"
     },
     {
       "id": "table-side-round",
@@ -183,7 +195,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/table-side-round/hotel-and-resort-operations-side-table-round-4e5b49c8.glb"
+      "path": "/assets/models/furniture/table-side-round/hotel-and-resort-operations-side-table-round-4e5b49c8.glb",
+      "storage": "local"
     },
     {
       "id": "chair-dining-cozy",
@@ -197,7 +210,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/chair-dining-cozy/cozy-home-interiors-dining-chair-35257d65.glb"
+      "path": "/assets/models/furniture/chair-dining-cozy/cozy-home-interiors-dining-chair-35257d65.glb",
+      "storage": "local"
     },
     {
       "id": "chair-armchair-cozy",
@@ -211,7 +225,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/chair-armchair-cozy/cozy-home-interiors-armchair-53de7ce5.glb"
+      "path": "/assets/models/furniture/chair-armchair-cozy/cozy-home-interiors-armchair-53de7ce5.glb",
+      "storage": "local"
     },
     {
       "id": "chair-modern-arm",
@@ -226,7 +241,8 @@
       "format": "gltf",
       "type": "model",
       "path": "/assets/models/furniture/chair-modern-arm/polyhaven-modern_arm_chair_01/modern_arm_chair_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/chair-modern-arm.webp"
+      "thumbnail": "/assets/thumbnails/chair-modern-arm.webp",
+      "storage": "local"
     },
     {
       "id": "chair-dining-modern",
@@ -240,7 +256,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/chair-dining-modern/pixel-modern-apartments-dining-chair-88ecf867.glb"
+      "path": "/assets/models/furniture/chair-dining-modern/pixel-modern-apartments-dining-chair-88ecf867.glb",
+      "storage": "local"
     },
     {
       "id": "storage-wardrobe-cozy",
@@ -254,7 +271,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/storage-wardrobe-cozy/cozy-home-interiors-wardrobe-50e05964.glb"
+      "path": "/assets/models/furniture/storage-wardrobe-cozy/cozy-home-interiors-wardrobe-50e05964.glb",
+      "storage": "local"
     },
     {
       "id": "storage-cabinet-modern",
@@ -269,7 +287,8 @@
       "format": "gltf",
       "type": "model",
       "path": "/assets/models/furniture/storage-cabinet-modern/polyhaven-modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf",
-      "thumbnail": "/assets/thumbnails/storage-cabinet-modern.webp"
+      "thumbnail": "/assets/thumbnails/storage-cabinet-modern.webp",
+      "storage": "local"
     },
     {
       "id": "kitchen-counter-01",
@@ -283,7 +302,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/kitchen-counter-01/kitchen-counter.glb"
+      "path": "/assets/models/furniture/kitchen-counter-01/kitchen-counter.glb",
+      "storage": "local"
     },
     {
       "id": "kitchen-counter-run",
@@ -297,7 +317,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/furniture/kitchen-counter-run/village-hall-and-community-events-kitchen-counter-run-09b422c6.glb"
+      "path": "/assets/models/furniture/kitchen-counter-run/village-hall-and-community-events-kitchen-counter-run-09b422c6.glb",
+      "storage": "local"
     },
     {
       "id": "door-interior-panel",
@@ -311,7 +332,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/doors/door-interior-panel/suburban-outbreak-interiors-interior-panel-door-9f88f3f1.glb"
+      "path": "/assets/models/doors/door-interior-panel/suburban-outbreak-interiors-interior-panel-door-9f88f3f1.glb",
+      "storage": "local"
     },
     {
       "id": "door-modern-bay",
@@ -325,7 +347,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/doors/door-modern-bay/pixel-modern-apartments-interior-door-bay-7d29cf33.glb"
+      "path": "/assets/models/doors/door-modern-bay/pixel-modern-apartments-interior-door-bay-7d29cf33.glb",
+      "storage": "local"
     },
     {
       "id": "door-classic",
@@ -339,7 +362,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/doors/door-classic/door.glb"
+      "path": "/assets/models/doors/door-classic/door.glb",
+      "storage": "local"
     },
     {
       "id": "window-casement",
@@ -353,7 +377,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/windows/window-casement/paranormal-investigation-house-exterior-window-cb507aa6.glb"
+      "path": "/assets/models/windows/window-casement/paranormal-investigation-house-exterior-window-cb507aa6.glb",
+      "storage": "local"
     },
     {
       "id": "window-wide-4m",
@@ -367,7 +392,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/windows/window-wide-4m/bedroom-and-living-room-furniture-flat-wall-window-4m-18d70c0b.glb"
+      "path": "/assets/models/windows/window-wide-4m/bedroom-and-living-room-furniture-flat-wall-window-4m-18d70c0b.glb",
+      "storage": "local"
     },
     {
       "id": "window-bay",
@@ -381,7 +407,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/windows/window-bay/bay-window.glb"
+      "path": "/assets/models/windows/window-bay/bay-window.glb",
+      "storage": "local"
     },
     {
       "id": "plant-large",
@@ -395,7 +422,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/plants/plant-large/cozy-home-interiors-plant-large-f54433e5.glb"
+      "path": "/assets/models/plants/plant-large/cozy-home-interiors-plant-large-f54433e5.glb",
+      "storage": "local"
     },
     {
       "id": "plant-small",
@@ -409,7 +437,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/plants/plant-small/cozy-home-interiors-plant-small-4b5aec77.glb"
+      "path": "/assets/models/plants/plant-small/cozy-home-interiors-plant-small-4b5aec77.glb",
+      "storage": "local"
     },
     {
       "id": "plant-monstera",
@@ -423,7 +452,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/plants/plant-monstera/pixel-modern-apartments-monstera-6c14b168.glb"
+      "path": "/assets/models/plants/plant-monstera/pixel-modern-apartments-monstera-6c14b168.glb",
+      "storage": "local"
     },
     {
       "id": "plant-stand",
@@ -437,7 +467,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/plants/plant-stand/pixel-modern-apartments-houseplant-stand-48218f74.glb"
+      "path": "/assets/models/plants/plant-stand/pixel-modern-apartments-houseplant-stand-48218f74.glb",
+      "storage": "local"
     },
     {
       "id": "plant-potted-01",
@@ -452,7 +483,8 @@
       "format": "gltf",
       "type": "model",
       "path": "/assets/models/plants/plant-potted-01/polyhaven-potted_plant_01/potted_plant_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/plant-potted-01.webp"
+      "thumbnail": "/assets/thumbnails/plant-potted-01.webp",
+      "storage": "local"
     },
     {
       "id": "light-ceiling-modern",
@@ -466,8 +498,10 @@
       "attribution": "James Ray Cock",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/light-ceiling-modern/polyhaven-modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/light-ceiling-modern.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/light-ceiling-modern.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/modern_ceiling_lamp_01"
     },
     {
       "id": "light-pendant-modern",
@@ -481,7 +515,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/light-pendant-modern/pixel-modern-office-pendant-lamp-916e0630.glb"
+      "path": "/assets/models/lighting/light-pendant-modern/pixel-modern-office-pendant-lamp-916e0630.glb",
+      "storage": "local"
     },
     {
       "id": "light-pendant-bell",
@@ -495,7 +530,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/light-pendant-bell/bar-pub-and-brewery-taproom-pendant-light-af580beb.glb"
+      "path": "/assets/models/lighting/light-pendant-bell/bar-pub-and-brewery-taproom-pendant-light-af580beb.glb",
+      "storage": "local"
     },
     {
       "id": "light-ceiling-classic",
@@ -509,7 +545,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/light-ceiling-classic/ceiling-lamp.glb"
+      "path": "/assets/models/lighting/light-ceiling-classic/ceiling-lamp.glb",
+      "storage": "local"
     },
     {
       "id": "lamp-floor-cozy",
@@ -523,7 +560,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/lamp-floor-cozy/cozy-home-interiors-floor-lamp-3c464081.glb"
+      "path": "/assets/models/lighting/lamp-floor-cozy/cozy-home-interiors-floor-lamp-3c464081.glb",
+      "storage": "local"
     },
     {
       "id": "lamp-floor-modern",
@@ -537,7 +575,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/lamp-floor-modern/hotel-and-resort-operations-floor-lamp-dab3f623.glb"
+      "path": "/assets/models/lighting/lamp-floor-modern/hotel-and-resort-operations-floor-lamp-dab3f623.glb",
+      "storage": "local"
     },
     {
       "id": "lamp-table-cozy",
@@ -551,7 +590,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/lamp-table-cozy/cozy-home-interiors-table-lamp-2537ba1f.glb"
+      "path": "/assets/models/lighting/lamp-table-cozy/cozy-home-interiors-table-lamp-2537ba1f.glb",
+      "storage": "local"
     },
     {
       "id": "lamp-table-square",
@@ -565,7 +605,8 @@
       "attribution": "",
       "format": "glb",
       "type": "model",
-      "path": "/assets/models/lighting/lamp-table-square/hotel-and-resort-operations-table-lamp-square-shade-f944e032.glb"
+      "path": "/assets/models/lighting/lamp-table-square/hotel-and-resort-operations-table-lamp-square-shade-f944e032.glb",
+      "storage": "local"
     },
     {
       "id": "mat-oak-light",
@@ -585,7 +626,8 @@
         "normalMap": "/assets/materials/wood/mat-oak-light/Wood049_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/wood/mat-oak-light/Wood049_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/wood/mat-oak-light/Wood049_1K-JPG_Color.jpg"
+      "path": "/assets/materials/wood/mat-oak-light/Wood049_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "mat-oak-planks",
@@ -599,15 +641,10 @@
       "attribution": "Dimitrios Savva",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "aoMap": "/assets/materials/wood/mat-oak-planks/polyhaven-oak_wood_planks/oak_wood_planks_ao_1k.jpg",
-        "map": "/assets/materials/wood/mat-oak-planks/polyhaven-oak_wood_planks/oak_wood_planks_diff_1k.jpg",
-        "displacementMap": "/assets/materials/wood/mat-oak-planks/polyhaven-oak_wood_planks/oak_wood_planks_disp_1k.jpg",
-        "normalMap": "/assets/materials/wood/mat-oak-planks/polyhaven-oak_wood_planks/oak_wood_planks_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/mat-oak-planks/polyhaven-oak_wood_planks/oak_wood_planks_rough_1k.jpg"
-      },
-      "path": "/assets/materials/wood/mat-oak-planks/polyhaven-oak_wood_planks/oak_wood_planks_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/mat-oak-planks.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/mat-oak-planks.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/oak_wood_planks"
     },
     {
       "id": "mat-wood-dark",
@@ -627,7 +664,8 @@
         "normalMap": "/assets/materials/wood/mat-wood-dark/WoodFloor064_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/wood/mat-wood-dark/WoodFloor064_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/wood/mat-wood-dark/WoodFloor064_1K-JPG_Color.jpg"
+      "path": "/assets/materials/wood/mat-wood-dark/WoodFloor064_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "mat-concrete",
@@ -648,7 +686,8 @@
         "normalMap": "/assets/materials/concrete/mat-concrete/Concrete049_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/concrete/mat-concrete/Concrete049_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/concrete/mat-concrete/Concrete049_1K-JPG_Color.jpg"
+      "path": "/assets/materials/concrete/mat-concrete/Concrete049_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "mat-plaster-white",
@@ -668,7 +707,8 @@
         "normalMap": "/assets/materials/paint/mat-plaster-white/Plaster001_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/paint/mat-plaster-white/Plaster001_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/paint/mat-plaster-white/Plaster001_1K-JPG_Color.jpg"
+      "path": "/assets/materials/paint/mat-plaster-white/Plaster001_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "mat-plaster-warm",
@@ -682,15 +722,10 @@
       "attribution": "Amal Kumar",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "aoMap": "/assets/materials/paint/mat-plaster-warm/polyhaven-painted_plaster_wall/painted_plaster_wall_ao_1k.jpg",
-        "map": "/assets/materials/paint/mat-plaster-warm/polyhaven-painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
-        "displacementMap": "/assets/materials/paint/mat-plaster-warm/polyhaven-painted_plaster_wall/painted_plaster_wall_disp_1k.jpg",
-        "normalMap": "/assets/materials/paint/mat-plaster-warm/polyhaven-painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/paint/mat-plaster-warm/polyhaven-painted_plaster_wall/painted_plaster_wall_rough_1k.jpg"
-      },
-      "path": "/assets/materials/paint/mat-plaster-warm/polyhaven-painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/mat-plaster-warm.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/mat-plaster-warm.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_plaster_wall"
     },
     {
       "id": "mat-tile-ceramic",
@@ -704,15 +739,10 @@
       "attribution": "Rob Tuytel",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "aoMap": "/assets/materials/tile/mat-tile-ceramic/polyhaven-floor_tiles_08/floor_tiles_08_ao_1k.jpg",
-        "map": "/assets/materials/tile/mat-tile-ceramic/polyhaven-floor_tiles_08/floor_tiles_08_diff_1k.jpg",
-        "displacementMap": "/assets/materials/tile/mat-tile-ceramic/polyhaven-floor_tiles_08/floor_tiles_08_disp_1k.jpg",
-        "normalMap": "/assets/materials/tile/mat-tile-ceramic/polyhaven-floor_tiles_08/floor_tiles_08_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/tile/mat-tile-ceramic/polyhaven-floor_tiles_08/floor_tiles_08_rough_1k.jpg"
-      },
-      "path": "/assets/materials/tile/mat-tile-ceramic/polyhaven-floor_tiles_08/floor_tiles_08_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/mat-tile-ceramic.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/mat-tile-ceramic.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/floor_tiles_08"
     },
     {
       "id": "mat-marble-white",
@@ -732,7 +762,8 @@
         "normalMap": "/assets/materials/stone/mat-marble-white/Marble012_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/stone/mat-marble-white/Marble012_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/stone/mat-marble-white/Marble012_1K-JPG_Color.jpg"
+      "path": "/assets/materials/stone/mat-marble-white/Marble012_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "mat-carpet-grey",
@@ -753,7 +784,8 @@
         "normalMap": "/assets/materials/fabric/mat-carpet-grey/Carpet016_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/fabric/mat-carpet-grey/Carpet016_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/fabric/mat-carpet-grey/Carpet016_1K-JPG_Color.jpg"
+      "path": "/assets/materials/fabric/mat-carpet-grey/Carpet016_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "mat-carpet-warm",
@@ -774,7 +806,8 @@
         "normalMap": "/assets/materials/fabric/mat-carpet-warm/Carpet012_1K-JPG_NormalGL.jpg",
         "roughnessMap": "/assets/materials/fabric/mat-carpet-warm/Carpet012_1K-JPG_Roughness.jpg"
       },
-      "path": "/assets/materials/fabric/mat-carpet-warm/Carpet012_1K-JPG_Color.jpg"
+      "path": "/assets/materials/fabric/mat-carpet-warm/Carpet012_1K-JPG_Color.jpg",
+      "storage": "local"
     },
     {
       "id": "hdri-studio-neutral",
@@ -788,8 +821,10 @@
       "attribution": "Sergej Majboroda",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/hdri-studio-neutral/studio_small_09_1k.hdr",
-      "thumbnail": "/assets/thumbnails/hdri-studio-neutral.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/hdri-studio-neutral.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/studio_small_09"
     },
     {
       "id": "hdri-loft-hall",
@@ -803,8 +838,10 @@
       "attribution": "Sergej Majboroda",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/hdri-loft-hall/photo_studio_loft_hall_1k.hdr",
-      "thumbnail": "/assets/thumbnails/hdri-loft-hall.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/hdri-loft-hall.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/photo_studio_loft_hall"
     },
     {
       "id": "ph-anniversary-lounge",
@@ -818,8 +855,10 @@
       "attribution": "Poly Haven (Greg Zaal)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-anniversary-lounge/anniversary_lounge_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-anniversary-lounge.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-anniversary-lounge.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/anniversary_lounge"
     },
     {
       "id": "ph-antique-ceramic-vase-01",
@@ -833,8 +872,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-antique-ceramic-vase-01/antique_ceramic_vase_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-antique-ceramic-vase-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-antique-ceramic-vase-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/antique_ceramic_vase_01"
     },
     {
       "id": "ph-armchair-01",
@@ -848,8 +889,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-armchair-01/ArmChair_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-armchair-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-armchair-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ArmChair_01"
     },
     {
       "id": "ph-art-studio",
@@ -863,8 +906,10 @@
       "attribution": "Poly Haven (Oliksiy Yakovlyev)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-art-studio/art_studio_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-art-studio.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-art-studio.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/art_studio"
     },
     {
       "id": "ph-bar-chair-round-01",
@@ -878,8 +923,10 @@
       "attribution": "Poly Haven (Dairon Sanchez)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-bar-chair-round-01/bar_chair_round_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-bar-chair-round-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-bar-chair-round-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/bar_chair_round_01"
     },
     {
       "id": "ph-beige-wall-001",
@@ -900,7 +947,8 @@
         "aoMap": "/assets/materials/paint/ph-beige-wall-001/beige_wall_001_ao_1k.jpg"
       },
       "path": "/assets/materials/paint/ph-beige-wall-001/beige_wall_001_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-beige-wall-001.webp"
+      "thumbnail": "/assets/thumbnails/ph-beige-wall-001.webp",
+      "storage": "local"
     },
     {
       "id": "ph-beige-wall-002",
@@ -914,14 +962,10 @@
       "attribution": "Poly Haven (Dimitrios Savva, Rico Cilliers)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/paint/ph-beige-wall-002/beige_wall_002_diff_1k.jpg",
-        "normalMap": "/assets/materials/paint/ph-beige-wall-002/beige_wall_002_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/paint/ph-beige-wall-002/beige_wall_002_rough_1k.jpg",
-        "aoMap": "/assets/materials/paint/ph-beige-wall-002/beige_wall_002_ao_1k.jpg"
-      },
-      "path": "/assets/materials/paint/ph-beige-wall-002/beige_wall_002_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-beige-wall-002.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-beige-wall-002.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/beige_wall_002"
     },
     {
       "id": "ph-black-oak-veneer",
@@ -935,14 +979,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-black-oak-veneer/black_oak_veneer_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-black-oak-veneer/black_oak_veneer_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-black-oak-veneer/black_oak_veneer_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-black-oak-veneer/black_oak_veneer_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-black-oak-veneer/black_oak_veneer_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-black-oak-veneer.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-black-oak-veneer.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/black_oak_veneer"
     },
     {
       "id": "ph-blinds",
@@ -956,8 +996,10 @@
       "attribution": "Poly Haven (Greg Zaal)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-blinds/blinds_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-blinds.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-blinds.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/blinds"
     },
     {
       "id": "ph-blue-photo-studio",
@@ -971,8 +1013,10 @@
       "attribution": "Poly Haven (Sergej Majboroda)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-blue-photo-studio/blue_photo_studio_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-blue-photo-studio.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-blue-photo-studio.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/blue_photo_studio"
     },
     {
       "id": "ph-blue-plaster-wall",
@@ -993,7 +1037,8 @@
         "aoMap": "/assets/materials/paint/ph-blue-plaster-wall/blue_plaster_wall_ao_1k.jpg"
       },
       "path": "/assets/materials/paint/ph-blue-plaster-wall/blue_plaster_wall_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-blue-plaster-wall.webp"
+      "thumbnail": "/assets/thumbnails/ph-blue-plaster-wall.webp",
+      "storage": "local"
     },
     {
       "id": "ph-book-encyclopedia-set-01",
@@ -1007,8 +1052,10 @@
       "attribution": "Poly Haven (John Malcolm)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-book-encyclopedia-set-01/book_encyclopedia_set_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-book-encyclopedia-set-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-book-encyclopedia-set-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/book_encyclopedia_set_01"
     },
     {
       "id": "ph-brass-vase-01",
@@ -1022,8 +1069,10 @@
       "attribution": "Poly Haven (Rico Cilliers)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-brass-vase-01/brass_vase_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-brass-vase-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-brass-vase-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/brass_vase_01"
     },
     {
       "id": "ph-brick-wall-001",
@@ -1037,14 +1086,10 @@
       "attribution": "Poly Haven (Rob Tuytel, Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/brick/ph-brick-wall-001/brick_wall_001_diffuse_1k.jpg",
-        "normalMap": "/assets/materials/brick/ph-brick-wall-001/brick_wall_001_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/brick/ph-brick-wall-001/brick_wall_001_rough_1k.jpg",
-        "aoMap": "/assets/materials/brick/ph-brick-wall-001/brick_wall_001_ao_1k.jpg"
-      },
-      "path": "/assets/materials/brick/ph-brick-wall-001/brick_wall_001_diffuse_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-brick-wall-001.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-brick-wall-001.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/brick_wall_001"
     },
     {
       "id": "ph-brick-wall-13",
@@ -1058,14 +1103,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/brick/ph-brick-wall-13/brick_wall_13_diff_1k.jpg",
-        "normalMap": "/assets/materials/brick/ph-brick-wall-13/brick_wall_13_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/brick/ph-brick-wall-13/brick_wall_13_rough_1k.jpg",
-        "aoMap": "/assets/materials/brick/ph-brick-wall-13/brick_wall_13_ao_1k.jpg"
-      },
-      "path": "/assets/materials/brick/ph-brick-wall-13/brick_wall_13_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-brick-wall-13.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-brick-wall-13.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/brick_wall_13"
     },
     {
       "id": "ph-brown-photostudio-02",
@@ -1079,8 +1120,10 @@
       "attribution": "Poly Haven (Sergej Majboroda)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-brown-photostudio-02/brown_photostudio_02_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-brown-photostudio-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-brown-photostudio-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/brown_photostudio_02"
     },
     {
       "id": "ph-brown-photostudio-04",
@@ -1094,8 +1137,10 @@
       "attribution": "Poly Haven (Sergej Majboroda)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-brown-photostudio-04/brown_photostudio_04_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-brown-photostudio-04.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-brown-photostudio-04.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/brown_photostudio_04"
     },
     {
       "id": "ph-ceiling-fan",
@@ -1109,8 +1154,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-ceiling-fan/ceiling_fan_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-ceiling-fan.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-ceiling-fan.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ceiling_fan"
     },
     {
       "id": "ph-ceramic-vase-01",
@@ -1124,8 +1171,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-ceramic-vase-01/ceramic_vase_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-ceramic-vase-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-ceramic-vase-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ceramic_vase_01"
     },
     {
       "id": "ph-ceramic-vase-02",
@@ -1139,8 +1188,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-ceramic-vase-02/ceramic_vase_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-ceramic-vase-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-ceramic-vase-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ceramic_vase_02"
     },
     {
       "id": "ph-chandelier-01",
@@ -1154,8 +1205,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-chandelier-01/Chandelier_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chandelier-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chandelier-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Chandelier_01"
     },
     {
       "id": "ph-chandelier-02",
@@ -1169,8 +1222,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-chandelier-02/Chandelier_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chandelier-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chandelier-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Chandelier_02"
     },
     {
       "id": "ph-chandelier-03",
@@ -1184,8 +1239,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-chandelier-03/Chandelier_03_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chandelier-03.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chandelier-03.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Chandelier_03"
     },
     {
       "id": "ph-chinese-armchair",
@@ -1199,8 +1256,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-armchair/chinese_armchair_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-armchair.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-armchair.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_armchair"
     },
     {
       "id": "ph-chinese-cabinet",
@@ -1214,8 +1273,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-cabinet/chinese_cabinet_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-cabinet.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-cabinet.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_cabinet"
     },
     {
       "id": "ph-chinese-chandelier",
@@ -1229,8 +1290,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-chinese-chandelier/chinese_chandelier_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-chandelier.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-chandelier.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_chandelier"
     },
     {
       "id": "ph-chinese-commode",
@@ -1244,8 +1307,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-commode/chinese_commode_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-commode.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-commode.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_commode"
     },
     {
       "id": "ph-chinese-console-table",
@@ -1259,8 +1324,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-console-table/chinese_console_table_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-console-table.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-console-table.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_console_table"
     },
     {
       "id": "ph-chinese-screen-panels",
@@ -1274,8 +1341,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-screen-panels/chinese_screen_panels_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-screen-panels.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-screen-panels.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_screen_panels"
     },
     {
       "id": "ph-chinese-sofa",
@@ -1289,8 +1358,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-sofa/chinese_sofa_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-sofa.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-sofa.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_sofa"
     },
     {
       "id": "ph-chinese-stool",
@@ -1304,8 +1375,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-stool/chinese_stool_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-stool.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-stool.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_stool"
     },
     {
       "id": "ph-chinese-tea-table",
@@ -1319,8 +1392,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-chinese-tea-table/chinese_tea_table_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-chinese-tea-table.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-chinese-tea-table.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/chinese_tea_table"
     },
     {
       "id": "ph-classic-laptop",
@@ -1334,8 +1409,10 @@
       "attribution": "Poly Haven (Arrangemonk)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-classic-laptop/classic_laptop_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-classic-laptop.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-classic-laptop.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/classic_laptop"
     },
     {
       "id": "ph-classicconsole-01",
@@ -1349,8 +1426,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-classicconsole-01/ClassicConsole_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-classicconsole-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-classicconsole-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ClassicConsole_01"
     },
     {
       "id": "ph-classicnightstand-01",
@@ -1364,8 +1443,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-classicnightstand-01/ClassicNightstand_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-classicnightstand-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-classicnightstand-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ClassicNightstand_01"
     },
     {
       "id": "ph-coffee-table-round-01",
@@ -1379,8 +1460,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-coffee-table-round-01/coffee_table_round_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-coffee-table-round-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-coffee-table-round-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/coffee_table_round_01"
     },
     {
       "id": "ph-coffeecart-01",
@@ -1394,8 +1477,10 @@
       "attribution": "Poly Haven (Joe Seabuhr)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-coffeecart-01/CoffeeCart_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-coffeecart-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-coffeecart-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/CoffeeCart_01"
     },
     {
       "id": "ph-coffeetable-01",
@@ -1409,8 +1494,10 @@
       "attribution": "Poly Haven (Fernando Quinn)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-coffeetable-01/CoffeeTable_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-coffeetable-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-coffeetable-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/CoffeeTable_01"
     },
     {
       "id": "ph-concrete-slab-wall",
@@ -1424,14 +1511,10 @@
       "attribution": "Poly Haven (Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/concrete/ph-concrete-slab-wall/concrete_slab_wall_diff_1k.jpg",
-        "normalMap": "/assets/materials/concrete/ph-concrete-slab-wall/concrete_slab_wall_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/concrete/ph-concrete-slab-wall/concrete_slab_wall_rough_1k.jpg",
-        "aoMap": "/assets/materials/concrete/ph-concrete-slab-wall/concrete_slab_wall_ao_1k.jpg"
-      },
-      "path": "/assets/materials/concrete/ph-concrete-slab-wall/concrete_slab_wall_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-concrete-slab-wall.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-concrete-slab-wall.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/concrete_slab_wall"
     },
     {
       "id": "ph-cyclorama-hard-light",
@@ -1445,8 +1528,10 @@
       "attribution": "Poly Haven (Sergej Majboroda)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-cyclorama-hard-light/cyclorama_hard_light_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-cyclorama-hard-light.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-cyclorama-hard-light.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/cyclorama_hard_light"
     },
     {
       "id": "ph-dark-paneled-wood",
@@ -1460,14 +1545,10 @@
       "attribution": "Poly Haven (Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-dark-paneled-wood/dark_paneled_wood_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-dark-paneled-wood/dark_paneled_wood_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-dark-paneled-wood/dark_paneled_wood_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-dark-paneled-wood/dark_paneled_wood_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-dark-paneled-wood/dark_paneled_wood_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-dark-paneled-wood.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-dark-paneled-wood.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/dark_paneled_wood"
     },
     {
       "id": "ph-desk-lamp-arm-01",
@@ -1481,8 +1562,10 @@
       "attribution": "Poly Haven (Yann Kervran, Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-desk-lamp-arm-01/desk_lamp_arm_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-desk-lamp-arm-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-desk-lamp-arm-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/desk_lamp_arm_01"
     },
     {
       "id": "ph-diagonal-parquet",
@@ -1496,14 +1579,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden, Sergej Majboroda)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-diagonal-parquet/diagonal_parquet_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-diagonal-parquet/diagonal_parquet_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-diagonal-parquet/diagonal_parquet_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-diagonal-parquet/diagonal_parquet_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-diagonal-parquet/diagonal_parquet_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-diagonal-parquet.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-diagonal-parquet.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/diagonal_parquet"
     },
     {
       "id": "ph-dining-chair-02",
@@ -1517,8 +1596,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-dining-chair-02/dining_chair_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-dining-chair-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-dining-chair-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/dining_chair_02"
     },
     {
       "id": "ph-dining-table",
@@ -1532,8 +1613,10 @@
       "attribution": "Poly Haven (Aron \u0141yczek)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-dining-table/dining_table_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-dining-table.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-dining-table.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/dining_table"
     },
     {
       "id": "ph-drawer-cabinet",
@@ -1547,8 +1630,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-drawer-cabinet/drawer_cabinet_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-drawer-cabinet.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-drawer-cabinet.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/drawer_cabinet"
     },
     {
       "id": "ph-electric-stove",
@@ -1562,8 +1647,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-electric-stove/electric_stove_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-electric-stove.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-electric-stove.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/electric_stove"
     },
     {
       "id": "ph-entrance-hall",
@@ -1577,8 +1664,10 @@
       "attribution": "Poly Haven (Sergej Majboroda)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-entrance-hall/entrance_hall_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-entrance-hall.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-entrance-hall.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/entrance_hall"
     },
     {
       "id": "ph-fabric-leather-01",
@@ -1592,14 +1681,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/fabric/ph-fabric-leather-01/fabric_leather_01_diff_1k.jpg",
-        "normalMap": "/assets/materials/fabric/ph-fabric-leather-01/fabric_leather_01_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/fabric/ph-fabric-leather-01/fabric_leather_01_rough_1k.jpg",
-        "aoMap": "/assets/materials/fabric/ph-fabric-leather-01/fabric_leather_01_ao_1k.jpg"
-      },
-      "path": "/assets/materials/fabric/ph-fabric-leather-01/fabric_leather_01_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-fabric-leather-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-fabric-leather-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/fabric_leather_01"
     },
     {
       "id": "ph-floor-tiles-04",
@@ -1613,14 +1698,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/tile/ph-floor-tiles-04/floor_tiles_04_diff_1k.jpg",
-        "normalMap": "/assets/materials/tile/ph-floor-tiles-04/floor_tiles_04_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/tile/ph-floor-tiles-04/floor_tiles_04_rough_1k.jpg",
-        "aoMap": "/assets/materials/tile/ph-floor-tiles-04/floor_tiles_04_ao_1k.jpg"
-      },
-      "path": "/assets/materials/tile/ph-floor-tiles-04/floor_tiles_04_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-floor-tiles-04.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-floor-tiles-04.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/floor_tiles_04"
     },
     {
       "id": "ph-gallinera-chair",
@@ -1634,8 +1715,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-gallinera-chair/gallinera_chair_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-gallinera-chair.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-gallinera-chair.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/gallinera_chair"
     },
     {
       "id": "ph-gallinera-table",
@@ -1649,8 +1732,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-gallinera-table/gallinera_table_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-gallinera-table.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-gallinera-table.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/gallinera_table"
     },
     {
       "id": "ph-granite-tile-02",
@@ -1664,14 +1749,10 @@
       "attribution": "Poly Haven (Charlotte Baglioni)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/stone/ph-granite-tile-02/granite_tile_02_diff_1k.jpg",
-        "normalMap": "/assets/materials/stone/ph-granite-tile-02/granite_tile_02_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/stone/ph-granite-tile-02/granite_tile_02_rough_1k.jpg",
-        "aoMap": "/assets/materials/stone/ph-granite-tile-02/granite_tile_02_ao_1k.jpg"
-      },
-      "path": "/assets/materials/stone/ph-granite-tile-02/granite_tile_02_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-granite-tile-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-granite-tile-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/granite_tile_02"
     },
     {
       "id": "ph-greenchair-01",
@@ -1685,8 +1766,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-greenchair-01/GreenChair_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-greenchair-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-greenchair-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/GreenChair_01"
     },
     {
       "id": "ph-grey-plaster",
@@ -1700,14 +1783,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/paint/ph-grey-plaster/grey_plaster_diff_1k.jpg",
-        "normalMap": "/assets/materials/paint/ph-grey-plaster/grey_plaster_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/paint/ph-grey-plaster/grey_plaster_rough_1k.jpg",
-        "aoMap": "/assets/materials/paint/ph-grey-plaster/grey_plaster_ao_1k.jpg"
-      },
-      "path": "/assets/materials/paint/ph-grey-plaster/grey_plaster_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-grey-plaster.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-grey-plaster.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/grey_plaster"
     },
     {
       "id": "ph-hanging-industrial-lamp",
@@ -1721,8 +1800,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-hanging-industrial-lamp/hanging_industrial_lamp_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-hanging-industrial-lamp.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-hanging-industrial-lamp.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/hanging_industrial_lamp"
     },
     {
       "id": "ph-hanging-picture-frame-01",
@@ -1736,8 +1817,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-hanging-picture-frame-01/hanging_picture_frame_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-hanging-picture-frame-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-hanging-picture-frame-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/hanging_picture_frame_01"
     },
     {
       "id": "ph-hanging-picture-frame-02",
@@ -1751,8 +1834,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-hanging-picture-frame-02/hanging_picture_frame_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-hanging-picture-frame-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-hanging-picture-frame-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/hanging_picture_frame_02"
     },
     {
       "id": "ph-hanging-picture-frame-03",
@@ -1766,8 +1851,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-hanging-picture-frame-03/hanging_picture_frame_03_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-hanging-picture-frame-03.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-hanging-picture-frame-03.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/hanging_picture_frame_03"
     },
     {
       "id": "ph-herringbone-parquet",
@@ -1788,7 +1875,8 @@
         "aoMap": "/assets/materials/wood/ph-herringbone-parquet/herringbone_parquet_ao_1k.jpg"
       },
       "path": "/assets/materials/wood/ph-herringbone-parquet/herringbone_parquet_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-herringbone-parquet.webp"
+      "thumbnail": "/assets/thumbnails/ph-herringbone-parquet.webp",
+      "storage": "local"
     },
     {
       "id": "ph-industrial-coffee-table",
@@ -1802,8 +1890,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-industrial-coffee-table/industrial_coffee_table_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-industrial-coffee-table.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-industrial-coffee-table.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/industrial_coffee_table"
     },
     {
       "id": "ph-industrial-wall-lamp",
@@ -1817,8 +1907,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-industrial-wall-lamp/industrial_wall_lamp_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-industrial-wall-lamp.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-industrial-wall-lamp.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/industrial_wall_lamp"
     },
     {
       "id": "ph-industrial-wall-sconce",
@@ -1832,8 +1924,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-industrial-wall-sconce/industrial_wall_sconce_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-industrial-wall-sconce.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-industrial-wall-sconce.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/industrial_wall_sconce"
     },
     {
       "id": "ph-interior-tiles",
@@ -1847,14 +1941,10 @@
       "attribution": "Poly Haven (Charlotte Baglioni)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/tile/ph-interior-tiles/interior_tiles_diff_1k.jpg",
-        "normalMap": "/assets/materials/tile/ph-interior-tiles/interior_tiles_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/tile/ph-interior-tiles/interior_tiles_rough_1k.jpg",
-        "aoMap": "/assets/materials/tile/ph-interior-tiles/interior_tiles_ao_1k.jpg"
-      },
-      "path": "/assets/materials/tile/ph-interior-tiles/interior_tiles_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-interior-tiles.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-interior-tiles.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/interior_tiles"
     },
     {
       "id": "ph-laminate-floor-02",
@@ -1868,14 +1958,10 @@
       "attribution": "Poly Haven (Dario Barresi, Charlotte Baglioni)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-laminate-floor-02/laminate_floor_02_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-laminate-floor-02/laminate_floor_02_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-laminate-floor-02/laminate_floor_02_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-laminate-floor-02/laminate_floor_02_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-laminate-floor-02/laminate_floor_02_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-laminate-floor-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-laminate-floor-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/laminate_floor_02"
     },
     {
       "id": "ph-lantern-chandelier-01",
@@ -1889,8 +1975,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/lighting/ph-lantern-chandelier-01/lantern_chandelier_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-lantern-chandelier-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-lantern-chandelier-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/lantern_chandelier_01"
     },
     {
       "id": "ph-leather-white",
@@ -1904,14 +1992,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/fabric/ph-leather-white/leather_white_diff_1k.jpg",
-        "normalMap": "/assets/materials/fabric/ph-leather-white/leather_white_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/fabric/ph-leather-white/leather_white_rough_1k.jpg",
-        "aoMap": "/assets/materials/fabric/ph-leather-white/leather_white_ao_1k.jpg"
-      },
-      "path": "/assets/materials/fabric/ph-leather-white/leather_white_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-leather-white.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-leather-white.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/leather_white"
     },
     {
       "id": "ph-mantel-clock-01",
@@ -1925,8 +2009,10 @@
       "attribution": "Poly Haven (Yann Kervran, Rico Cilliers)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-mantel-clock-01/mantel_clock_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-mantel-clock-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-mantel-clock-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/mantel_clock_01"
     },
     {
       "id": "ph-marble-01",
@@ -1940,14 +2026,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/stone/ph-marble-01/marble_01_diff_1k.jpg",
-        "normalMap": "/assets/materials/stone/ph-marble-01/marble_01_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/stone/ph-marble-01/marble_01_rough_1k.jpg",
-        "aoMap": "/assets/materials/stone/ph-marble-01/marble_01_ao_1k.jpg"
-      },
-      "path": "/assets/materials/stone/ph-marble-01/marble_01_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-marble-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-marble-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/marble_01"
     },
     {
       "id": "ph-marble-mosaic-tiles",
@@ -1961,14 +2043,10 @@
       "attribution": "Poly Haven (Amal Kumar)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/tile/ph-marble-mosaic-tiles/marble_mosaic_tiles_diff_1k.jpg",
-        "normalMap": "/assets/materials/tile/ph-marble-mosaic-tiles/marble_mosaic_tiles_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/tile/ph-marble-mosaic-tiles/marble_mosaic_tiles_rough_1k.jpg",
-        "aoMap": "/assets/materials/tile/ph-marble-mosaic-tiles/marble_mosaic_tiles_ao_1k.jpg"
-      },
-      "path": "/assets/materials/tile/ph-marble-mosaic-tiles/marble_mosaic_tiles_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-marble-mosaic-tiles.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-marble-mosaic-tiles.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/marble_mosaic_tiles"
     },
     {
       "id": "ph-mid-century-lounge-chair",
@@ -1982,8 +2060,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-mid-century-lounge-chair/mid_century_lounge_chair_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-mid-century-lounge-chair.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-mid-century-lounge-chair.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/mid_century_lounge_chair"
     },
     {
       "id": "ph-mocha-oak-veneer",
@@ -1997,14 +2077,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-mocha-oak-veneer/mocha_oak_veneer_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-mocha-oak-veneer/mocha_oak_veneer_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-mocha-oak-veneer/mocha_oak_veneer_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-mocha-oak-veneer/mocha_oak_veneer_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-mocha-oak-veneer/mocha_oak_veneer_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-mocha-oak-veneer.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-mocha-oak-veneer.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/mocha_oak_veneer"
     },
     {
       "id": "ph-modern-coffee-table-02",
@@ -2018,8 +2094,10 @@
       "attribution": "Poly Haven (Amin)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-modern-coffee-table-02/modern_coffee_table_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-modern-coffee-table-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-modern-coffee-table-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/modern_coffee_table_02"
     },
     {
       "id": "ph-old-bed-frame",
@@ -2033,8 +2111,10 @@
       "attribution": "Poly Haven",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-old-bed-frame/old_bed_frame_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-old-bed-frame.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-old-bed-frame.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/old_bed_frame"
     },
     {
       "id": "ph-ornate-mirror-01",
@@ -2048,8 +2128,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-ornate-mirror-01/ornate_mirror_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-ornate-mirror-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-ornate-mirror-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/ornate_mirror_01"
     },
     {
       "id": "ph-ottoman-01",
@@ -2063,8 +2145,10 @@
       "attribution": "Poly Haven (Caspian Fortune)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-ottoman-01/Ottoman_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-ottoman-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-ottoman-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Ottoman_01"
     },
     {
       "id": "ph-painted-brick",
@@ -2078,14 +2162,10 @@
       "attribution": "Poly Haven (Amal Kumar)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/brick/ph-painted-brick/painted_brick_diff_1k.jpg",
-        "normalMap": "/assets/materials/brick/ph-painted-brick/painted_brick_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/brick/ph-painted-brick/painted_brick_rough_1k.jpg",
-        "aoMap": "/assets/materials/brick/ph-painted-brick/painted_brick_ao_1k.jpg"
-      },
-      "path": "/assets/materials/brick/ph-painted-brick/painted_brick_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-painted-brick.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-brick.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_brick"
     },
     {
       "id": "ph-painted-wooden-bench",
@@ -2099,8 +2179,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-bench/painted_wooden_bench_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-bench.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-bench.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_bench"
     },
     {
       "id": "ph-painted-wooden-cabinet",
@@ -2114,8 +2196,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-cabinet/painted_wooden_cabinet_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-cabinet.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-cabinet.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_cabinet"
     },
     {
       "id": "ph-painted-wooden-cabinet-02",
@@ -2129,8 +2213,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-cabinet-02/painted_wooden_cabinet_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-cabinet-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-cabinet-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_cabinet_02"
     },
     {
       "id": "ph-painted-wooden-chair-01",
@@ -2144,8 +2230,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-chair-01/painted_wooden_chair_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-chair-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-chair-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_chair_01"
     },
     {
       "id": "ph-painted-wooden-chair-02",
@@ -2159,8 +2247,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-chair-02/painted_wooden_chair_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-chair-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-chair-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_chair_02"
     },
     {
       "id": "ph-painted-wooden-nightstand",
@@ -2174,8 +2264,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-nightstand/painted_wooden_nightstand_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-nightstand.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-nightstand.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_nightstand"
     },
     {
       "id": "ph-painted-wooden-shelves",
@@ -2189,8 +2281,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-shelves/painted_wooden_shelves_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-shelves.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-shelves.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_shelves"
     },
     {
       "id": "ph-painted-wooden-sofa",
@@ -2204,8 +2298,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-sofa/painted_wooden_sofa_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-sofa.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-sofa.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_sofa"
     },
     {
       "id": "ph-painted-wooden-table",
@@ -2219,8 +2315,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-painted-wooden-table/painted_wooden_table_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-painted-wooden-table.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-painted-wooden-table.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/painted_wooden_table"
     },
     {
       "id": "ph-patterned-concrete-wall",
@@ -2234,14 +2332,10 @@
       "attribution": "Poly Haven (Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/concrete/ph-patterned-concrete-wall/patterned_concrete_wall_diff_1k.jpg",
-        "normalMap": "/assets/materials/concrete/ph-patterned-concrete-wall/patterned_concrete_wall_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/concrete/ph-patterned-concrete-wall/patterned_concrete_wall_rough_1k.jpg",
-        "aoMap": "/assets/materials/concrete/ph-patterned-concrete-wall/patterned_concrete_wall_ao_1k.jpg"
-      },
-      "path": "/assets/materials/concrete/ph-patterned-concrete-wall/patterned_concrete_wall_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-patterned-concrete-wall.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-patterned-concrete-wall.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/patterned_concrete_wall"
     },
     {
       "id": "ph-plank-flooring-02",
@@ -2262,7 +2356,8 @@
         "aoMap": "/assets/materials/wood/ph-plank-flooring-02/plank_flooring_02_ao_1k.jpg"
       },
       "path": "/assets/materials/wood/ph-plank-flooring-02/plank_flooring_02_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-plank-flooring-02.webp"
+      "thumbnail": "/assets/thumbnails/ph-plank-flooring-02.webp",
+      "storage": "local"
     },
     {
       "id": "ph-planter-box-01",
@@ -2276,8 +2371,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/plants/ph-planter-box-01/planter_box_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-planter-box-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-planter-box-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/planter_box_01"
     },
     {
       "id": "ph-planter-box-02",
@@ -2291,8 +2388,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/plants/ph-planter-box-02/planter_box_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-planter-box-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-planter-box-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/planter_box_02"
     },
     {
       "id": "ph-plaster-grey-04",
@@ -2306,14 +2405,10 @@
       "attribution": "Poly Haven (Rob Tuytel)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/paint/ph-plaster-grey-04/plaster_grey_04_diff_1k.jpg",
-        "normalMap": "/assets/materials/paint/ph-plaster-grey-04/plaster_grey_04_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/paint/ph-plaster-grey-04/plaster_grey_04_rough_1k.jpg",
-        "aoMap": "/assets/materials/paint/ph-plaster-grey-04/plaster_grey_04_ao_1k.jpg"
-      },
-      "path": "/assets/materials/paint/ph-plaster-grey-04/plaster_grey_04_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-plaster-grey-04.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-plaster-grey-04.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/plaster_grey_04"
     },
     {
       "id": "ph-potted-plant-02",
@@ -2327,8 +2422,10 @@
       "attribution": "Poly Haven (Rico Cilliers)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/plants/ph-potted-plant-02/potted_plant_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-potted-plant-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-potted-plant-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/potted_plant_02"
     },
     {
       "id": "ph-potted-plant-04",
@@ -2342,8 +2439,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/plants/ph-potted-plant-04/potted_plant_04_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-potted-plant-04.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-potted-plant-04.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/potted_plant_04"
     },
     {
       "id": "ph-rectangular-parquet",
@@ -2357,14 +2456,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden, Sergej Majboroda)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-rectangular-parquet/rectangular_parquet_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-rectangular-parquet/rectangular_parquet_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-rectangular-parquet/rectangular_parquet_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-rectangular-parquet/rectangular_parquet_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-rectangular-parquet/rectangular_parquet_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-rectangular-parquet.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-rectangular-parquet.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/rectangular_parquet"
     },
     {
       "id": "ph-rockingchair-01",
@@ -2378,8 +2473,10 @@
       "attribution": "Poly Haven (Jorge Camacho)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-rockingchair-01/Rockingchair_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-rockingchair-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-rockingchair-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Rockingchair_01"
     },
     {
       "id": "ph-rosewood-veneer-02",
@@ -2393,14 +2490,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-rosewood-veneer-02/rosewood_veneer_02_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-rosewood-veneer-02/rosewood_veneer_02_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-rosewood-veneer-02/rosewood_veneer_02_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-rosewood-veneer-02/rosewood_veneer_02_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-rosewood-veneer-02/rosewood_veneer_02_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-rosewood-veneer-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-rosewood-veneer-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/rosewood_veneer_02"
     },
     {
       "id": "ph-rough-concrete",
@@ -2414,14 +2507,10 @@
       "attribution": "Poly Haven (Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/concrete/ph-rough-concrete/rough_concrete_diff_1k.jpg",
-        "normalMap": "/assets/materials/concrete/ph-rough-concrete/rough_concrete_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/concrete/ph-rough-concrete/rough_concrete_rough_1k.jpg",
-        "aoMap": "/assets/materials/concrete/ph-rough-concrete/rough_concrete_ao_1k.jpg"
-      },
-      "path": "/assets/materials/concrete/ph-rough-concrete/rough_concrete_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-rough-concrete.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-rough-concrete.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/rough_concrete"
     },
     {
       "id": "ph-rough-linen",
@@ -2435,14 +2524,10 @@
       "attribution": "Poly Haven (colormass, Rico Cilliers)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/fabric/ph-rough-linen/rough_linen_diff_1k.jpg",
-        "normalMap": "/assets/materials/fabric/ph-rough-linen/rough_linen_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/fabric/ph-rough-linen/rough_linen_rough_1k.jpg",
-        "aoMap": "/assets/materials/fabric/ph-rough-linen/rough_linen_ao_1k.jpg"
-      },
-      "path": "/assets/materials/fabric/ph-rough-linen/rough_linen_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-rough-linen.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-rough-linen.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/rough_linen"
     },
     {
       "id": "ph-round-wooden-table-01",
@@ -2456,8 +2541,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-round-wooden-table-01/round_wooden_table_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-round-wooden-table-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-round-wooden-table-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/round_wooden_table_01"
     },
     {
       "id": "ph-scandinavian-masonry-heater",
@@ -2471,8 +2558,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-scandinavian-masonry-heater/scandinavian_masonry_heater_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-scandinavian-masonry-heater.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-scandinavian-masonry-heater.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/scandinavian_masonry_heater"
     },
     {
       "id": "ph-schooldesk-01",
@@ -2486,8 +2575,10 @@
       "attribution": "Poly Haven (Ethan Place)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-schooldesk-01/SchoolDesk_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-schooldesk-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-schooldesk-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/SchoolDesk_01"
     },
     {
       "id": "ph-side-table-01",
@@ -2501,8 +2592,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-side-table-01/side_table_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-side-table-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-side-table-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/side_table_01"
     },
     {
       "id": "ph-side-table-tall-01",
@@ -2516,8 +2609,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-side-table-tall-01/side_table_tall_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-side-table-tall-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-side-table-tall-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/side_table_tall_01"
     },
     {
       "id": "ph-silver-oak-veneer-01",
@@ -2531,14 +2626,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-silver-oak-veneer-01/silver_oak_veneer_01_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-silver-oak-veneer-01/silver_oak_veneer_01_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-silver-oak-veneer-01/silver_oak_veneer_01_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-silver-oak-veneer-01/silver_oak_veneer_01_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-silver-oak-veneer-01/silver_oak_veneer_01_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-silver-oak-veneer-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-silver-oak-veneer-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/silver_oak_veneer_01"
     },
     {
       "id": "ph-slate-floor-03",
@@ -2552,14 +2643,10 @@
       "attribution": "Poly Haven (Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/stone/ph-slate-floor-03/slate_floor_03_diff_1k.jpg",
-        "normalMap": "/assets/materials/stone/ph-slate-floor-03/slate_floor_03_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/stone/ph-slate-floor-03/slate_floor_03_rough_1k.jpg",
-        "aoMap": "/assets/materials/stone/ph-slate-floor-03/slate_floor_03_ao_1k.jpg"
-      },
-      "path": "/assets/materials/stone/ph-slate-floor-03/slate_floor_03_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-slate-floor-03.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-slate-floor-03.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/slate_floor_03"
     },
     {
       "id": "ph-small-wooden-table-01",
@@ -2573,8 +2660,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-small-wooden-table-01/small_wooden_table_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-small-wooden-table-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-small-wooden-table-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/small_wooden_table_01"
     },
     {
       "id": "ph-sofa-01",
@@ -2588,8 +2677,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-sofa-01/Sofa_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-sofa-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-sofa-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Sofa_01"
     },
     {
       "id": "ph-sofa-02",
@@ -2603,8 +2694,10 @@
       "attribution": "Poly Haven (Kirill Sannikov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-sofa-02/sofa_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-sofa-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-sofa-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/sofa_02"
     },
     {
       "id": "ph-sofa-03",
@@ -2618,8 +2711,10 @@
       "attribution": "Poly Haven (Fran Calvente)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-sofa-03/sofa_03_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-sofa-03.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-sofa-03.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/sofa_03"
     },
     {
       "id": "ph-standing-picture-frame-01",
@@ -2633,8 +2728,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-standing-picture-frame-01/standing_picture_frame_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-standing-picture-frame-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-standing-picture-frame-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/standing_picture_frame_01"
     },
     {
       "id": "ph-standing-picture-frame-02",
@@ -2648,8 +2745,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-standing-picture-frame-02/standing_picture_frame_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-standing-picture-frame-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-standing-picture-frame-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/standing_picture_frame_02"
     },
     {
       "id": "ph-steel-frame-shelves-01",
@@ -2663,8 +2762,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-steel-frame-shelves-01/steel_frame_shelves_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-steel-frame-shelves-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-steel-frame-shelves-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/steel_frame_shelves_01"
     },
     {
       "id": "ph-steel-frame-shelves-03",
@@ -2678,8 +2779,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-steel-frame-shelves-03/steel_frame_shelves_03_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-steel-frame-shelves-03.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-steel-frame-shelves-03.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/steel_frame_shelves_03"
     },
     {
       "id": "ph-studio-small-03",
@@ -2693,8 +2796,10 @@
       "attribution": "Poly Haven (Greg Zaal)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-studio-small-03/studio_small_03_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-studio-small-03.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-studio-small-03.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/studio_small_03"
     },
     {
       "id": "ph-studio-small-08",
@@ -2708,8 +2813,10 @@
       "attribution": "Poly Haven (Sergej Majboroda)",
       "format": "hdr",
       "type": "hdri",
-      "path": "/assets/hdri/ph-studio-small-08/studio_small_08_1k.hdr",
-      "thumbnail": "/assets/thumbnails/ph-studio-small-08.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-studio-small-08.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/studio_small_08"
     },
     {
       "id": "ph-tea-set-01",
@@ -2723,8 +2830,10 @@
       "attribution": "Poly Haven (James Ray Cock, Rico Cilliers, Jurita Burger)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-tea-set-01/tea_set_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-tea-set-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-tea-set-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/tea_set_01"
     },
     {
       "id": "ph-television-01",
@@ -2738,8 +2847,10 @@
       "attribution": "Poly Haven (Gabriel Radi\u0107)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-television-01/Television_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-television-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-television-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/Television_01"
     },
     {
       "id": "ph-television-02",
@@ -2753,8 +2864,10 @@
       "attribution": "Poly Haven (Benny Weimer)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-television-02/television_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-television-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-television-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/television_02"
     },
     {
       "id": "ph-terracotta-floor-tiles",
@@ -2768,14 +2881,10 @@
       "attribution": "Poly Haven (Dimitrios Savva)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/tile/ph-terracotta-floor-tiles/terracotta_floor_tiles_diff_1k.jpg",
-        "normalMap": "/assets/materials/tile/ph-terracotta-floor-tiles/terracotta_floor_tiles_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/tile/ph-terracotta-floor-tiles/terracotta_floor_tiles_rough_1k.jpg",
-        "aoMap": "/assets/materials/tile/ph-terracotta-floor-tiles/terracotta_floor_tiles_ao_1k.jpg"
-      },
-      "path": "/assets/materials/tile/ph-terracotta-floor-tiles/terracotta_floor_tiles_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-terracotta-floor-tiles.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-terracotta-floor-tiles.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/terracotta_floor_tiles"
     },
     {
       "id": "ph-terrazzo-tiles",
@@ -2789,14 +2898,10 @@
       "attribution": "Poly Haven (Amal Kumar)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/tile/ph-terrazzo-tiles/terrazzo_tiles_diff_1k.jpg",
-        "normalMap": "/assets/materials/tile/ph-terrazzo-tiles/terrazzo_tiles_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/tile/ph-terrazzo-tiles/terrazzo_tiles_rough_1k.jpg",
-        "aoMap": "/assets/materials/tile/ph-terrazzo-tiles/terrazzo_tiles_ao_1k.jpg"
-      },
-      "path": "/assets/materials/tile/ph-terrazzo-tiles/terrazzo_tiles_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-terrazzo-tiles.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-terrazzo-tiles.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/terrazzo_tiles"
     },
     {
       "id": "ph-throw-pillows-01",
@@ -2810,8 +2915,10 @@
       "attribution": "Poly Haven (Serhii Khromov)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-throw-pillows-01/throw_pillows_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-throw-pillows-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-throw-pillows-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/throw_pillows_01"
     },
     {
       "id": "ph-velour-velvet",
@@ -2825,14 +2932,10 @@
       "attribution": "Poly Haven (colormass, Rico Cilliers)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/fabric/ph-velour-velvet/velour_velvet_diff_1k.jpg",
-        "normalMap": "/assets/materials/fabric/ph-velour-velvet/velour_velvet_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/fabric/ph-velour-velvet/velour_velvet_rough_1k.jpg",
-        "aoMap": "/assets/materials/fabric/ph-velour-velvet/velour_velvet_ao_1k.jpg"
-      },
-      "path": "/assets/materials/fabric/ph-velour-velvet/velour_velvet_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-velour-velvet.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-velour-velvet.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/velour_velvet"
     },
     {
       "id": "ph-vintage-cabinet-01",
@@ -2846,8 +2949,10 @@
       "attribution": "Poly Haven (Rico Cilliers)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-vintage-cabinet-01/vintage_cabinet_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-vintage-cabinet-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-vintage-cabinet-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/vintage_cabinet_01"
     },
     {
       "id": "ph-vintage-day-bed",
@@ -2861,8 +2966,10 @@
       "attribution": "Poly Haven (Aron \u0141yczek)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-vintage-day-bed/vintage_day_bed_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-vintage-day-bed.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-vintage-day-bed.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/vintage_day_bed"
     },
     {
       "id": "ph-vintage-grandfather-clock-01",
@@ -2876,8 +2983,10 @@
       "attribution": "Poly Haven (Yann Kervran, James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-vintage-grandfather-clock-01/vintage_grandfather_clock_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-vintage-grandfather-clock-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-vintage-grandfather-clock-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/vintage_grandfather_clock_01"
     },
     {
       "id": "ph-vintage-wooden-drawer-01",
@@ -2891,8 +3000,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-vintage-wooden-drawer-01/vintage_wooden_drawer_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-vintage-wooden-drawer-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-vintage-wooden-drawer-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/vintage_wooden_drawer_01"
     },
     {
       "id": "ph-wall-clock",
@@ -2906,8 +3017,10 @@
       "attribution": "Poly Haven (PierreB3D)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-wall-clock/wall_clock_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-wall-clock.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wall-clock.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wall_clock"
     },
     {
       "id": "ph-white-oak-veneer",
@@ -2921,14 +3034,10 @@
       "attribution": "Poly Haven (Jenelle van Heerden)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-white-oak-veneer/white_oak_veneer_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-white-oak-veneer/white_oak_veneer_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-white-oak-veneer/white_oak_veneer_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-white-oak-veneer/white_oak_veneer_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-white-oak-veneer/white_oak_veneer_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-white-oak-veneer.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-white-oak-veneer.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/white_oak_veneer"
     },
     {
       "id": "ph-white-plaster-02",
@@ -2949,7 +3058,8 @@
         "aoMap": "/assets/materials/paint/ph-white-plaster-02/white_plaster_02_ao_1k.jpg"
       },
       "path": "/assets/materials/paint/ph-white-plaster-02/white_plaster_02_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-white-plaster-02.webp"
+      "thumbnail": "/assets/thumbnails/ph-white-plaster-02.webp",
+      "storage": "local"
     },
     {
       "id": "ph-white-stucco",
@@ -2963,14 +3073,10 @@
       "attribution": "Poly Haven (Amal Kumar)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/paint/ph-white-stucco/white_stucco_diff_1k.jpg",
-        "normalMap": "/assets/materials/paint/ph-white-stucco/white_stucco_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/paint/ph-white-stucco/white_stucco_rough_1k.jpg",
-        "aoMap": "/assets/materials/paint/ph-white-stucco/white_stucco_ao_1k.jpg"
-      },
-      "path": "/assets/materials/paint/ph-white-stucco/white_stucco_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-white-stucco.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-white-stucco.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/white_stucco"
     },
     {
       "id": "ph-whitewashed-brick",
@@ -2991,7 +3097,8 @@
         "aoMap": "/assets/materials/brick/ph-whitewashed-brick/whitewashed_brick_ao_1k.jpg"
       },
       "path": "/assets/materials/brick/ph-whitewashed-brick/whitewashed_brick_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-whitewashed-brick.webp"
+      "thumbnail": "/assets/thumbnails/ph-whitewashed-brick.webp",
+      "storage": "local"
     },
     {
       "id": "ph-wicker-basket-01",
@@ -3005,8 +3112,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-wicker-basket-01/wicker_basket_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-wicker-basket-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wicker-basket-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wicker_basket_01"
     },
     {
       "id": "ph-wooden-bookshelf-worn",
@@ -3020,8 +3129,10 @@
       "attribution": "Poly Haven (Ulan Cabanilla)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-wooden-bookshelf-worn/wooden_bookshelf_worn_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-wooden-bookshelf-worn.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wooden-bookshelf-worn.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wooden_bookshelf_worn"
     },
     {
       "id": "ph-wooden-display-shelves-01",
@@ -3035,8 +3146,10 @@
       "attribution": "Poly Haven (James Ray Cock)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-wooden-display-shelves-01/wooden_display_shelves_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-wooden-display-shelves-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wooden-display-shelves-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wooden_display_shelves_01"
     },
     {
       "id": "ph-wooden-floor-01",
@@ -3050,14 +3163,10 @@
       "attribution": "Poly Haven (Charlotte Baglioni, Rico Cilliers)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/wood/ph-wooden-floor-01/wooden_floor_01_diff_1k.jpg",
-        "normalMap": "/assets/materials/wood/ph-wooden-floor-01/wooden_floor_01_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/wood/ph-wooden-floor-01/wooden_floor_01_rough_1k.jpg",
-        "aoMap": "/assets/materials/wood/ph-wooden-floor-01/wooden_floor_01_ao_1k.jpg"
-      },
-      "path": "/assets/materials/wood/ph-wooden-floor-01/wooden_floor_01_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-wooden-floor-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wooden-floor-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wooden_floor_01"
     },
     {
       "id": "ph-wooden-stool-02",
@@ -3071,8 +3180,10 @@
       "attribution": "Poly Haven (Kuutti Siitonen)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-wooden-stool-02/wooden_stool_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-wooden-stool-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wooden-stool-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wooden_stool_02"
     },
     {
       "id": "ph-woodenchair-01",
@@ -3086,8 +3197,10 @@
       "attribution": "Poly Haven (Jake Mobley)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-woodenchair-01/WoodenChair_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-woodenchair-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-woodenchair-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/WoodenChair_01"
     },
     {
       "id": "ph-woodentable-01",
@@ -3101,8 +3214,10 @@
       "attribution": "Poly Haven (Ethan Place)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-woodentable-01/WoodenTable_01_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-woodentable-01.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-woodentable-01.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/WoodenTable_01"
     },
     {
       "id": "ph-woodentable-02",
@@ -3116,8 +3231,10 @@
       "attribution": "Poly Haven (Fran Calvente)",
       "format": "gltf",
       "type": "model",
-      "path": "/assets/models/furniture/ph-woodentable-02/WoodenTable_02_1k.gltf",
-      "thumbnail": "/assets/thumbnails/ph-woodentable-02.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-woodentable-02.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/WoodenTable_02"
     },
     {
       "id": "ph-wool-boucle",
@@ -3131,14 +3248,10 @@
       "attribution": "Poly Haven (colormass, Rico Cilliers)",
       "format": "jpg",
       "type": "material",
-      "maps": {
-        "map": "/assets/materials/fabric/ph-wool-boucle/wool_boucle_diff_1k.jpg",
-        "normalMap": "/assets/materials/fabric/ph-wool-boucle/wool_boucle_nor_gl_1k.jpg",
-        "roughnessMap": "/assets/materials/fabric/ph-wool-boucle/wool_boucle_rough_1k.jpg",
-        "aoMap": "/assets/materials/fabric/ph-wool-boucle/wool_boucle_ao_1k.jpg"
-      },
-      "path": "/assets/materials/fabric/ph-wool-boucle/wool_boucle_diff_1k.jpg",
-      "thumbnail": "/assets/thumbnails/ph-wool-boucle.webp"
+      "path": "",
+      "thumbnail": "/assets/thumbnails/ph-wool-boucle.webp",
+      "storage": "remote",
+      "remoteApiUrl": "https://api.polyhaven.com/files/wool_boucle"
     }
   ]
 }
